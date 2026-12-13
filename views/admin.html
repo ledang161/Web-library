@@ -3,48 +3,99 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Quản trị viên - UniBorrow</title>
+    <title>UniBorrow · Thư viện</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="/css/style.css" />
   </head>
   <body>
     <header>
-      <a class="brand" href="/">UniBorrow <small>Quản trị</small></a>
-      <nav aria-label="Điều hướng quản trị">
-        <a href="/">Trang chủ</a><a href="#requests">Yêu cầu</a
-        ><a href="#equipment">Thiết bị</a><span id="currentUser"></span
-        ><button id="logout" class="secondary">Đăng xuất</button>
+      <a class="brand" href="/">UniBorrow</a>
+      <nav aria-label="Điều hướng">
+        <a href="#catalog">Tra cứu</a><a href="#requests">Phiếu mượn</a
+        ><a href="#loans">Khoản mượn</a
+        ><a id="adminLink" href="/admin" hidden>Cán bộ thư viện</a
+        ><span id="currentUser"></span
+        ><button id="logout" class="secondary" hidden>Đăng xuất</button>
       </nav>
     </header>
     <main>
-      <section>
-        <p class="eyebrow">QUẢN TRỊ VIÊN</p>
-        <h1>Tổng quan mượn trả</h1>
-        <p class="muted">
-          Duyệt yêu cầu không giữ kho. Hệ thống chỉ trừ thiết bị khi bàn giao
-          thành công.
+      <div class="hero">
+        <p class="eyebrow">THƯ VIỆN · TÀI LIỆU HỌC TẬP</p>
+        <h1>Thư viện UniBorrow</h1>
+        <p>Phục vụ thứ 2 – thứ 6: 08:00–11:30 và 13:30–16:30 · Quầy P104, nhà A4.</p>
+        <p>
+          Đã duyệt chưa giữ bản. Chỉ hoàn tất cho mượn sau kiểm tra thẻ, hạn mức
+          và bản thực tế.
         </p>
-        <div id="message" class="notice" role="status" hidden></div>
-        <div id="stats" class="stats" aria-live="polite">
-          Đang tải thống kê...
-        </div>
-      </section>
-      <section id="requests">
+      </div>
+      <div id="message" class="notice" role="status" hidden></div>
+      <button id="refresh">Làm mới dữ liệu</button>
+      <div id="stats" class="stats"></div>
+      <section>
         <div class="section-heading">
-          <h2>Quản lý yêu cầu</h2>
-          <button id="refreshRequests" class="secondary">
-            Làm mới yêu cầu
-          </button>
+          <h2>Tra cứu tài liệu</h2>
+          <div id="catalogActions"></div>
         </div>
-        <form id="requestFilters" class="filters">
+        <form id="filters" class="filters">
           <label
-            >Tìm yêu cầu<input
-              id="requestSearch"
+            >Tìm tài liệu<input
+              id="search"
               type="search"
-              maxlength="100"
-              placeholder="Mã, người mượn, email, thiết bị" /></label
+              placeholder="Nhan đề, tác giả, ISBN, từ khóa, mã"
+              maxlength="300" /></label
           ><label
-            >Trạng thái yêu cầu<select id="requestStatus">
-              <option value="">Tất cả trạng thái</option>
+            >Nhóm tài liệu<select id="category">
+              <option value="">Tất cả</option>
+              <option value="textbook">Giáo trình</option>
+              <option value="specialist">Tham khảo chuyên ngành</option>
+              <option value="general">Tham khảo thông thường</option>
+              <option value="reference_only">Không mượn về nhà</option>
+            </select></label
+          ><label
+            >Sắp xếp<select id="sort">
+              <option value="title">Nhan đề A–Z</option>
+              <option value="author">Tác giả A–Z</option>
+              <option value="publication_year">Năm xuất bản mới nhất</option>
+              <option value="added_at">Ngày bổ sung mới nhất</option>
+              <option value="use_count">Lượt mượn nhiều nhất</option>
+              <option value="ddc">Phân loại DDC</option>
+            </select></label
+          ><label>Ngôn ngữ<input id="languageFilter" maxlength="100" /></label
+          ><label
+            >Kiểu tài liệu<input id="formatFilter" maxlength="100" /></label
+          ><label
+            >Từ năm<input
+              id="yearFrom"
+              type="number"
+              min="1000"
+              max="9999" /></label
+          ><label
+            >Đến năm<input
+              id="yearTo"
+              type="number"
+              min="1000"
+              max="9999" /></label
+          ><label
+            >Thứ tự<select id="direction">
+              <option value="asc">Tăng dần</option>
+              <option value="desc">Giảm dần</option>
+            </select></label
+          ><button>Tìm kiếm</button>
+        </form>
+        <div id="catalog" class="cards">Đang tải...</div>
+      </section>
+      <section>
+        <h2>Bạn đọc và thẻ thư viện</h2>
+        <div id="readers" class="request-list"></div>
+      </section>
+      <button id="counter">Ghi phiếu tại quầy</button>
+      <section id="requestsSection">
+        <h2>Phiếu yêu cầu</h2>
+        <form id="requestFilters" class="filters">
+          <label>Tìm phiếu<input id="requestSearch" type="search" /></label
+          ><label
+            >Trạng thái phiếu<select id="requestStatus">
+              <option value="">Tất cả</option>
               <option value="pending">Chờ duyệt</option>
               <option value="approved">Đã duyệt</option>
               <option value="borrowed">Đang mượn</option>
@@ -52,84 +103,63 @@
               <option value="rejected">Từ chối</option>
               <option value="cancelled">Đã hủy</option>
             </select></label
-          ><button type="submit">Lọc yêu cầu</button>
+          ><button>Lọc phiếu</button>
         </form>
-        <div id="requestList" class="request-list" aria-live="polite">
-          Đang tải yêu cầu...
-        </div>
+        <div id="requests" class="request-list">Đang tải...</div>
       </section>
-      <section id="equipment">
-        <div class="section-heading">
-          <h2>Quản lý thiết bị</h2>
-          <button id="newEquipment">Thêm thiết bị</button>
-        </div>
-        <p class="muted">
-          Số lượng là tồn kho hiện tại. Thiết bị đã có lịch sử sẽ được ngừng cho
-          mượn khi xóa.
-        </p>
-        <form id="adminEquipmentFilters" class="filters">
-          <label
-            >Tìm thiết bị quản trị<input
-              id="equipmentSearch"
-              type="search"
-              maxlength="100" /></label
-          ><label
-            >Loại thiết bị quản trị<select id="equipmentCategory">
-              <option value="">Tất cả loại</option>
-            </select></label
-          ><label
-            >Tình trạng thiết bị quản trị<select id="equipmentStatus">
-              <option value="">Tất cả tình trạng</option>
-              <option value="available">Cho phép mượn</option>
-              <option value="unavailable">Ngừng cho mượn</option>
-            </select></label
-          ><button type="submit">Lọc thiết bị</button>
-        </form>
-        <div id="equipmentList" class="cards" aria-live="polite">
-          Đang tải thiết bị...
-        </div>
+      <section id="loansSection">
+        <h2>Mượn và trả tài liệu</h2>
+        <label class="check"
+          ><input id="overdueOnly" type="checkbox" />Chỉ xem quá hạn</label
+        >
+        <div id="loans" class="request-list">Đang tải...</div>
       </section>
-      <section id="equipmentEditor" class="panel" hidden>
-        <h2 id="editorTitle">Thêm thiết bị</h2>
-        <form id="equipmentForm" class="form-grid">
-          <input id="editId" type="hidden" /><label
-            >Tên thiết bị<input id="editName" required maxlength="100" /></label
-          ><label
-            >Loại thiết bị<input
-              id="editCategory"
-              required
-              maxlength="100" /></label
-          ><label
-            >Số lượng hiện có<input
-              id="editQuantity"
-              type="number"
-              min="0"
-              step="1"
-              required /></label
-          ><label
-            >Tình trạng thiết bị<select id="editStatus">
-              <option value="available">Cho phép mượn</option>
-              <option value="unavailable">Ngừng cho mượn</option>
-            </select></label
-          ><label class="wide"
-            >Mô tả<textarea
-              id="editDescription"
-              rows="4"
-              maxlength="5000"
-            ></textarea>
-          </label>
-          <div class="actions wide">
-            <button id="reloadEquipment" type="button" class="secondary" hidden>
-              Tải lại thiết bị (bỏ thay đổi)</button
-            ><button type="submit">Lưu thiết bị</button
-            ><button id="closeEditor" type="button" class="secondary">
-              Đóng chỉnh sửa
-            </button>
-          </div>
-        </form>
+      <section id="renewalsSection">
+        <h2>Yêu cầu gia hạn</h2>
+        <div id="renewals" class="request-list">Đang tải...</div>
+      </section>
+      <section id="reservationsSection">
+        <h2>Đặt trước</h2>
+        <div id="reservations" class="request-list">Đang tải...</div>
+      </section>
+      <section id="noticesSection">
+        <h2>Thông báo</h2>
+        <div id="notices" class="request-list">Đang tải...</div>
+      </section>
+      <section id="incidentsSection">
+        <h2>Mất/hỏng và xử lý</h2>
+        <div id="incidents" class="request-list">Đang tải...</div>
+      </section>
+      <section id="eventsSection">
+        <h2>Nhật ký xử lý</h2>
+        <div id="events" class="request-list">Đang tải...</div>
+      </section>
+      <section>
+        <h2>Báo cáo và biểu mẫu in</h2>
+        <label
+          >Biểu mẫu<select id="reportForm">
+            <option value="BM01">BM.01 Phiếu yêu cầu</option>
+            <option value="BM02">BM.02 Sổ mượn trả</option>
+            <option value="BM03">BM.03 Nội quy</option>
+            <option value="BM04">BM.04 Danh sách quá hạn</option>
+            <option value="BM05">BM.05 Thông báo</option>
+          </select></label
+        ><label
+          >Mã phiếu/thông báo<input
+            id="reportId"
+            type="number"
+            min="1" /></label
+        ><label>Đơn vị/lớp (lọc báo cáo quá hạn)<input id="reportUnit" /></label
+        ><button id="previewReport">Xem biểu mẫu</button
+        ><button id="printReport" class="secondary">In biểu mẫu</button>
+        <div id="printArea" role="region" aria-label="Biểu mẫu in; cuộn ngang để xem các cột" tabindex="0" hidden></div>
+      </section>
+      <section id="policy">
+        <h2>Nội quy mượn tài liệu · BM.03</h2>
+        <div id="policyText"></div>
       </section>
     </main>
-    <footer>UniBorrow · Quản trị thiết bị và yêu cầu</footer>
+    <footer>UniBorrow · Thư viện tài liệu vật lý</footer>
     <dialog id="confirmDialog" aria-labelledby="confirmTitle">
       <h2 id="confirmTitle">Xác nhận thao tác</h2>
       <p id="confirmText"></p>
@@ -138,7 +168,20 @@
         ><button id="confirmNo" class="secondary">Quay lại</button>
       </div>
     </dialog>
+    <dialog id="detailDialog" aria-labelledby="detailTitle">
+      <h2 id="detailTitle">Chi tiết tài liệu</h2>
+      <div id="detailContent"></div>
+      <button id="closeDetail" class="secondary">Đóng chi tiết</button>
+    </dialog>
+    <dialog id="editorDialog" aria-labelledby="editorTitle">
+      <h2 id="editorTitle"></h2>
+      <p id="editorError" role="alert"></p>
+      <form id="editorForm" class="form-grid"></form>
+      <button id="closeEditor" class="secondary">Đóng</button>
+    </dialog>
     <script src="/js/common.js"></script>
+    <script src="/js/library-ui.js"></script>
     <script src="/js/admin.js"></script>
+    <script src="/js/reports.js"></script>
   </body>
 </html>

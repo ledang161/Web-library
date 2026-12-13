@@ -112,42 +112,6 @@ const UB = {
     const match = String(value).match(/^(\d{4})-(\d{2})-(\d{2})/);
     return match ? `${match[3]}/${match[2]}/${match[1]}` : "";
   },
-  requestCard(request, admin = false) {
-    const card = UB.el("article", undefined, "request-card");
-    card.dataset.requestId = request.id;
-    const head = UB.el("div", undefined, "section-heading");
-    head.append(
-      UB.el("h3", `Yêu cầu #${request.id}`),
-      UB.badge(request.status),
-    );
-    card.append(head);
-    if (admin)
-      card.append(
-        UB.el("p", `${request.student_name} · ${request.student_email}`),
-      );
-    card.append(
-      UB.el(
-        "p",
-        `Ngày mượn: ${UB.date(request.borrow_date)} · Ngày trả: ${UB.date(request.return_date)}`,
-      ),
-    );
-    const list = UB.el("ul");
-    for (const item of request.details || [])
-      list.append(
-        UB.el("li", `${item.equipment_name} — Số lượng: ${item.quantity}`),
-      );
-    card.append(list);
-    card.append(UB.el("p", `Ghi chú: ${request.note || "Không có"}`, "note"));
-    if (request.status === "approved")
-      card.append(
-        UB.el(
-          "p",
-          "Đã duyệt chưa giữ thiết bị; tồn kho được kiểm tra khi bàn giao.",
-          "muted",
-        ),
-      );
-    return card;
-  },
   button(text, handler, className = "") {
     const b = UB.el("button", text, className);
     b.type = "button";
@@ -158,7 +122,7 @@ const UB = {
     UB.session = await UB.api("/api/auth/me");
     const user = UB.session.user;
     document.getElementById("currentUser").textContent = user
-      ? `${user.name} · ${user.role === "admin" ? "Admin" : "Sinh viên"}`
+      ? `${user.name} · ${user.role === "admin" ? "Admin" : user.role === "librarian" ? "CBTV" : "Bạn đọc"}`
       : "";
     const logout = document.getElementById("logout");
     logout.hidden = !user;

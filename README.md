@@ -1,74 +1,86 @@
-# UniBorrow
+# UniBorrow — Quản lý thư viện tài liệu vật lý
 
-Website mượn – trả thiết bị học tập, dùng Node.js/Express, MySQL 8 và HTML/CSS/JavaScript thuần.
+Node.js/Express CommonJS, MySQL8 và HTML/CSS/JavaScript thuần. Nghiệp vụ dựa trên QT.03.TV.DV của Thư viện Phenikaa và các quyết định bổ sung của chủ dự án trong docs/BUSINESS_RULES.md.
 
-## Cài đặt
+## Cài đặt mới
 
-Yêu cầu Node.js 22 trở lên, MySQL 8.0.16 trở lên và npm. Trên PowerShell, tại thư mục dự án:
+Node.js24 (đã kiểm chứng24.21.0), MySQL8.0.46, npm11.19.0; Git và Workbench tùy môi trường. Tạo database UTF8 bằng Workbench:
+
+Lấy mã nguồn từ repository hiện tại (không dùng shallow clone nếu muốn chạy đủ kiểm thử chuyển đổi lịch sử):
 
 ```powershell
-npm ci
-Copy-Item .env.example .env
+git clone --branch main https://github.com/ledang161/Web-library.git
+cd Web-library
 ```
-
-Sửa `.env` bằng thông tin MySQL trên máy. Không đưa `.env` lên Git. Tạo database UTF-8 trong Workbench nếu chưa có:
 
 ```sql
 CREATE DATABASE uniborrow CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
 ```
 
-Tài khoản ứng dụng cần quyền đọc/ghi; tài khoản chạy migration cần thêm quyền CREATE/ALTER. Với môi trường cục bộ có thể dùng tài khoản cấu hình sẵn. `PORT` mặc định 3000, `APP_ORIGIN` phải khớp địa chỉ truy cập (ví dụ http://localhost:3000). Khi production, dùng HTTPS, NODE_ENV=production; cookie Secure chỉ gửi qua HTTPS.
-
 ```powershell
+npm ci
+Copy-Item .env.example .env
+# Sửa .env theo MySQL máy bạn trước bước tiếp.
 npm run migrate
-npm run seed
 npm run create-admin
 npm start
 ```
 
-Mở http://localhost:3000. `npm run dev` tự khởi động lại khi sửa backend. Trang sinh viên ở `/`, trang quản trị `/admin`. Seed chỉ thêm thiết bị giả, không tạo mật khẩu Admin mặc định. CLI Admin yêu cầu tên, email và mật khẩu riêng; không đặt mật khẩu trong lệnh hoặc commit. Xem hướng dẫn cụ thể của CLI trước khi tạo tài khoản trên database đã có.
+Truy cập http://localhost:3000. `npm run dev` tự tải lại backend. PORT và APP_ORIGIN phải khớp; NODE_ENV=development cho localhost. Production cần HTTPS, cookie Secure; TRUST_PROXY chỉ bật sau một reverse proxy tin cậy.
 
-## Quy tắc
+**Tên miền nội bộ mới:** máy phát triển hiện đặt `PORT=80`, `HOST=127.0.0.1`, `APP_ORIGIN=http://uniborrow.com`, alias `http://localhost,http://127.0.0.1` trong `.env` riêng. Cần chạy `scripts/configure-local-domain.ps1` bằng PowerShell Administrator một lần để Windows nhận tên miền; script sao lưu hosts trước khi thêm ánh xạ. Trong lúc chưa chạy, mở **http://localhost** (không kèm :3000). Không có DNS/hosting/HTTPS công khai. Cách cài lại, truy cập LAN và kết quả kiểm thử xem [Tên miền và giao diện](docs/TEN_MIEN_VA_GIAO_DIEN.md).
 
-- Đăng ký công khai chỉ tạo sinh viên. Sinh viên chỉ xem và hủy yêu cầu của mình.
-- pending → approved/rejected; chủ yêu cầu pending → cancelled; approved → borrowed; borrowed → returned.
-- **Đã duyệt chưa giữ thiết bị.** Chỉ bàn giao mới trừ kho. Khi trả cộng lại kho. Mỗi lần xử lý là transaction; thiếu một dòng sẽ hoàn tác toàn bộ.
-- Ngày hợp lệ theo lịch, ngày mượn không trước ngày hiện tại tại Việt Nam (Asia/Ho_Chi_Minh), ngày trả không trước ngày mượn.
-- Ghi chú tùy chọn, tối đa 2.000 ký tự. Giao diện gửi một loại thiết bị mỗi yêu cầu; lịch sử hỗ trợ nhiều dòng có sẵn.
-- Số lượng khi sửa thiết bị là **số hiện còn trong kho**. Thiết bị có lịch sử được vô hiệu hóa khi xóa để giữ quan hệ và lịch sử. Không đổi chính sách giữ chỗ theo ngày.
-- Tài khoản cũ dùng mật khẩu rõ được xác minh rồi băm lại sau lần đăng nhập đúng đầu tiên; không reset mật khẩu. Không hiển thị hoặc xuất mật khẩu trong API.
+Không có tài khoản hoặc mật khẩu mặc định. CLI tạoAdmin mới, không ghi đè tài khoản đã có. `.env` không đưa lênGit. `npm run seed` không thêm bản ghi giả; nhập danh mục/bản/thẻ thật bằng giao diện. Không tự cấp mã thẻ/ĐKCB hoặc giả thông tin biên mục.
 
-## Kiểm thử
+Ứng dụng HTML/CSS/JavaScript thuần không có bước build hoặc bundler; Express phục vụ trực tiếp tài nguyên trong public/. Các kiểm tra trước phát hành là cú pháp JavaScript, kiểm thử MySQL/Chromium và npm audit.
+
+## Sử dụng
+
+- Bạn đọc tự đăng ký và đăng nhập. Đến quầy để CBTV xác minh nhóm, nhập hồ sơ và cấp thẻ có hiệu lực. Tài khoản mới chưa đủ điều kiện mượn ngay.
+- Admin vào `/admin`, xác minh bạn đọc/thẻ; có thể cấp quyền CBTV cho tài khoản khác. CBTV được nghiệp vụ thư viện, không tự cấp quyền.
+- Thêm đầu tài liệu, đầy đủ nhóm chính sách; mở **Chi tiết → Thêm bản tài liệu**, nhập ĐKCB/vị trí duy nhất. Một đầu có nhiều bản với tình trạng riêng.
+- Bạn đọc tra cứu, thêm nhiều bản vào phiếu, đồng ý nội quy và gửi. Hoặc CBTV chọn bạn đọc và ghi phiếu tại quầy.
+- CBTV **Tìm và xác nhận bản**, xác nhận thuộc bộ môn nếu áp dụng, **Duyệt**, rồi **Cho mượn** sau kiểm thẻ và bạn đọc kiểm nhận sách/nhận lại thẻ. Approved không giữ bản và không tính hạn mức.
+- **Tiếp nhận trả → Thu hồi bình thường**: khoản kết thúc nhưng bản chờ xếp giá. Mở chi tiết và **Xếp giá** để đưa bản về sẵn sàng hoặc dành cho lượt đặt trước.
+- Gia hạn do bạn đọc yêu cầu, CBTV kiểm tra và duyệt. Chỉ chưa quá hạn, còn lượt, còn bản sẵn sàng, không có đặt trước; +3ngày từ hạn hiện tại, tối đa2lần theo nhóm/loại.
+- Mất/hỏng: ghi sự việc, giữ trách nhiệm khoản mượn cho tới khi CBTV hoàn tất xử lý. Không có phạt tiền tự động. Chỉ chọn đã thu hồi đủ điều kiện xếp giá khi thực tế xác nhận được; bản còn mất/hỏng không tự sẵn sàng.
+- Đặt trước theo đầu tài liệu là hàng chờ riêng. Khi có bản phù hợp hệ thống gắn lượt đầu tiên vào bản; chỉ chủ lượt được cho mượn bản đó. Không tự thêm thời hạn hết giữ chỗ. Có thể hủy lượt và phân công lại.
+- Lọc quá hạn, phát hành thông báo trênweb; xem BM.01–05 rồi bấmIn. BM.01 cần mã phiếu, BM.05 cần mã thông báo. In qua hộp thoại trình duyệt, có thể lưuPDF. Không tự giả chữ ký/thu phí/email.
+
+## Chính sách
+
+Sinh viên: giáo trình≤10/150ngày, chuyên ngành≤5/90ngày (2×3ngày), thường≤3/15ngày; tổng ngoài giáo trình≤5, tổng mọi loại≤10. Hạn mức cộng tất cả khoản chưa hoàn tất thu hồi, không theo từng phiếu.
+Cán bộ/giảng viên: giáo trình10, chuyên ngành5, thường5; thuộc bộ môn đã xác nhận thì hai loại đầu vô hạn, ngoài bộ môn150/90ngày; thường15ngày. Chuyên ngành có hạn và thường được2×3ngày.
+Nghiên cứu viên: giáo trình5/150ngày, chuyên ngành10/30ngày (2×3ngày), thường10/15ngày. Khác: tổng3/15ngày không gia hạn. Nhóm không mượn về nhà luôn bị chặn. Chi tiết và nguồn xem docs/BUSINESS_RULES.md.
+
+## Kiểm thử và dữ liệu
 
 ```powershell
 npx playwright install chromium
+npm test
 npm run test:api
 npm run test:browser
-npm test
+npm run test:layout
 npm audit
 ```
 
-Kiểm thử dùng MySQL thật với thông tin kết nối từ `.env`, tự tạo database tên bắt đầu `uniborrow_test_` và dữ liệu giả; cần quyền CREATE/DROP DATABASE cho tài khoản chạy test. Chỉ database do lần test đó tạo bị xóa khi kết thúc. Không chạy test với dữ liệu phát triển. Browser test dùng Chromium thật (desktop và điện thoại), không mock API. Ảnh kết quả nằm trong `test-results/` và không được đưa vào Git.
+Test MySQL thật trong database mới `uniborrow_test_*`; cần quyền CREATE/DROP DATABASE cho tài khoản chạy test. Dữ liệu giả chỉ tồn tại trong test, không đưa vào database vận hành. Các script tự dọn đúngDB do chúng tạo. Không dùng database phát triển làm fixture. Chromium thật kiểm tra desktop/375px, form/luồng/nút/in; screenshot tại test-results/ (Git ignore).
 
-## Database và sao lưu
+Kiểm thử layout bổ sung đủ 6 kích thước màn hình và zoom thật 100/125/150%, 4 trạng thái truy cập; kiểm tra tên dài, modal, bảng báo cáo, phiên/CSRF trên tên miền mới. Ảnh trước/sau ở `test-results/layout-before/` và `test-results/layout-after/`. Extension Chromium tạm chỉ dùng thiết lập zoom cho test, không cài vào trình duyệt cá nhân.
 
-`db/schema.sql` là cấu trúc thiết lập mới. Migration có thể chạy lại, không DROP/TRUNCATE dữ liệu. Trước khi chạy migration trên database đang dùng, tạo backup và kiểm tra phục hồi vào database riêng. Backup chứa dữ liệu nhạy cảm: lưu ngoài Git, chỉ người có quyền mới được đọc. Không restore đè database phát triển.
+Chính sách xử lý đồng thời: mọi giao dịch lưu thông khóa checkpoint thư viện và hàng liên quan trong transaction, bao gồm khóa bạn đọc khi kiểm hạn mức; UNIQUE generated column chặn hai khoản đang mở cho một bản. Cách tuần tự hóa này phù hợp quy mô hiện tại, chưa kiểm thử tải lớn. Lỗi hoàn tác toàn bộ giao dịch; DDLmigration cóautocommit và cầnbackup riêng.
 
-Chi tiết API xem [docs/api.md](docs/api.md), thiết kế/kiểm chứng xem [docs/implementation-plan.md](docs/implementation-plan.md).
-
-### Sao lưu và phục hồi có kiểm soát
+## Backup và phục hồi
 
 ```powershell
 npm run backup
-node scripts/restore.js "C:\Users\TEN_BAN\.uniborrow-backups\uniborrow-TIMESTAMP.json" uniborrow_restore_kiemtra
+node scripts/restore.js "C:\DuongDanRieng\library-TIMESTAMP.backup.json" uniborrow_restore_kiemtra
 ```
 
-`backup` tự phục hồi thử, so sánh SHA-256 dữ liệu từng bảng, rồi chỉ dọn database kiểm chứng do nó vừa tạo. Bản sao lưu nằm trong thư mục `.uniborrow-backups` của tài khoản Windows, ngoài repository. Lệnh `restore` chỉ tạo database **mới** bắt đầu `uniborrow_restore_`, từ chối ghi đè database đã tồn tại. Sau phục hồi, kiểm tra nội dung bằng Workbench trước khi chủ động thay đổi DB_NAME. Không chạy các lệnh xóa database phát triển.
+Backup đủ bảng schema thư viện, bỏ generated column khi chèn phục hồi, đối chiếu SHA256 từng hàng sau restoreDBriêng. Lưu ngoài repo ở `.uniborrow-backups` trong thư mục tài khoảnWindows. Restore chỉ vào database **mới** bắt đầu `uniborrow_restore_`, từ chối ghi đè. Chỉ sử dụng bản backup nội bộ đáng tin cậy vì cóDDL. Không commit SQL/JSONbackup,thôngtinđăngnhập/cookie.
 
-### Quyết định tương thích
+Thiết lập mới dùngschema thư viện trực tiếp. Database bản trước cần quy trình chuyển đổi đã phê duyệt riêng: xem docs/LOAI_BO_THIET_BI.md và scripts/migrate.js. Lệnh migration thông thường từ chối tự xóa bảng cũ nếu không có inventory cụ thể đã được duyệt vàbackup phục hồi kiểm chứng. Không tự áp lệnh chuyển đổi lên database khác.
 
-Đăng ký dùng mật khẩu 8–128 ký tự; CLI Admin yêu cầu 10–128 ký tự. CLI từ chối email đã có để không tự đổi quyền hoặc mật khẩu. Chưa tạo Admin trên database đang dùng: chạy `npm run create-admin` và tự chọn thông tin đăng nhập. Migration bổ sung bảng `sessions`, CHECK kho không âm, số lượng chi tiết dương và thứ tự ngày; không đổi tài khoản, lịch sử hoặc lượng kho hiện có.
+API: docs/api.md. Trạng thái thực hiện: docs/TIEN_DO.md. Chỉ một agent, không sub-agent; không tựpush/merge/deploy.
 
-Sửa kho dùng kiểm tra `expectedQuantity`: nếu số lượng đã đổi sau lúc mở form, lưu sẽ bị từ chối (409). Đóng form, tải lại danh sách và mở lại thiết bị trước khi sửa. Thay đổi mô tả/tên không gửi lại số lượng cũ.
-
-Phục hồi chỉ dùng bản sao lưu nội bộ đáng tin cậy: file JSON chứa câu lệnh tạo bảng. Khi production sau **một** reverse proxy HTTPS đáng tin cậy, có thể đặt TRUST_PROXY=true; không bật nếu cho phép truy cập trực tiếp từ bên ngoài.
+Bản đã xử lý mất/hỏng nhưng sau đó tìm lại/sửa chữa: trong Chi tiết, chọn Xác nhận phục hồi bản, nhập căn cứ và xác nhận đã kiểm tra thực tế. Chỉ bản không còn khoản mượn mở mới được chuyển chờ xếp giá; vẫn cần xác nhận Xếp giá riêng để sẵn sàng.

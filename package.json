@@ -1,7 +1,7 @@
 {
   "name": "uniborrow",
   "version": "1.0.0",
-  "description": "Quản lý mượn trả thiết bị học tập UniBorrow",
+  "description": "UniBorrow — Quản lý thư viện và mượn trả tài liệu vật lý",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",
@@ -12,7 +12,8 @@
     "backup": "node scripts/backup.js",
     "test": "node --test --test-concurrency=1 test/*.test.js",
     "test:api": "node --test test/integration.test.js",
-    "test:browser": "node --test test/browser.test.js"
+    "test:browser": "node --test test/browser.test.js",
+    "test:layout": "node --test test/layout.test.js"
   },
   "keywords": [],
   "author": "",
