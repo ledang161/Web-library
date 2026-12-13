@@ -8,3 +8,16 @@ backups/
 test-results/
 playwright-report/
 *.backup.json
+# Private reports, local exports and generated files are not application source.
+/output/
+/report-work/
+.cache/
+__pycache__/
+*.pyc
+*.tmp
+*.dump.sql
+*.backup.sql
+*.pem
+*.key
+.DS_Store
+Thumbs.db

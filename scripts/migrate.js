@@ -1,38 +1,85 @@
-const fs = require('node:fs/promises');
-const path = require('node:path');
-require('dotenv').config({ quiet: true });
-const mysql = require('mysql2/promise');
-
+const fs = require("node:fs/promises");
+const path = require("node:path");
+require("dotenv").config({ quiet: true });
+const mysql = require("mysql2/promise");
 function config(database = process.env.DB_NAME) {
-    return { host: process.env.DB_HOST, port: Number(process.env.DB_PORT || 3306), user: process.env.DB_USER,
-        password: process.env.DB_PASSWORD, database, dateStrings: true };
+  return {
+    host: process.env.DB_HOST,
+    port: Number(process.env.DB_PORT || 3306),
+    user: process.env.DB_USER,
+    password: process.env.DB_PASSWORD,
+    database,
+    dateStrings: true,
+  };
 }
 async function runSql(pool, file) {
-    const source = await fs.readFile(path.join(__dirname, '..', 'db', file), 'utf8');
-    for (const statement of source.split(';').map(s => s.trim()).filter(Boolean)) await pool.query(statement);
+  const sql = await fs.readFile(path.join(__dirname, "..", "db", file), "utf8");
+  for (const s of sql
+    .split(";")
+    .map((x) => x.trim())
+    .filter(Boolean))
+    await pool.query(s);
 }
-async function migrate(pool) {
-    await runSql(pool, 'schema.sql');
-    const constraints = [
-        ['equipment', 'equipment_quantity_nonnegative', 'quantity >= 0'],
-        ['borrow_details', 'borrow_detail_quantity_positive', 'quantity > 0'],
-        ['borrow_requests', 'borrow_request_date_order', 'return_date >= borrow_date']
-    ];
-    for (const [table, name, condition] of constraints) {
-        const [[invalid]] = await pool.query(`SELECT COUNT(*) AS n FROM ${table} WHERE NOT (${condition})`);
-        if (invalid.n) throw new Error(`Dữ liệu ${table} vi phạm ${name}; hãy sửa dữ liệu trước. Migration không tự xóa/sửa dữ liệu.`);
-        const [existing] = await pool.query('SELECT CONSTRAINT_NAME FROM information_schema.TABLE_CONSTRAINTS WHERE CONSTRAINT_SCHEMA=DATABASE() AND TABLE_NAME=? AND CONSTRAINT_NAME=?', [table, name]);
-        if (!existing.length) await pool.query(`ALTER TABLE ${table} ADD CONSTRAINT ${name} CHECK (${condition})`);
+async function migrate(pool, options = {}) {
+  const [old] = await pool.query(
+    "SELECT TABLE_NAME name FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('equipment','borrow_requests','borrow_details')",
+  );
+  if (old.length) {
+    if (!options.approvedInventory)
+      throw Error(
+        "Database cũ cần backup đã kiểm chứng và inventory đã được xác nhận. Không tự xóa.",
+      );
+    const approved = options.approvedInventory;
+    for (const table of ["equipment", "borrow_requests", "borrow_details"]) {
+      if (!old.some((t) => t.name === table)) continue;
+      const [rows] = await pool.query("SELECT * FROM ?? ORDER BY id", [table]);
+      const expected = approved[table];
+      if (!expected || JSON.stringify(rows) !== JSON.stringify(expected))
+        throw Error("Dữ liệu khác tập xóa được duyệt: " + table);
     }
+    // MySQL DDL commits independently. Drop children first; checkpoints allow safe resume.
+    for (const table of ["borrow_details", "borrow_requests", "equipment"])
+      if (old.some((t) => t.name === table))
+        await pool.query("DROP TABLE ??", [table]);
+  }
+  await runSql(pool, "schema.sql");
+  const [roles] = await pool.query(
+    "SELECT COLUMN_TYPE t FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='users' AND COLUMN_NAME='role'",
+  );
+  if (roles[0].t.includes("'student'")) {
+    await pool.query(
+      "ALTER TABLE users MODIFY role ENUM('student','reader','librarian','admin') NOT NULL DEFAULT 'reader'",
+    );
+    await pool.query("UPDATE users SET role='reader' WHERE role='student'");
+    await pool.query(
+      "ALTER TABLE users MODIFY role ENUM('reader','librarian','admin') NOT NULL DEFAULT 'reader'",
+    );
+  }
+  await pool.query(
+    "INSERT IGNORE INTO reader_profiles(user_id) SELECT id FROM users WHERE role='reader'",
+  );
+  await pool.query(
+    "INSERT IGNORE INTO schema_migrations(version) VALUES('002_library_physical')",
+  );
 }
 async function main() {
-    if (!process.env.DB_NAME || !/^[A-Za-z0-9_]+$/.test(process.env.DB_NAME)) throw new Error('DB_NAME không hợp lệ');
-    const server = await mysql.createConnection(config(null));
-    try { await server.query('CREATE DATABASE IF NOT EXISTS ?? CHARACTER SET utf8mb4', [process.env.DB_NAME]); }
-    finally { await server.end(); }
-    const pool = mysql.createPool(config());
-    try { await migrate(pool); if (process.argv.includes('--seed')) await runSql(pool, 'seed.sql'); console.log('Migration hoàn thành; dữ liệu hiện có được giữ nguyên.'); }
-    finally { await pool.end(); }
+  const pool = mysql.createPool(config());
+  try {
+    let approvedInventory;
+    if (process.argv.includes("--approved-inventory")) {
+      const file =
+        process.argv[process.argv.indexOf("--approved-inventory") + 1];
+      approvedInventory = JSON.parse(await fs.readFile(file, "utf8"));
+    }
+    await migrate(pool, { approvedInventory });
+    console.log("Schema thư viện sẵn sàng. Không thêm dữ liệu giả.");
+  } finally {
+    await pool.end();
+  }
 }
-if (require.main === module) main().catch(error => { console.error(error.code || error.message); process.exitCode = 1; });
-module.exports = { migrate, config, runSql };
+if (require.main === module)
+  main().catch((e) => {
+    console.error(e.code || e.message);
+    process.exitCode = 1;
+  });
+module.exports = { config, migrate, runSql };
