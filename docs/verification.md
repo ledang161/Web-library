@@ -2,6 +2,8 @@
 
 ## Đợt kho khởi tạo — kết quả mới nhất
 
+**Clone sạch từ GitHub đã kiểm chứng:** mã nguồn 1785b119d0d71aba102b6e2f7534cf70f6997c91 trên codex/modern-library-ui. Trong thư mục tạm mới, npm ci đạt (audit 0), migrate đạt, seed 100/442 và chạy lại thêm 0; Express phục vụ HTML mới, API/MySQL, CSS/JS/font/minh họa thành công, Admin chưa đăng nhập bị chặn. npm test tại bản clone đạt **24/24**, không bỏ qua, khoảng 92 giây; gồm 84 trường hợp layout. Không copy .env hoặc backup thật vào clone; kết nối kiểm thử truyền qua biến môi trường, database mới đã được dọn sau kiểm chứng. Bản clone không làm thay đổi mã nguồn hoặc database vận hành.
+
 **Kiểm live trên database chính:** duyệt đủ 100 đầu bằng Chromium, 62 bìa nguồn/38 minh họa, 0 ảnh hỏng, 0 request thất bại, 0 pageerror hoặc CSP error; đã sửa host redirect archive.org/*.archive.org cho ảnh. Admin cũ đăng nhập, dashboard 100/442, đăng xuất và API xác nhận user=null. Chỉ đọc kho, không tạo giao dịch. Ảnh tại test-results/catalog-live/{home,grid,list,detail,admin,mobile}.png; CBTV với bộ seed ở test-results/dataset/librarian-dashboard.png (tài khoản test/DB riêng).
 
 - npm test đạt **24/24**, 0 fail/skip, khoảng 59 giây; MySQL thật và Chromium. Sau chỉnh vị trí thông báo dữ liệu mẫu, chạy lại test:layout đạt **84/84**, 0 lỗi bố cục. npm audit: **0 vulnerabilities**. Không có build/bundler.
@@ -86,3 +88,79 @@ Chưatesttải lớn/HTTPSproduction. Giao dịch tuần tự hóa bằngcheckpo
 Bổ sung kiểm chứng cuối: quy trình phục hồi bản mất/hỏng đã được xử lý xong yêu cầu xác nhận thực tế và ghi căn cứ, chuyển chờ xếp giá, chặn người không có quyền và chặn thao tác lặp. Gia hạn không được chấp thuận nếu đầu tài liệu đã ngừng lưu thông.
 
 Backup schema thư viện đang dùng sau chuyển đổi đã được phục hồi thử thành công: `%USERPROFILE%\.uniborrow-backups\library-1797074773813.backup.json`. Đây là bản phục hồi dùng với scripts/restore.js hiện hành, khác fullSQL trước chuyển đổi chỉ dành khôi phục sự cố.
+
+## Danh sách file trong đợt UI và kho
+
+41 file thêm, 28 file sửa, 0 file xóa so với ed26c86. A = thêm, M = sửa. Không bao gồm dữ liệu riêng/backup/kết quả test.
+
+```text
+M	.env.example
+M	.gitignore
+M	AGENTS.md
+M	HUONG_DAN_CHUYEN_MAY.md
+M	README.md
+M	app.js
+M	db/schema.sql
+A	docs/ASSETS.md
+A	docs/DATASET.md
+A	docs/GIAO_DIEN_HIEN_DAI.md
+A	docs/KE_HOACH_UI_HIEN_DAI.md
+M	docs/TIEN_DO.md
+M	docs/api.md
+M	docs/verification.md
+A	lib/cover-images.js
+M	lib/library-policy.js
+A	lib/library-presentation.js
+M	lib/library-service.js
+M	package-lock.json
+M	package.json
+A	public/assets/fonts/LICENSE.txt
+A	public/assets/fonts/be-vietnam-pro-latin-400-normal.woff2
+A	public/assets/fonts/be-vietnam-pro-latin-500-normal.woff2
+A	public/assets/fonts/be-vietnam-pro-latin-600-normal.woff2
+A	public/assets/fonts/be-vietnam-pro-latin-700-normal.woff2
+A	public/assets/fonts/be-vietnam-pro-latin-ext-400-normal.woff2
+A	public/assets/fonts/be-vietnam-pro-latin-ext-500-normal.woff2
+A	public/assets/fonts/be-vietnam-pro-latin-ext-600-normal.woff2
+A	public/assets/fonts/be-vietnam-pro-latin-ext-700-normal.woff2
+A	public/assets/fonts/be-vietnam-pro-vietnamese-400-normal.woff2
+A	public/assets/fonts/be-vietnam-pro-vietnamese-500-normal.woff2
+A	public/assets/fonts/be-vietnam-pro-vietnamese-600-normal.woff2
+A	public/assets/fonts/be-vietnam-pro-vietnamese-700-normal.woff2
+A	public/assets/icons/LICENSE.txt
+A	public/assets/icons/sprite.svg
+A	public/assets/images/cover-general.svg
+A	public/assets/images/cover-reference_only.svg
+A	public/assets/images/cover-specialist.svg
+A	public/assets/images/cover-textbook.svg
+A	public/assets/images/library-helsinki-640.webp
+A	public/assets/images/library-helsinki-960.webp
+A	public/assets/images/library-helsinki.webp
+A	public/css/fonts.css
+M	public/css/style.css
+M	public/js/admin.js
+A	public/js/catalog-ui.js
+M	public/js/common.js
+A	public/js/dashboard.js
+M	public/js/library-ui.js
+M	public/js/script.js
+A	public/js/shell.js
+M	routes/library.js
+M	scripts/backup.js
+A	scripts/collect-library-metadata.js
+M	scripts/migrate.js
+A	scripts/prepare-ui-assets.js
+M	scripts/restore.js
+A	scripts/seed-library.js
+M	scripts/snapshot.js
+A	seeds/document-copies.json
+A	seeds/documents.json
+A	seeds/selection.json
+M	test/browser.test.js
+A	test/covers.test.js
+A	test/dataset.test.js
+M	test/layout.test.js
+A	test/ui-modern.test.js
+M	views/admin.html
+M	views/index.html
+```

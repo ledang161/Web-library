@@ -61,3 +61,5 @@ Server chạy http://localhost:3000. Bước dùng tiếp: đăng nhập Admin c
 - Chỉ tự review do yêu cầu một agent. Không coi test đạt là chứng minh mọi trường hợp ngoài phạm vi.
 
 Kiểm live sau rà soát trực quan: 62 bìa/38 minh họa, 100 ảnh hiển thị, không lỗi JS/CSP/request. Loại 4 ảnh ứng viên sai/chưa đủ căn cứ; không thay sách hoặc số bản.
+
+Kiểm tra phát hành: clone mới từ GitHub mã nguồn 1785b11, npm ci/migrate/seed/seed lặp/Express smoke đạt; npm test ở clone đạt 24/24, gồm 84 layout case. Mã nguồn và UI trong working tree sạch trước khi ghi kết quả tài liệu. Phát hành nhánh mặc định dùng fast-forward, không force/reset/xóa lịch sử hoặc nhánh tính năng; xác nhận kết quả bằng git ls-remote.
