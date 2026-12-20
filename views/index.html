@@ -3,128 +3,691 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>UniBorrow · Thư viện</title>
+    <meta name="theme-color" content="#142D4E" />
+    <title>UniBorrow · Thư viện đại học</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/fonts.css" />
     <link rel="stylesheet" href="/css/style.css" />
   </head>
-  <body>
-    <header>
-      <a class="brand" href="/">UniBorrow</a>
-      <nav aria-label="Điều hướng">
-        <a href="#catalog">Tra cứu</a><a href="#requests">Phiếu mượn</a
-        ><a href="#loans">Khoản mượn</a
-        ><a id="adminLink" href="/admin" hidden>Cán bộ thư viện</a
-        ><span id="currentUser"></span
-        ><button id="logout" class="secondary" hidden>Đăng xuất</button>
+  <body class="reader-page">
+    <a class="skip-link" href="#mainContent">Đến nội dung chính</a>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="UniBorrow trang chủ"
+        ><span class="brand-mark"
+          ><svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <use href="/assets/icons/sprite.svg#book-open"></use></svg></span
+        ><span>UniBorrow<small>THƯ VIỆN ĐẠI HỌC</small></span></a
+      >
+      <nav class="primary-nav" aria-label="Điều hướng chính">
+        <a href="/">Trang chủ</a><a href="#catalog">Tra cứu tài liệu</a
+        ><a href="/#guide">Hướng dẫn</a
+        ><a href="/#my-library" data-reader-only hidden>Tài liệu của tôi</a
+        ><a href="/#noticesSection" data-reader-only hidden>Thông báo</a>
       </nav>
-    </header>
-    <main>
-      <div class="hero">
-        <p class="eyebrow">THƯ VIỆN · TÀI LIỆU HỌC TẬP</p>
-        <h1>Tra cứu, mượn và theo dõi tài liệu</h1>
-        <p>Phục vụ thứ 2 – thứ 6: 08:00–11:30 và 13:30–16:30 · Quầy P104, nhà A4.</p>
-        <p>
-          Đã duyệt chưa giữ bản. Chỉ hoàn tất cho mượn sau kiểm tra thẻ, hạn mức
-          và bản thực tế.
-        </p>
+      <div class="account-nav">
+        <a
+          id="adminLink"
+          href="/admin"
+          class="staff-link"
+          hidden
+          data-icon="layout-dashboard"
+          >Cán bộ thư viện</a
+        ><a href="/login" class="button secondary login-link" data-guest-only
+          >Đăng nhập</a
+        ><span id="currentUser"></span
+        ><button id="logout" class="quiet" hidden data-icon="log-out">
+          Đăng xuất</button
+        ><button
+          id="menuToggle"
+          class="icon-button menu-toggle"
+          aria-label="Mở điều hướng"
+          aria-expanded="false"
+          aria-controls="navDrawer"
+        >
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <use href="/assets/icons/sprite.svg#menu"></use>
+          </svg>
+        </button>
       </div>
-      <div id="message" class="notice" role="status" hidden></div>
-      <section id="tai-khoan" class="panel">
-        <h2 id="authTitle">Đăng nhập</h2>
-        <p>
-          Đăng nhập bằng tài khoản bạn đọc để gửi yêu cầu mượn và xem lịch sử.
-        </p>
-        <form id="authForm" class="form-grid">
-          <label id="nameLabel" hidden
-            >Họ và tên<input
-              id="authName"
-              name="name"
-              maxlength="100"
-              autocomplete="name" /></label
-          ><label
-            >Email<input
-              id="authEmail"
-              name="email"
-              type="email"
-              required
-              maxlength="100"
-              autocomplete="username" /></label
-          ><label
-            >Mật khẩu<input
-              id="authPassword"
-              name="password"
-              type="password"
-              required
-              maxlength="128"
-              autocomplete="current-password"
-          /></label>
-          <div class="actions">
-            <button id="authSubmit" type="submit" disabled>Đăng nhập</button
-            ><button id="authSwitch" type="button" class="secondary">
-              Tạo tài khoản
+    </header>
+    <div
+      id="message"
+      class="notice toast"
+      role="status"
+      aria-live="polite"
+      hidden
+    >
+      <span class="toast-icon"
+        ><svg
+          class="icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <use href="/assets/icons/sprite.svg#circle-check"></use></svg
+      ></span>
+      <p id="messageText"></p>
+      <button
+        id="dismissMessage"
+        class="icon-button"
+        aria-label="Đóng thông báo"
+      >
+        <svg
+          class="icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <use href="/assets/icons/sprite.svg#x"></use>
+        </svg>
+      </button>
+    </div>
+    <main id="mainContent">
+      <section class="home-hero" id="home">
+        <div class="hero-copy">
+          <p class="eyebrow">KHÔNG GIAN HỌC TẬP · UNIBORROW</p>
+          <h1>Khám phá tri thức,<br /><span>kết nối học tập.</span></h1>
+          <p class="hero-description">
+            Tìm tài liệu phù hợp, gửi yêu cầu mượn và theo dõi hành trình đọc
+            của bạn — trong một không gian thư viện.
+          </p>
+          <form id="heroSearch" class="hero-search" role="search">
+            <label class="sr-only" for="heroQuery">Tìm nhanh tài liệu</label
+            ><svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <use href="/assets/icons/sprite.svg#search"></use></svg
+            ><input
+              id="heroQuery"
+              type="search"
+              placeholder="Tên sách, tác giả hoặc ISBN…"
+              maxlength="300"
+            /><button aria-label="Tra cứu tài liệu">
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <use href="/assets/icons/sprite.svg#arrow-right"></use>
+              </svg>
             </button>
+          </form>
+          <div class="hero-highlights">
+            <span
+              ><svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <use href="/assets/icons/sprite.svg#book-copy"></use>
+              </svg>
+              Danh mục cập nhật</span
+            ><span
+              ><svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <use href="/assets/icons/sprite.svg#shield-check"></use>
+              </svg>
+              Mượn trả minh bạch</span
+            >
           </div>
-        </form>
-        <p id="authHint" class="muted">
-          Chưa có tài khoản? Chọn Tạo tài khoản để đăng ký bạn đọc.
-        </p>
+        </div>
+        <figure class="hero-visual">
+          <img
+            src="/assets/images/library-helsinki.webp"
+            srcset="
+              /assets/images/library-helsinki-640.webp  640w,
+              /assets/images/library-helsinki-960.webp  960w,
+              /assets/images/library-helsinki.webp     1600w
+            "
+            sizes="(max-width: 600px) 92vw, (max-width: 1100px) 46vw, 640px"
+            alt="Các giá sách và ánh sáng tự nhiên tại thư viện đại học ở Helsinki"
+            width="1600"
+            height="1061"
+            fetchpriority="high"
+          />
+          <div class="photo-label">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <use href="/assets/icons/sprite.svg#library"></use>
+            </svg>
+            Một không gian dành cho việc đọc
+          </div>
+          <figcaption>
+            Ảnh minh họa · Jessie Hsu / Unsplash · Thư viện tại Helsinki, không
+            phải ảnh Phenikaa.
+          </figcaption>
+        </figure>
       </section>
-      <section id="profileSection">
-        <h2>Hồ sơ và thẻ của tôi</h2>
-        <div id="profile"></div>
+      <section class="category-section" aria-labelledby="categoriesTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">BẮT ĐẦU TỪ ĐIỀU BẠN QUAN TÂM</p>
+            <h2 id="categoriesTitle">Khám phá theo danh mục</h2>
+          </div>
+          <a href="#catalog" class="text-link"
+            >Xem toàn bộ
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <use href="/assets/icons/sprite.svg#arrow-right"></use></svg
+          ></a>
+        </div>
+        <div id="categoryTiles" class="category-tiles"></div>
       </section>
-      <section>
+      <section id="catalogSection" class="catalog-section">
         <div class="section-heading">
           <h2>Tra cứu tài liệu</h2>
           <div id="catalogActions"></div>
         </div>
-        <form id="filters" class="filters">
-          <label
-            >Tìm tài liệu<input
-              id="search"
-              type="search"
-              placeholder="Nhan đề, tác giả, ISBN, từ khóa, mã"
-              maxlength="300" /></label
-          ><label
-            >Nhóm tài liệu<select id="category">
-              <option value="">Tất cả</option>
-              <option value="textbook">Giáo trình</option>
-              <option value="specialist">Tham khảo chuyên ngành</option>
-              <option value="general">Tham khảo thông thường</option>
-              <option value="reference_only">Không mượn về nhà</option>
-            </select></label
-          ><label
-            >Sắp xếp<select id="sort">
-              <option value="title">Nhan đề A–Z</option>
-              <option value="author">Tác giả A–Z</option>
-              <option value="publication_year">Năm xuất bản mới nhất</option>
-              <option value="added_at">Ngày bổ sung mới nhất</option>
-              <option value="use_count">Lượt mượn nhiều nhất</option>
-              <option value="ddc">Phân loại DDC</option>
-            </select></label
-          ><label>Ngôn ngữ<input id="languageFilter" maxlength="100" /></label
-          ><label
-            >Kiểu tài liệu<input id="formatFilter" maxlength="100" /></label
-          ><label
-            >Từ năm<input
-              id="yearFrom"
-              type="number"
-              min="1000"
-              max="9999" /></label
-          ><label
-            >Đến năm<input
-              id="yearTo"
-              type="number"
-              min="1000"
-              max="9999" /></label
-          ><label
-            >Thứ tự<select id="direction">
-              <option value="asc">Tăng dần</option>
-              <option value="desc">Giảm dần</option>
-            </select></label
-          ><button>Tìm kiếm</button>
+
+        <p class="dataset-notice muted">
+          Bộ seed dùng thông tin thư mục công khai. Số bản và vị trí của bộ seed
+          là mô phỏng đồ án, không phải kho Thư viện Phenikaa.
+        </p>
+        <form id="filters" class="catalog-filters">
+          <div class="search-row">
+            <label class="search-field"
+              ><span>Tìm tài liệu</span
+              ><span class="input-with-icon"
+                ><svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <use href="/assets/icons/sprite.svg#search"></use></svg
+                ><input
+                  id="search"
+                  type="search"
+                  placeholder="Nhan đề, tác giả, ISBN hoặc từ khóa"
+                  maxlength="300" /></span></label
+            ><label
+              >Nhóm tài liệu<select id="category">
+                <option value="">Tất cả danh mục</option>
+                <option value="textbook">Giáo trình</option>
+                <option value="specialist">Tham khảo chuyên ngành</option>
+                <option value="general">Tham khảo thông thường</option>
+                <option value="reference_only">Không mượn về nhà</option>
+              </select></label
+            ><button type="submit" data-icon="search">Tìm kiếm</button>
+          </div>
+          <details class="advanced-filters">
+            <summary>
+              <svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <use href="/assets/icons/sprite.svg#sliders-horizontal"></use>
+              </svg>
+              Bộ lọc nâng cao
+            </summary>
+            <div class="filter-grid">
+              <label
+                >Lọc theo tác giả<input
+                  id="authorFilter"
+                  maxlength="300"
+                  placeholder="Tên tác giả" /></label
+              ><label
+                >Lọc theo nhà xuất bản<input
+                  id="publisherFilter"
+                  maxlength="200"
+                  placeholder="Tên nhà xuất bản" /></label
+              ><label
+                >Học phần / từ khóa chuyên ngành<input
+                  id="subjectFilter"
+                  maxlength="300"
+                  placeholder="Từ khóa hoặc mã học phần" /></label
+              ><label
+                >Tình trạng<select id="availabilityFilter">
+                  <option value="">Tất cả tình trạng</option>
+                  <option value="available">Có bản sẵn sàng</option>
+                  <option value="unavailable">Chưa có bản sẵn sàng</option>
+                  <option value="inactive">Ngừng lưu thông</option>
+                </select></label
+              ><label
+                >Ngôn ngữ<input id="languageFilter" maxlength="100" /></label
+              ><label
+                >Kiểu tài liệu<input id="formatFilter" maxlength="100" /></label
+              ><label
+                >Từ năm<input
+                  id="yearFrom"
+                  type="number"
+                  min="1000"
+                  max="9999" /></label
+              ><label
+                >Đến năm<input id="yearTo" type="number" min="1000" max="9999"
+              /></label>
+            </div>
+            <button
+              type="button"
+              id="resetFilters"
+              class="quiet"
+              data-icon="refresh-cw"
+            >
+              Đặt lại bộ lọc
+            </button>
+          </details>
+          <div class="catalog-toolbar">
+            <span id="resultCount" role="status">Đang tải danh mục…</span>
+            <div class="catalog-display">
+              <label class="compact-label"
+                >Sắp xếp<select id="sort">
+                  <option value="title">Nhan đề A–Z</option>
+                  <option value="author">Tác giả A–Z</option>
+                  <option value="publication_year">Năm xuất bản</option>
+                  <option value="added_at">Mới bổ sung</option>
+                  <option value="use_count">Mượn nhiều nhất</option>
+                  <option value="ddc">Phân loại DDC</option>
+                </select></label
+              ><label class="compact-label"
+                >Thứ tự<select id="direction">
+                  <option value="asc">Tăng dần</option>
+                  <option value="desc">Giảm dần</option>
+                </select></label
+              ><label class="compact-label"
+                >Mỗi trang<select id="pageSize">
+                  <option>12</option>
+                  <option>24</option>
+                  <option>48</option>
+                </select></label
+              >
+              <div
+                class="view-switch"
+                role="group"
+                aria-label="Chế độ hiển thị"
+              >
+                <button
+                  type="button"
+                  id="gridView"
+                  class="icon-button active"
+                  aria-label="Hiển thị lưới"
+                  aria-pressed="true"
+                >
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <use href="/assets/icons/sprite.svg#layout-grid"></use>
+                  </svg></button
+                ><button
+                  type="button"
+                  id="listView"
+                  class="icon-button"
+                  aria-label="Hiển thị danh sách"
+                  aria-pressed="false"
+                >
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <use href="/assets/icons/sprite.svg#list"></use>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
         </form>
-        <div id="catalog" class="cards">Đang tải...</div>
+        <div id="catalog" class="cards catalogue-grid" aria-busy="true">
+          Đang tải...
+        </div>
+        <div id="catalogPagination" class="pagination actions"></div>
+      </section>
+      <section id="discovery" class="discovery-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">TỪ DANH MỤC THƯ VIỆN</p>
+            <h2>Gợi ý cho hành trình đọc</h2>
+          </div>
+        </div>
+        <div
+          class="shelf-tabs"
+          role="group"
+          aria-label="Danh sách tài liệu nổi bật"
+        >
+          <button data-shelf="new" class="active" aria-pressed="true">
+            Mới bổ sung</button
+          ><button data-shelf="popular" aria-pressed="false">
+            Được mượn nhiều</button
+          ><button data-shelf="available" aria-pressed="false">
+            Đang sẵn sàng
+          </button>
+        </div>
+        <div id="discoveryBooks" class="cards catalogue-grid"></div>
+      </section>
+      <section id="guide" class="guide-section">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">ĐƠN GIẢN, RÕ RÀNG</p>
+            <h2>Từ tìm kiếm đến những trang sách</h2>
+          </div>
+          <a href="#policy" class="text-link"
+            >Đọc nội quy
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <use href="/assets/icons/sprite.svg#arrow-up-right"></use></svg
+          ></a>
+        </div>
+        <div class="guide-grid">
+          <article>
+            <span class="step-number">01</span>
+            <h3>Xác minh thẻ bạn đọc</h3>
+            <p>
+              Cán bộ xác minh nhóm đối tượng và thẻ thư viện. Đăng nhập không
+              thay thế việc kiểm tra thẻ.
+            </p>
+          </article>
+          <article>
+            <span class="step-number">02</span>
+            <h3>Tra cứu tài liệu</h3>
+            <p>
+              Tìm theo nhan đề, tác giả, ISBN hoặc chủ đề; xem các bản và tình
+              trạng sẵn sàng.
+            </p>
+          </article>
+          <article>
+            <span class="step-number">03</span>
+            <h3>Lập phiếu yêu cầu</h3>
+            <p>
+              Chọn tài liệu, đồng ý nội quy và gửi phiếu trực tuyến; cán bộ cũng
+              có thể ghi phiếu tại quầy.
+            </p>
+          </article>
+          <article>
+            <span class="step-number">04</span>
+            <h3>Xác nhận bản trong kho</h3>
+            <p>
+              Cán bộ tìm và xác nhận từng bản tài liệu. Phiếu đã duyệt chưa giữ
+              bản.
+            </p>
+          </article>
+          <article>
+            <span class="step-number">05</span>
+            <h3>Hoàn tất cho mượn</h3>
+            <p>
+              Mang thẻ đến quầy. Cán bộ kiểm tra hạn mức, bản thực tế và ghi
+              nhận ngày mượn, hạn trả.
+            </p>
+          </article>
+          <article>
+            <span class="step-number">06</span>
+            <h3>Trả tại thư viện</h3>
+            <p>
+              Mang tài liệu đến quầy P104, nhà A4 để cán bộ ghi nhận tiếp nhận
+              trả.
+            </p>
+          </article>
+          <article>
+            <span class="step-number">07</span>
+            <h3>Hoàn tất thu hồi và xử lý</h3>
+            <p>
+              Cán bộ kiểm tra tình trạng, xử lý mất/hỏng hoặc yêu cầu gia hạn
+              theo đúng điều kiện.
+            </p>
+          </article>
+          <article>
+            <span class="step-number">08</span>
+            <h3>Xếp tài liệu về giá</h3>
+            <p>
+              Bản bình thường chờ xác nhận xếp giá; chỉ sẵn sàng khi không có
+              đặt trước hoặc vấn đề cần xử lý.
+            </p>
+          </article>
+        </div>
+      </section>
+      <section class="service-strip">
+        <div>
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <use href="/assets/icons/sprite.svg#clock"></use>
+          </svg>
+          <div>
+            <h3>Giờ phục vụ</h3>
+            <p>Thứ 2 – thứ 6 · 08:00–11:30 và 13:30–16:30</p>
+          </div>
+        </div>
+        <div>
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <use href="/assets/icons/sprite.svg#library"></use>
+          </svg>
+          <div>
+            <h3>Nhận và trả tài liệu</h3>
+            <p>Quầy P104, nhà A4 · Mang theo thẻ thư viện hợp lệ.</p>
+          </div>
+        </div>
+      </section>
+      <section id="tai-khoan" class="auth-panel">
+        <div class="auth-visual">
+          <img
+            src="/assets/images/library-helsinki.webp"
+            srcset="
+              /assets/images/library-helsinki-640.webp  640w,
+              /assets/images/library-helsinki-960.webp  960w,
+              /assets/images/library-helsinki.webp     1600w
+            "
+            sizes="(max-width: 600px) 92vw, (max-width: 1100px) 46vw, 640px"
+            alt="Ảnh minh họa thư viện tại Helsinki"
+            width="1600"
+            height="1061"
+            loading="lazy"
+          />
+          <div>
+            <p class="eyebrow">UNIBORROW LIBRARY</p>
+            <h2>Một tài khoản.<br />Cả hành trình đọc.</h2>
+            <p>Tra cứu, gửi phiếu và theo dõi tài liệu của bạn.</p>
+            <small>Ảnh minh họa · Jessie Hsu / Unsplash</small>
+          </div>
+        </div>
+        <div class="auth-content">
+          <span class="auth-symbol"
+            ><svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <use href="/assets/icons/sprite.svg#book-open"></use></svg
+          ></span>
+          <p class="eyebrow">CHÀO MỪNG BẠN ĐẾN UNIBORROW</p>
+          <h2 id="authTitle">Đăng nhập</h2>
+          <p class="muted">
+            Tiếp tục hành trình học tập với tài khoản của bạn.
+          </p>
+          <form id="authForm" class="form-grid">
+            <label id="nameLabel" hidden
+              >Họ và tên<input
+                id="authName"
+                name="name"
+                maxlength="100"
+                autocomplete="name" /></label
+            ><label
+              >Email<input
+                id="authEmail"
+                name="email"
+                type="email"
+                required
+                maxlength="100"
+                autocomplete="username" /></label
+            ><label
+              >Mật khẩu<span class="password-field"
+                ><input
+                  id="authPassword"
+                  name="password"
+                  type="password"
+                  required
+                  maxlength="128"
+                  autocomplete="current-password" /><button
+                  type="button"
+                  id="passwordToggle"
+                  class="icon-button"
+                  aria-label="Hiện mật khẩu"
+                  aria-pressed="false"
+                >
+                  <svg
+                    class="icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <use href="/assets/icons/sprite.svg#eye"></use>
+                  </svg></button></span
+            ></label>
+            <div class="actions">
+              <button id="authSubmit" type="submit" disabled>Đăng nhập</button
+              ><button id="authSwitch" type="button" class="secondary">
+                Tạo tài khoản
+              </button>
+            </div>
+          </form>
+          <p id="authHint" class="muted">
+            Chưa có tài khoản? Chọn Tạo tài khoản để đăng ký bạn đọc.
+          </p>
+          <p class="auth-footnote">
+            <svg
+              class="icon"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <use href="/assets/icons/sprite.svg#shield-check"></use>
+            </svg>
+            Tài khoản mới cần xác minh hồ sơ và thẻ tại thư viện.
+          </p>
+        </div>
+      </section>
+      <div id="my-library" class="personal-intro" data-reader-only hidden>
+        <p class="eyebrow">KHÔNG GIAN CỦA BẠN</p>
+        <h2>Tài liệu của tôi</h2>
+        <p>Theo dõi phiếu, thời hạn và lịch sử mượn trả.</p>
+        <div id="readerStats" class="stats reader-stats"></div>
+      </div>
+      <section id="profileSection">
+        <h2>Hồ sơ và thẻ của tôi</h2>
+        <div id="profile"></div>
       </section>
       <section id="basketSection">
         <h2>Phiếu yêu cầu cung cấp tài liệu · BM.01</h2>
@@ -142,6 +705,17 @@
       </section>
       <section id="loansSection">
         <h2>Mượn và trả tài liệu</h2>
+        <div class="loan-controls">
+          <label
+            >Hiển thị khoản mượn<select id="loanFilter">
+              <option value="all">Tất cả và lịch sử</option>
+              <option value="active">Đang mượn / chưa thu hồi</option>
+              <option value="soon">Sắp đến hạn (3 ngày)</option>
+              <option value="overdue">Quá hạn</option>
+              <option value="history">Đã hoàn tất thu hồi</option>
+            </select></label
+          >
+        </div>
         <div id="loans" class="request-list">Đang tải...</div>
       </section>
       <section id="renewalsSection">
@@ -156,12 +730,55 @@
         <h2>Thông báo</h2>
         <div id="notices" class="request-list">Đang tải...</div>
       </section>
-      <section id="policy">
-        <h2>Nội quy mượn tài liệu · BM.03</h2>
+      <details id="policy" class="policy-panel">
+        <summary>
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <use href="/assets/icons/sprite.svg#file-text"></use>
+          </svg>
+          Nội quy mượn tài liệu · BM.03
+        </summary>
         <div id="policyText"></div>
-      </section>
+      </details>
     </main>
-    <footer>UniBorrow · Thư viện tài liệu vật lý</footer>
+    <footer>
+      <div class="footer-inner">
+        <div>
+          <a class="brand" href="/" aria-label="UniBorrow trang chủ"
+            ><span class="brand-mark"
+              ><svg
+                class="icon"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <use
+                  href="/assets/icons/sprite.svg#book-open"
+                ></use></svg></span
+            ><span>UniBorrow<small>THƯ VIỆN ĐẠI HỌC</small></span></a
+          >
+          <p>Không gian kết nối bạn đọc và tài liệu học thuật.</p>
+        </div>
+        <div>
+          <strong>Đồng hành cùng việc học</strong
+          ><a href="/#guide">Hướng dẫn mượn trả</a
+          ><a href="/#policy">Nội quy thư viện</a
+          ><span>UniBorrow · Tài liệu vật lý</span>
+        </div>
+      </div>
+    </footer>
     <dialog id="confirmDialog" aria-labelledby="confirmTitle">
       <h2 id="confirmTitle">Xác nhận thao tác</h2>
       <p id="confirmText"></p>
@@ -181,8 +798,34 @@
       <form id="editorForm" class="form-grid"></form>
       <button id="closeEditor" class="secondary">Đóng</button>
     </dialog>
+    <dialog id="navDrawer" class="nav-drawer" aria-label="Điều hướng">
+      <div class="section-heading">
+        <strong>UniBorrow</strong
+        ><button
+          id="closeDrawer"
+          class="icon-button"
+          aria-label="Đóng điều hướng"
+        >
+          <svg
+            class="icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <use href="/assets/icons/sprite.svg#x"></use>
+          </svg>
+        </button>
+      </div>
+      <div id="drawerLinks"></div>
+    </dialog>
     <script src="/js/common.js"></script>
+    <script src="/js/shell.js"></script>
     <script src="/js/library-ui.js"></script>
+    <script src="/js/catalog-ui.js"></script>
     <script src="/js/script.js"></script>
   </body>
 </html>
