@@ -15,6 +15,16 @@ Quyền: Reader=bạn đọc chỉ dữ liệumình; Staff=admin/librarian; Admi
 
 ## Danh mục
 
+Metadata ảnh mới: cover_image_path (URL cục bộ), cover_image_source, cover_image_alt, cover_image_kind (official/illustration). Client không được gán đường dẫn tùy ý qua CRUD tài liệu. API danh sách vẫn trả array để tương thích; UI lọc/sắp xếp/phân trang thật phía trình duyệt. Chi tiết bổ sung borrowing_policy cho chính bạn đọc đăng nhập và related từ danh mục thật; không thay điều kiện mượn.
+
+- POST /api/documents/:id/cover: Staff + CSRF, body binary với Content-Type image/jpeg, image/png hoặc image/webp; query source, alt?, kind=official|illustration, rights_confirmed=true. Giới hạn 5 MB/24 triệu pixel, từ chối ảnh động/file giả/SVG; lưu WebP dưới tên UUID. Không nhận URL tải ngoài.
+- PATCH /api/documents/:id/cover: Staff + CSRF, JSON {source,alt,kind,rights_confirmed:true}, chỉ sửa metadata khi đã có ảnh.
+- DELETE /api/documents/:id/cover: Staff + CSRF, xóa bìa và dùng fallback minh họa; giữ nguyên tài liệu/bản/lịch sử.
+- GET /media/covers/:UUID.webp: ảnh công khai của đầu tài liệu, không phục vụ file tùy ý trong thư mục upload.
+- GET /login: giao diện đăng nhập, giữ cơ chế /api/auth/* cũ.
+
+GET /api/stats bổ sung available_copies, borrowed_copies, awaiting_shelving, pending_renewals, active_reservations và charts {copies,readers,categories,checkouts,returns}. Chỉ Staff; số liệu từ SQL thật. returns ghi nhận tiếp nhận trả vật lý, không tự tính khoản mất/hỏng được đóng là đã nhận lại tài liệu.
+
 | Method | Route | Quyền / dữ liệu |
 |---|---|---|
 |GET|/api/documents|Công khai, q/category; trảmetadata+sốbản sẵn sàng+tổng+lượtmượn|
@@ -75,3 +85,7 @@ GET /api/events (Staff):1000sựkiệngầnnhất,actor/thời điểm/details;k
 BM.01–05 rendertronggiao diệnCBTV bằngAPIcóquyền,văn bảnđộng dùngtextContent,khôngHTMLngười dùng. NútIn dùngtrìnhduyệt,khôngtíchhợpdịchvụngoài.
 
 Bản đã hoàn tất xử lý mất/hỏng nhưng sau đó được tìm lại/sửa chữa: Staff dùngPOST `/api/copies/:id/recover` với `{condition_confirmed:true,note}`. Chỉ bảnlost/damaged không còn khoảnmượnmở đượcphép; chuyểnchờxếpgiá vàghi audit, khôngtựavailable. Giao diệnChi tiếtcóbướcXácnhậnphụchồi tươngứng.
+
+## Bìa liên kết và tìm không dấu
+
+GET /api/documents?q=... chuẩn hóa dấu tiếng Việt/đ ở cả từ khóa và dữ liệu; tìm tên, tác giả, ISBN, mã và metadata như trước. Quyền không đổi. Bộ seed có thể lưu URL trực tiếp HTTPS covers.openlibrary.org/b/id/ID-L.jpg?default=false trong cover_image_path; không nhận URL tùy ý ở API upload, không server fetch. CSP cho phép host Covers cùng archive.org/*.archive.org để theo chuyển hướng lưu ảnh của nguồn, giao diện có fallback local. DELETE hoặc thay ảnh liên kết chỉ cập nhật metadata, không xóa file bên ngoài. Backup lưu URL trong bảng documents, không tải/mirror bìa bên ngoài.

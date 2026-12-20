@@ -1,0 +1,233 @@
+[
+  {
+    "name": "Công nghệ thông tin",
+    "count": 15,
+    "vi": [
+      "lập trình",
+      "công nghệ thông tin",
+      "cơ sở dữ liệu",
+      "tin học"
+    ],
+    "en": [
+      "Introduction to Algorithms",
+      "Clean Code",
+      "The Pragmatic Programmer",
+      "Design Patterns",
+      "Database System Concepts",
+      "Operating System Concepts",
+      "Computer Networking",
+      "Computer Organization and Design",
+      "Code Complete",
+      "The C Programming Language",
+      "Programming Python",
+      "Computer Systems",
+      "Introduction to Java Programming",
+      "Effective Java",
+      "Software Engineering",
+      "The Mythical Man-Month",
+      "Refactoring",
+      "Structure and Interpretation of Computer Programs",
+      "Introduction to the Theory of Computation",
+      "Computer Networks"
+    ]
+  },
+  {
+    "name": "Trí tuệ nhân tạo và khoa học dữ liệu",
+    "count": 10,
+    "vi": [
+      "trí tuệ nhân tạo",
+      "khai phá dữ liệu",
+      "học máy"
+    ],
+    "en": [
+      "Artificial Intelligence A Modern Approach",
+      "Deep Learning",
+      "Pattern Recognition and Machine Learning",
+      "Python for Data Analysis",
+      "Machine Learning",
+      "Data Mining Concepts and Techniques",
+      "The Elements of Statistical Learning",
+      "Speech and Language Processing",
+      "Reinforcement Learning An Introduction",
+      "Hands-On Machine Learning",
+      "Deep Learning with Python",
+      "Introduction to Machine Learning",
+      "Understanding Machine Learning",
+      "Practical Statistics for Data Scientists"
+    ]
+  },
+  {
+    "name": "Điện – Điện tử",
+    "count": 10,
+    "vi": [
+      "mạch điện",
+      "điện tử",
+      "kỹ thuật điện"
+    ],
+    "en": [
+      "Fundamentals of Electric Circuits",
+      "Microelectronic Circuits",
+      "Electronic Devices and Circuit Theory",
+      "Digital Design",
+      "The Art of Electronics",
+      "Principles of Electric Machines",
+      "Signals and Systems",
+      "Power Electronics",
+      "Digital Signal Processing",
+      "Electric Machinery Fundamentals"
+    ]
+  },
+  {
+    "name": "Cơ khí và Cơ điện tử",
+    "count": 10,
+    "vi": [
+      "cơ khí",
+      "cơ học",
+      "cơ điện tử"
+    ],
+    "en": [
+      "Engineering Mechanics Statics",
+      "Engineering Mechanics Dynamics",
+      "Mechanics of Materials",
+      "Mechanical Engineering Design",
+      "Mechatronics",
+      "Theory of Machines and Mechanisms",
+      "Fundamentals of Fluid Mechanics",
+      "Fundamentals of Thermodynamics",
+      "Manufacturing Engineering and Technology",
+      "Introduction to Robotics"
+    ]
+  },
+  {
+    "name": "Toán học và Vật lý",
+    "count": 10,
+    "vi": [
+      "giải tích",
+      "đại số tuyến tính",
+      "vật lý đại cương",
+      "xác suất"
+    ],
+    "en": [
+      "Calculus",
+      "Linear Algebra and Its Applications",
+      "Fundamentals of Physics",
+      "University Physics",
+      "Introduction to Probability",
+      "Mathematical Methods for Physicists",
+      "Differential Equations",
+      "Discrete Mathematics and Its Applications",
+      "Introduction to Electrodynamics",
+      "Classical Mechanics",
+      "Introduction to Quantum Mechanics",
+      "Mathematical Analysis",
+      "Elementary Linear Algebra"
+    ]
+  },
+  {
+    "name": "Kinh tế và Quản trị kinh doanh",
+    "count": 10,
+    "vi": [
+      "kinh tế vi mô",
+      "kinh tế vĩ mô",
+      "quản trị",
+      "kinh tế học"
+    ],
+    "en": [
+      "Principles of Economics",
+      "Marketing Management",
+      "Financial Management",
+      "The Lean Startup",
+      "Competitive Strategy",
+      "Organizational Behavior",
+      "Corporate Finance",
+      "Management",
+      "The Wealth of Nations",
+      "Essentials of Economics"
+    ]
+  },
+  {
+    "name": "Y học và Dược học",
+    "count": 10,
+    "vi": [
+      "sinh lý học",
+      "dược lý",
+      "giải phẫu",
+      "y học"
+    ],
+    "en": [
+      "Gray's Anatomy for Students",
+      "Textbook of Medical Physiology",
+      "Lehninger Principles of Biochemistry",
+      "Basic and Clinical Pharmacology",
+      "Robbins Basic Pathology",
+      "Medical Microbiology",
+      "Clinically Oriented Anatomy",
+      "Harrison's Principles of Internal Medicine",
+      "Medical Biochemistry",
+      "Human Anatomy and Physiology"
+    ]
+  },
+  {
+    "name": "Ngoại ngữ",
+    "count": 10,
+    "vi": [
+      "tiếng Anh",
+      "ngữ pháp tiếng Anh",
+      "tiếng Nhật"
+    ],
+    "en": [
+      "English Grammar in Use",
+      "Essential Grammar in Use",
+      "English Vocabulary in Use",
+      "Oxford Word Skills",
+      "Practical English Usage",
+      "A Communicative Grammar of English",
+      "Understanding and Using English Grammar",
+      "English Pronunciation in Use",
+      "Oxford Advanced Learner's Dictionary",
+      "Longman Dictionary of Contemporary English"
+    ]
+  },
+  {
+    "name": "Kỹ năng mềm",
+    "count": 5,
+    "vi": [
+      "kỹ năng",
+      "đắc nhân tâm",
+      "tư duy"
+    ],
+    "en": [
+      "Atomic Habits",
+      "Deep Work",
+      "The 7 Habits of Highly Effective People",
+      "How to Win Friends and Influence People",
+      "Getting Things Done"
+    ]
+  },
+  {
+    "name": "Văn học và Kiến thức phổ thông",
+    "count": 10,
+    "vi": [
+      "Dế mèn phiêu lưu ký",
+      "Tôi thấy hoa vàng trên cỏ xanh",
+      "Nhà giả kim",
+      "Truyện Kiều",
+      "Số đỏ",
+      "Lão Hạc",
+      "Tắt đèn",
+      "Vợ nhặt"
+    ],
+    "en": [
+      "A Brief History of Time",
+      "Cosmos",
+      "The Alchemist",
+      "Pride and Prejudice",
+      "To Kill a Mockingbird",
+      "The Old Man and the Sea",
+      "A Short History of Nearly Everything",
+      "The Little Prince",
+      "The Selfish Gene",
+      "Sapiens"
+    ]
+  }
+]

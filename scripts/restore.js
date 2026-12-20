@@ -22,6 +22,7 @@ async function restore(file, database = "uniborrow_restore_" + Date.now()) {
     await c.query("CREATE DATABASE ??", [database]);
     await c.changeUser({ database });
     await insertSnapshot(c, snapshot);
+    await require("../lib/cover-images").importAssets(snapshot.assets);
     console.log("Đã phục hồi database mới:", database);
     return database;
   } finally {

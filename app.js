@@ -19,12 +19,21 @@ app.use((req, res, next) => {
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "same-origin",
     "Content-Security-Policy":
-      "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-ancestors 'none'; form-action 'self'; base-uri 'self'",
+      "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob: https://covers.openlibrary.org https://archive.org https://*.archive.org; frame-ancestors 'none'; form-action 'self'; base-uri 'self'",
   });
   next();
 });
 app.use(express.json({ limit: "32kb" }));
 app.use(express.static(path.join(__dirname, "public")));
+app.use("/media/covers", (req, res, next) => {
+  if (!/^\/[a-f0-9-]{36}\.webp$/.test(req.path))
+    return res.status(404).json({ message: "Không tìm thấy ảnh bìa." });
+  return express.static(require("./lib/cover-images").directory(), {
+    dotfiles: "deny",
+    maxAge: "1d",
+    fallthrough: false,
+  })(req, res, next);
+});
 
 const fail = (status, message) => Object.assign(new Error(message), { status });
 const positive = (value) =>
@@ -167,6 +176,9 @@ function loginLimit(req, res, next) {
 app.get("/", (req, res) =>
   res.sendFile(path.join(__dirname, "views/index.html")),
 );
+app.get("/login", (req, res) =>
+  res.sendFile(path.join(__dirname, "views/index.html")),
+);
 app.get(
   "/admin",
   (req, res, next) => {
@@ -206,18 +218,16 @@ app.post("/api/auth/register", csrf, loginLimit, async (req, res) => {
     result.insertId,
   ]);
   await newSession(req, res, result.insertId);
-  res
-    .status(201)
-    .json({
-      message: "Đăng ký thành công.",
-      user: {
-        id: result.insertId,
-        name: data.name,
-        email: data.email,
-        role: "reader",
-      },
-      csrfToken: req.session.csrf,
-    });
+  res.status(201).json({
+    message: "Đăng ký thành công.",
+    user: {
+      id: result.insertId,
+      name: data.name,
+      email: data.email,
+      role: "reader",
+    },
+    csrfToken: req.session.csrf,
+  });
 });
 app.post("/api/auth/login", csrf, loginLimit, async (req, res) => {
   const data = account(req.body || {}, false);
@@ -260,16 +270,22 @@ app.use((error, req, res, next) => {
         : error.status || (error.type === "entity.parse.failed" ? 400 : 500);
   if (status >= 500)
     console.error("UniBorrow error:", error.code || error.name);
-  res
-    .status(status)
-    .json({
-      message:
-        status >= 500
-          ? "Không thể xử lý yêu cầu. Vui lòng thử lại."
-          : error.code
-            ? "Dữ liệu trùng hoặc quan hệ không hợp lệ."
-            : error.message,
-    });
+  res.status(status).json({
+    message:
+      status >= 500
+        ? "Không thể xử lý yêu cầu. Vui lòng thử lại."
+        : error.type === "entity.too.large"
+          ? req.path.endsWith("/cover")
+            ? "Ảnh bìa tối đa 5 MB."
+            : "Nội dung gửi lên vượt quá giới hạn cho phép."
+          : error.type === "entity.parse.failed"
+            ? "Nội dung biểu mẫu không hợp lệ."
+            : status === 404 && error.code
+              ? "Tài nguyên không tồn tại."
+              : error.code
+                ? "Dữ liệu trùng hoặc quan hệ không hợp lệ."
+                : error.message,
+  });
 });
 if (require.main === module) {
   const { port, host, publicOrigin } = serverConfig();

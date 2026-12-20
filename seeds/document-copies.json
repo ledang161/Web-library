@@ -1,0 +1,4422 @@
+[
+  {
+    "document_code": "UB-CAT-001",
+    "accession": "UB-CAT-001-B01",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G01-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 01 | Ngăn 1 | K01-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-001",
+    "accession": "UB-CAT-001-B02",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G01-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 01 | Ngăn 1 | K01-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-001",
+    "accession": "UB-CAT-001-B03",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G01-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 01 | Ngăn 2 | K01-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-001",
+    "accession": "UB-CAT-001-B04",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G01-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 01 | Ngăn 2 | K01-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-001",
+    "accession": "UB-CAT-001-B05",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 3",
+    "location_code": "K01-G01-N3",
+    "location": "Mô phỏng | Khu 01 | Giá 01 | Ngăn 3 | K01-G01-N3"
+  },
+  {
+    "document_code": "UB-CAT-002",
+    "accession": "UB-CAT-002-B01",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G02-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 02 | Ngăn 1 | K01-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-002",
+    "accession": "UB-CAT-002-B02",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G02-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 02 | Ngăn 1 | K01-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-002",
+    "accession": "UB-CAT-002-B03",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G02-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 02 | Ngăn 2 | K01-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-002",
+    "accession": "UB-CAT-002-B04",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G02-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 02 | Ngăn 2 | K01-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-002",
+    "accession": "UB-CAT-002-B05",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 3",
+    "location_code": "K01-G02-N3",
+    "location": "Mô phỏng | Khu 01 | Giá 02 | Ngăn 3 | K01-G02-N3"
+  },
+  {
+    "document_code": "UB-CAT-003",
+    "accession": "UB-CAT-003-B01",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G03-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 03 | Ngăn 1 | K01-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-003",
+    "accession": "UB-CAT-003-B02",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G03-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 03 | Ngăn 1 | K01-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-003",
+    "accession": "UB-CAT-003-B03",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G03-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 03 | Ngăn 2 | K01-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-003",
+    "accession": "UB-CAT-003-B04",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G03-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 03 | Ngăn 2 | K01-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-004",
+    "accession": "UB-CAT-004-B01",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G04-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 04 | Ngăn 1 | K01-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-004",
+    "accession": "UB-CAT-004-B02",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G04-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 04 | Ngăn 1 | K01-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-004",
+    "accession": "UB-CAT-004-B03",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G04-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 04 | Ngăn 2 | K01-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-004",
+    "accession": "UB-CAT-004-B04",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G04-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 04 | Ngăn 2 | K01-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-004",
+    "accession": "UB-CAT-004-B05",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 3",
+    "location_code": "K01-G04-N3",
+    "location": "Mô phỏng | Khu 01 | Giá 04 | Ngăn 3 | K01-G04-N3"
+  },
+  {
+    "document_code": "UB-CAT-005",
+    "accession": "UB-CAT-005-B01",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G05-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 05 | Ngăn 1 | K01-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-005",
+    "accession": "UB-CAT-005-B02",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G05-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 05 | Ngăn 1 | K01-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-005",
+    "accession": "UB-CAT-005-B03",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G05-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 05 | Ngăn 2 | K01-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-005",
+    "accession": "UB-CAT-005-B04",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G05-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 05 | Ngăn 2 | K01-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-005",
+    "accession": "UB-CAT-005-B05",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 3",
+    "location_code": "K01-G05-N3",
+    "location": "Mô phỏng | Khu 01 | Giá 05 | Ngăn 3 | K01-G05-N3"
+  },
+  {
+    "document_code": "UB-CAT-006",
+    "accession": "UB-CAT-006-B01",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G01-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 01 | Ngăn 1 | K01-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-006",
+    "accession": "UB-CAT-006-B02",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G01-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 01 | Ngăn 1 | K01-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-006",
+    "accession": "UB-CAT-006-B03",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G01-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 01 | Ngăn 2 | K01-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-006",
+    "accession": "UB-CAT-006-B04",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G01-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 01 | Ngăn 2 | K01-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-006",
+    "accession": "UB-CAT-006-B05",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 3",
+    "location_code": "K01-G01-N3",
+    "location": "Mô phỏng | Khu 01 | Giá 01 | Ngăn 3 | K01-G01-N3"
+  },
+  {
+    "document_code": "UB-CAT-007",
+    "accession": "UB-CAT-007-B01",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G02-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 02 | Ngăn 1 | K01-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-007",
+    "accession": "UB-CAT-007-B02",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G02-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 02 | Ngăn 1 | K01-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-007",
+    "accession": "UB-CAT-007-B03",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G02-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 02 | Ngăn 2 | K01-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-007",
+    "accession": "UB-CAT-007-B04",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G02-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 02 | Ngăn 2 | K01-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-007",
+    "accession": "UB-CAT-007-B05",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 3",
+    "location_code": "K01-G02-N3",
+    "location": "Mô phỏng | Khu 01 | Giá 02 | Ngăn 3 | K01-G02-N3"
+  },
+  {
+    "document_code": "UB-CAT-008",
+    "accession": "UB-CAT-008-B01",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G03-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 03 | Ngăn 1 | K01-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-008",
+    "accession": "UB-CAT-008-B02",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G03-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 03 | Ngăn 1 | K01-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-008",
+    "accession": "UB-CAT-008-B03",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G03-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 03 | Ngăn 2 | K01-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-008",
+    "accession": "UB-CAT-008-B04",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G03-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 03 | Ngăn 2 | K01-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-008",
+    "accession": "UB-CAT-008-B05",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 3",
+    "location_code": "K01-G03-N3",
+    "location": "Mô phỏng | Khu 01 | Giá 03 | Ngăn 3 | K01-G03-N3"
+  },
+  {
+    "document_code": "UB-CAT-009",
+    "accession": "UB-CAT-009-B01",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G04-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 04 | Ngăn 1 | K01-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-009",
+    "accession": "UB-CAT-009-B02",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G04-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 04 | Ngăn 1 | K01-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-009",
+    "accession": "UB-CAT-009-B03",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G04-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 04 | Ngăn 2 | K01-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-009",
+    "accession": "UB-CAT-009-B04",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G04-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 04 | Ngăn 2 | K01-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-010",
+    "accession": "UB-CAT-010-B01",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G05-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 05 | Ngăn 1 | K01-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-010",
+    "accession": "UB-CAT-010-B02",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G05-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 05 | Ngăn 1 | K01-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-010",
+    "accession": "UB-CAT-010-B03",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G05-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 05 | Ngăn 2 | K01-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-010",
+    "accession": "UB-CAT-010-B04",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G05-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 05 | Ngăn 2 | K01-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-011",
+    "accession": "UB-CAT-011-B01",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G01-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 01 | Ngăn 1 | K01-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-011",
+    "accession": "UB-CAT-011-B02",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G01-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 01 | Ngăn 1 | K01-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-011",
+    "accession": "UB-CAT-011-B03",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G01-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 01 | Ngăn 2 | K01-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-011",
+    "accession": "UB-CAT-011-B04",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G01-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 01 | Ngăn 2 | K01-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-012",
+    "accession": "UB-CAT-012-B01",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G02-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 02 | Ngăn 1 | K01-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-012",
+    "accession": "UB-CAT-012-B02",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G02-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 02 | Ngăn 1 | K01-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-012",
+    "accession": "UB-CAT-012-B03",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G02-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 02 | Ngăn 2 | K01-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-012",
+    "accession": "UB-CAT-012-B04",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G02-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 02 | Ngăn 2 | K01-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-013",
+    "accession": "UB-CAT-013-B01",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G03-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 03 | Ngăn 1 | K01-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-013",
+    "accession": "UB-CAT-013-B02",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G03-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 03 | Ngăn 1 | K01-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-013",
+    "accession": "UB-CAT-013-B03",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G03-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 03 | Ngăn 2 | K01-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-013",
+    "accession": "UB-CAT-013-B04",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G03-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 03 | Ngăn 2 | K01-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-014",
+    "accession": "UB-CAT-014-B01",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G04-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 04 | Ngăn 1 | K01-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-014",
+    "accession": "UB-CAT-014-B02",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G04-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 04 | Ngăn 1 | K01-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-014",
+    "accession": "UB-CAT-014-B03",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G04-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 04 | Ngăn 2 | K01-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-014",
+    "accession": "UB-CAT-014-B04",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G04-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 04 | Ngăn 2 | K01-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-015",
+    "accession": "UB-CAT-015-B01",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G05-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 05 | Ngăn 1 | K01-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-015",
+    "accession": "UB-CAT-015-B02",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K01-G05-N1",
+    "location": "Mô phỏng | Khu 01 | Giá 05 | Ngăn 1 | K01-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-015",
+    "accession": "UB-CAT-015-B03",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G05-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 05 | Ngăn 2 | K01-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-015",
+    "accession": "UB-CAT-015-B04",
+    "status": "available",
+    "area": "Khu 01",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K01-G05-N2",
+    "location": "Mô phỏng | Khu 01 | Giá 05 | Ngăn 2 | K01-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-016",
+    "accession": "UB-CAT-016-B01",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K02-G01-N1",
+    "location": "Mô phỏng | Khu 02 | Giá 01 | Ngăn 1 | K02-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-016",
+    "accession": "UB-CAT-016-B02",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K02-G01-N1",
+    "location": "Mô phỏng | Khu 02 | Giá 01 | Ngăn 1 | K02-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-016",
+    "accession": "UB-CAT-016-B03",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K02-G01-N2",
+    "location": "Mô phỏng | Khu 02 | Giá 01 | Ngăn 2 | K02-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-016",
+    "accession": "UB-CAT-016-B04",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K02-G01-N2",
+    "location": "Mô phỏng | Khu 02 | Giá 01 | Ngăn 2 | K02-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-017",
+    "accession": "UB-CAT-017-B01",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K02-G02-N1",
+    "location": "Mô phỏng | Khu 02 | Giá 02 | Ngăn 1 | K02-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-017",
+    "accession": "UB-CAT-017-B02",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K02-G02-N1",
+    "location": "Mô phỏng | Khu 02 | Giá 02 | Ngăn 1 | K02-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-017",
+    "accession": "UB-CAT-017-B03",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K02-G02-N2",
+    "location": "Mô phỏng | Khu 02 | Giá 02 | Ngăn 2 | K02-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-017",
+    "accession": "UB-CAT-017-B04",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K02-G02-N2",
+    "location": "Mô phỏng | Khu 02 | Giá 02 | Ngăn 2 | K02-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-018",
+    "accession": "UB-CAT-018-B01",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K02-G03-N1",
+    "location": "Mô phỏng | Khu 02 | Giá 03 | Ngăn 1 | K02-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-018",
+    "accession": "UB-CAT-018-B02",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K02-G03-N1",
+    "location": "Mô phỏng | Khu 02 | Giá 03 | Ngăn 1 | K02-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-018",
+    "accession": "UB-CAT-018-B03",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K02-G03-N2",
+    "location": "Mô phỏng | Khu 02 | Giá 03 | Ngăn 2 | K02-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-018",
+    "accession": "UB-CAT-018-B04",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K02-G03-N2",
+    "location": "Mô phỏng | Khu 02 | Giá 03 | Ngăn 2 | K02-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-019",
+    "accession": "UB-CAT-019-B01",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K02-G04-N1",
+    "location": "Mô phỏng | Khu 02 | Giá 04 | Ngăn 1 | K02-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-019",
+    "accession": "UB-CAT-019-B02",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K02-G04-N1",
+    "location": "Mô phỏng | Khu 02 | Giá 04 | Ngăn 1 | K02-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-019",
+    "accession": "UB-CAT-019-B03",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K02-G04-N2",
+    "location": "Mô phỏng | Khu 02 | Giá 04 | Ngăn 2 | K02-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-019",
+    "accession": "UB-CAT-019-B04",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K02-G04-N2",
+    "location": "Mô phỏng | Khu 02 | Giá 04 | Ngăn 2 | K02-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-020",
+    "accession": "UB-CAT-020-B01",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K02-G05-N1",
+    "location": "Mô phỏng | Khu 02 | Giá 05 | Ngăn 1 | K02-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-020",
+    "accession": "UB-CAT-020-B02",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K02-G05-N1",
+    "location": "Mô phỏng | Khu 02 | Giá 05 | Ngăn 1 | K02-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-020",
+    "accession": "UB-CAT-020-B03",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K02-G05-N2",
+    "location": "Mô phỏng | Khu 02 | Giá 05 | Ngăn 2 | K02-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-020",
+    "accession": "UB-CAT-020-B04",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K02-G05-N2",
+    "location": "Mô phỏng | Khu 02 | Giá 05 | Ngăn 2 | K02-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-021",
+    "accession": "UB-CAT-021-B01",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K02-G01-N1",
+    "location": "Mô phỏng | Khu 02 | Giá 01 | Ngăn 1 | K02-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-021",
+    "accession": "UB-CAT-021-B02",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K02-G01-N1",
+    "location": "Mô phỏng | Khu 02 | Giá 01 | Ngăn 1 | K02-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-021",
+    "accession": "UB-CAT-021-B03",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K02-G01-N2",
+    "location": "Mô phỏng | Khu 02 | Giá 01 | Ngăn 2 | K02-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-021",
+    "accession": "UB-CAT-021-B04",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K02-G01-N2",
+    "location": "Mô phỏng | Khu 02 | Giá 01 | Ngăn 2 | K02-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-022",
+    "accession": "UB-CAT-022-B01",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K02-G02-N1",
+    "location": "Mô phỏng | Khu 02 | Giá 02 | Ngăn 1 | K02-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-022",
+    "accession": "UB-CAT-022-B02",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K02-G02-N1",
+    "location": "Mô phỏng | Khu 02 | Giá 02 | Ngăn 1 | K02-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-022",
+    "accession": "UB-CAT-022-B03",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K02-G02-N2",
+    "location": "Mô phỏng | Khu 02 | Giá 02 | Ngăn 2 | K02-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-022",
+    "accession": "UB-CAT-022-B04",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K02-G02-N2",
+    "location": "Mô phỏng | Khu 02 | Giá 02 | Ngăn 2 | K02-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-023",
+    "accession": "UB-CAT-023-B01",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K02-G03-N1",
+    "location": "Mô phỏng | Khu 02 | Giá 03 | Ngăn 1 | K02-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-023",
+    "accession": "UB-CAT-023-B02",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K02-G03-N1",
+    "location": "Mô phỏng | Khu 02 | Giá 03 | Ngăn 1 | K02-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-023",
+    "accession": "UB-CAT-023-B03",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K02-G03-N2",
+    "location": "Mô phỏng | Khu 02 | Giá 03 | Ngăn 2 | K02-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-023",
+    "accession": "UB-CAT-023-B04",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K02-G03-N2",
+    "location": "Mô phỏng | Khu 02 | Giá 03 | Ngăn 2 | K02-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-024",
+    "accession": "UB-CAT-024-B01",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K02-G04-N1",
+    "location": "Mô phỏng | Khu 02 | Giá 04 | Ngăn 1 | K02-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-024",
+    "accession": "UB-CAT-024-B02",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K02-G04-N1",
+    "location": "Mô phỏng | Khu 02 | Giá 04 | Ngăn 1 | K02-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-024",
+    "accession": "UB-CAT-024-B03",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K02-G04-N2",
+    "location": "Mô phỏng | Khu 02 | Giá 04 | Ngăn 2 | K02-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-024",
+    "accession": "UB-CAT-024-B04",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K02-G04-N2",
+    "location": "Mô phỏng | Khu 02 | Giá 04 | Ngăn 2 | K02-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-025",
+    "accession": "UB-CAT-025-B01",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K02-G05-N1",
+    "location": "Mô phỏng | Khu 02 | Giá 05 | Ngăn 1 | K02-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-025",
+    "accession": "UB-CAT-025-B02",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K02-G05-N1",
+    "location": "Mô phỏng | Khu 02 | Giá 05 | Ngăn 1 | K02-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-025",
+    "accession": "UB-CAT-025-B03",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K02-G05-N2",
+    "location": "Mô phỏng | Khu 02 | Giá 05 | Ngăn 2 | K02-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-025",
+    "accession": "UB-CAT-025-B04",
+    "status": "available",
+    "area": "Khu 02",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K02-G05-N2",
+    "location": "Mô phỏng | Khu 02 | Giá 05 | Ngăn 2 | K02-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-026",
+    "accession": "UB-CAT-026-B01",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K03-G01-N1",
+    "location": "Mô phỏng | Khu 03 | Giá 01 | Ngăn 1 | K03-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-026",
+    "accession": "UB-CAT-026-B02",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K03-G01-N1",
+    "location": "Mô phỏng | Khu 03 | Giá 01 | Ngăn 1 | K03-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-026",
+    "accession": "UB-CAT-026-B03",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K03-G01-N2",
+    "location": "Mô phỏng | Khu 03 | Giá 01 | Ngăn 2 | K03-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-026",
+    "accession": "UB-CAT-026-B04",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K03-G01-N2",
+    "location": "Mô phỏng | Khu 03 | Giá 01 | Ngăn 2 | K03-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-026",
+    "accession": "UB-CAT-026-B05",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 3",
+    "location_code": "K03-G01-N3",
+    "location": "Mô phỏng | Khu 03 | Giá 01 | Ngăn 3 | K03-G01-N3"
+  },
+  {
+    "document_code": "UB-CAT-027",
+    "accession": "UB-CAT-027-B01",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K03-G02-N1",
+    "location": "Mô phỏng | Khu 03 | Giá 02 | Ngăn 1 | K03-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-027",
+    "accession": "UB-CAT-027-B02",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K03-G02-N1",
+    "location": "Mô phỏng | Khu 03 | Giá 02 | Ngăn 1 | K03-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-027",
+    "accession": "UB-CAT-027-B03",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K03-G02-N2",
+    "location": "Mô phỏng | Khu 03 | Giá 02 | Ngăn 2 | K03-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-027",
+    "accession": "UB-CAT-027-B04",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K03-G02-N2",
+    "location": "Mô phỏng | Khu 03 | Giá 02 | Ngăn 2 | K03-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-027",
+    "accession": "UB-CAT-027-B05",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 3",
+    "location_code": "K03-G02-N3",
+    "location": "Mô phỏng | Khu 03 | Giá 02 | Ngăn 3 | K03-G02-N3"
+  },
+  {
+    "document_code": "UB-CAT-028",
+    "accession": "UB-CAT-028-B01",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K03-G03-N1",
+    "location": "Mô phỏng | Khu 03 | Giá 03 | Ngăn 1 | K03-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-028",
+    "accession": "UB-CAT-028-B02",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K03-G03-N1",
+    "location": "Mô phỏng | Khu 03 | Giá 03 | Ngăn 1 | K03-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-028",
+    "accession": "UB-CAT-028-B03",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K03-G03-N2",
+    "location": "Mô phỏng | Khu 03 | Giá 03 | Ngăn 2 | K03-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-028",
+    "accession": "UB-CAT-028-B04",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K03-G03-N2",
+    "location": "Mô phỏng | Khu 03 | Giá 03 | Ngăn 2 | K03-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-028",
+    "accession": "UB-CAT-028-B05",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 3",
+    "location_code": "K03-G03-N3",
+    "location": "Mô phỏng | Khu 03 | Giá 03 | Ngăn 3 | K03-G03-N3"
+  },
+  {
+    "document_code": "UB-CAT-029",
+    "accession": "UB-CAT-029-B01",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K03-G04-N1",
+    "location": "Mô phỏng | Khu 03 | Giá 04 | Ngăn 1 | K03-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-029",
+    "accession": "UB-CAT-029-B02",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K03-G04-N1",
+    "location": "Mô phỏng | Khu 03 | Giá 04 | Ngăn 1 | K03-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-029",
+    "accession": "UB-CAT-029-B03",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K03-G04-N2",
+    "location": "Mô phỏng | Khu 03 | Giá 04 | Ngăn 2 | K03-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-029",
+    "accession": "UB-CAT-029-B04",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K03-G04-N2",
+    "location": "Mô phỏng | Khu 03 | Giá 04 | Ngăn 2 | K03-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-029",
+    "accession": "UB-CAT-029-B05",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 3",
+    "location_code": "K03-G04-N3",
+    "location": "Mô phỏng | Khu 03 | Giá 04 | Ngăn 3 | K03-G04-N3"
+  },
+  {
+    "document_code": "UB-CAT-030",
+    "accession": "UB-CAT-030-B01",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K03-G05-N1",
+    "location": "Mô phỏng | Khu 03 | Giá 05 | Ngăn 1 | K03-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-030",
+    "accession": "UB-CAT-030-B02",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K03-G05-N1",
+    "location": "Mô phỏng | Khu 03 | Giá 05 | Ngăn 1 | K03-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-030",
+    "accession": "UB-CAT-030-B03",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K03-G05-N2",
+    "location": "Mô phỏng | Khu 03 | Giá 05 | Ngăn 2 | K03-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-030",
+    "accession": "UB-CAT-030-B04",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K03-G05-N2",
+    "location": "Mô phỏng | Khu 03 | Giá 05 | Ngăn 2 | K03-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-030",
+    "accession": "UB-CAT-030-B05",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 3",
+    "location_code": "K03-G05-N3",
+    "location": "Mô phỏng | Khu 03 | Giá 05 | Ngăn 3 | K03-G05-N3"
+  },
+  {
+    "document_code": "UB-CAT-031",
+    "accession": "UB-CAT-031-B01",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K03-G01-N1",
+    "location": "Mô phỏng | Khu 03 | Giá 01 | Ngăn 1 | K03-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-031",
+    "accession": "UB-CAT-031-B02",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K03-G01-N1",
+    "location": "Mô phỏng | Khu 03 | Giá 01 | Ngăn 1 | K03-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-031",
+    "accession": "UB-CAT-031-B03",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K03-G01-N2",
+    "location": "Mô phỏng | Khu 03 | Giá 01 | Ngăn 2 | K03-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-031",
+    "accession": "UB-CAT-031-B04",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K03-G01-N2",
+    "location": "Mô phỏng | Khu 03 | Giá 01 | Ngăn 2 | K03-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-031",
+    "accession": "UB-CAT-031-B05",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 3",
+    "location_code": "K03-G01-N3",
+    "location": "Mô phỏng | Khu 03 | Giá 01 | Ngăn 3 | K03-G01-N3"
+  },
+  {
+    "document_code": "UB-CAT-032",
+    "accession": "UB-CAT-032-B01",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K03-G02-N1",
+    "location": "Mô phỏng | Khu 03 | Giá 02 | Ngăn 1 | K03-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-032",
+    "accession": "UB-CAT-032-B02",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K03-G02-N1",
+    "location": "Mô phỏng | Khu 03 | Giá 02 | Ngăn 1 | K03-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-032",
+    "accession": "UB-CAT-032-B03",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K03-G02-N2",
+    "location": "Mô phỏng | Khu 03 | Giá 02 | Ngăn 2 | K03-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-032",
+    "accession": "UB-CAT-032-B04",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K03-G02-N2",
+    "location": "Mô phỏng | Khu 03 | Giá 02 | Ngăn 2 | K03-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-032",
+    "accession": "UB-CAT-032-B05",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 3",
+    "location_code": "K03-G02-N3",
+    "location": "Mô phỏng | Khu 03 | Giá 02 | Ngăn 3 | K03-G02-N3"
+  },
+  {
+    "document_code": "UB-CAT-033",
+    "accession": "UB-CAT-033-B01",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K03-G03-N1",
+    "location": "Mô phỏng | Khu 03 | Giá 03 | Ngăn 1 | K03-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-033",
+    "accession": "UB-CAT-033-B02",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K03-G03-N1",
+    "location": "Mô phỏng | Khu 03 | Giá 03 | Ngăn 1 | K03-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-033",
+    "accession": "UB-CAT-033-B03",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K03-G03-N2",
+    "location": "Mô phỏng | Khu 03 | Giá 03 | Ngăn 2 | K03-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-033",
+    "accession": "UB-CAT-033-B04",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K03-G03-N2",
+    "location": "Mô phỏng | Khu 03 | Giá 03 | Ngăn 2 | K03-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-033",
+    "accession": "UB-CAT-033-B05",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 3",
+    "location_code": "K03-G03-N3",
+    "location": "Mô phỏng | Khu 03 | Giá 03 | Ngăn 3 | K03-G03-N3"
+  },
+  {
+    "document_code": "UB-CAT-034",
+    "accession": "UB-CAT-034-B01",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K03-G04-N1",
+    "location": "Mô phỏng | Khu 03 | Giá 04 | Ngăn 1 | K03-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-034",
+    "accession": "UB-CAT-034-B02",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K03-G04-N1",
+    "location": "Mô phỏng | Khu 03 | Giá 04 | Ngăn 1 | K03-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-034",
+    "accession": "UB-CAT-034-B03",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K03-G04-N2",
+    "location": "Mô phỏng | Khu 03 | Giá 04 | Ngăn 2 | K03-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-034",
+    "accession": "UB-CAT-034-B04",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K03-G04-N2",
+    "location": "Mô phỏng | Khu 03 | Giá 04 | Ngăn 2 | K03-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-034",
+    "accession": "UB-CAT-034-B05",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 3",
+    "location_code": "K03-G04-N3",
+    "location": "Mô phỏng | Khu 03 | Giá 04 | Ngăn 3 | K03-G04-N3"
+  },
+  {
+    "document_code": "UB-CAT-035",
+    "accession": "UB-CAT-035-B01",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K03-G05-N1",
+    "location": "Mô phỏng | Khu 03 | Giá 05 | Ngăn 1 | K03-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-035",
+    "accession": "UB-CAT-035-B02",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K03-G05-N1",
+    "location": "Mô phỏng | Khu 03 | Giá 05 | Ngăn 1 | K03-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-035",
+    "accession": "UB-CAT-035-B03",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K03-G05-N2",
+    "location": "Mô phỏng | Khu 03 | Giá 05 | Ngăn 2 | K03-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-035",
+    "accession": "UB-CAT-035-B04",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K03-G05-N2",
+    "location": "Mô phỏng | Khu 03 | Giá 05 | Ngăn 2 | K03-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-035",
+    "accession": "UB-CAT-035-B05",
+    "status": "available",
+    "area": "Khu 03",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 3",
+    "location_code": "K03-G05-N3",
+    "location": "Mô phỏng | Khu 03 | Giá 05 | Ngăn 3 | K03-G05-N3"
+  },
+  {
+    "document_code": "UB-CAT-036",
+    "accession": "UB-CAT-036-B01",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K04-G01-N1",
+    "location": "Mô phỏng | Khu 04 | Giá 01 | Ngăn 1 | K04-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-036",
+    "accession": "UB-CAT-036-B02",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K04-G01-N1",
+    "location": "Mô phỏng | Khu 04 | Giá 01 | Ngăn 1 | K04-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-036",
+    "accession": "UB-CAT-036-B03",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K04-G01-N2",
+    "location": "Mô phỏng | Khu 04 | Giá 01 | Ngăn 2 | K04-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-036",
+    "accession": "UB-CAT-036-B04",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K04-G01-N2",
+    "location": "Mô phỏng | Khu 04 | Giá 01 | Ngăn 2 | K04-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-036",
+    "accession": "UB-CAT-036-B05",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 3",
+    "location_code": "K04-G01-N3",
+    "location": "Mô phỏng | Khu 04 | Giá 01 | Ngăn 3 | K04-G01-N3"
+  },
+  {
+    "document_code": "UB-CAT-037",
+    "accession": "UB-CAT-037-B01",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K04-G02-N1",
+    "location": "Mô phỏng | Khu 04 | Giá 02 | Ngăn 1 | K04-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-037",
+    "accession": "UB-CAT-037-B02",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K04-G02-N1",
+    "location": "Mô phỏng | Khu 04 | Giá 02 | Ngăn 1 | K04-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-037",
+    "accession": "UB-CAT-037-B03",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K04-G02-N2",
+    "location": "Mô phỏng | Khu 04 | Giá 02 | Ngăn 2 | K04-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-037",
+    "accession": "UB-CAT-037-B04",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K04-G02-N2",
+    "location": "Mô phỏng | Khu 04 | Giá 02 | Ngăn 2 | K04-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-037",
+    "accession": "UB-CAT-037-B05",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 3",
+    "location_code": "K04-G02-N3",
+    "location": "Mô phỏng | Khu 04 | Giá 02 | Ngăn 3 | K04-G02-N3"
+  },
+  {
+    "document_code": "UB-CAT-038",
+    "accession": "UB-CAT-038-B01",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K04-G03-N1",
+    "location": "Mô phỏng | Khu 04 | Giá 03 | Ngăn 1 | K04-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-038",
+    "accession": "UB-CAT-038-B02",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K04-G03-N1",
+    "location": "Mô phỏng | Khu 04 | Giá 03 | Ngăn 1 | K04-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-038",
+    "accession": "UB-CAT-038-B03",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K04-G03-N2",
+    "location": "Mô phỏng | Khu 04 | Giá 03 | Ngăn 2 | K04-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-038",
+    "accession": "UB-CAT-038-B04",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K04-G03-N2",
+    "location": "Mô phỏng | Khu 04 | Giá 03 | Ngăn 2 | K04-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-038",
+    "accession": "UB-CAT-038-B05",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 3",
+    "location_code": "K04-G03-N3",
+    "location": "Mô phỏng | Khu 04 | Giá 03 | Ngăn 3 | K04-G03-N3"
+  },
+  {
+    "document_code": "UB-CAT-039",
+    "accession": "UB-CAT-039-B01",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K04-G04-N1",
+    "location": "Mô phỏng | Khu 04 | Giá 04 | Ngăn 1 | K04-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-039",
+    "accession": "UB-CAT-039-B02",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K04-G04-N1",
+    "location": "Mô phỏng | Khu 04 | Giá 04 | Ngăn 1 | K04-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-039",
+    "accession": "UB-CAT-039-B03",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K04-G04-N2",
+    "location": "Mô phỏng | Khu 04 | Giá 04 | Ngăn 2 | K04-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-039",
+    "accession": "UB-CAT-039-B04",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K04-G04-N2",
+    "location": "Mô phỏng | Khu 04 | Giá 04 | Ngăn 2 | K04-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-039",
+    "accession": "UB-CAT-039-B05",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 3",
+    "location_code": "K04-G04-N3",
+    "location": "Mô phỏng | Khu 04 | Giá 04 | Ngăn 3 | K04-G04-N3"
+  },
+  {
+    "document_code": "UB-CAT-040",
+    "accession": "UB-CAT-040-B01",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K04-G05-N1",
+    "location": "Mô phỏng | Khu 04 | Giá 05 | Ngăn 1 | K04-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-040",
+    "accession": "UB-CAT-040-B02",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K04-G05-N1",
+    "location": "Mô phỏng | Khu 04 | Giá 05 | Ngăn 1 | K04-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-040",
+    "accession": "UB-CAT-040-B03",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K04-G05-N2",
+    "location": "Mô phỏng | Khu 04 | Giá 05 | Ngăn 2 | K04-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-040",
+    "accession": "UB-CAT-040-B04",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K04-G05-N2",
+    "location": "Mô phỏng | Khu 04 | Giá 05 | Ngăn 2 | K04-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-040",
+    "accession": "UB-CAT-040-B05",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 3",
+    "location_code": "K04-G05-N3",
+    "location": "Mô phỏng | Khu 04 | Giá 05 | Ngăn 3 | K04-G05-N3"
+  },
+  {
+    "document_code": "UB-CAT-041",
+    "accession": "UB-CAT-041-B01",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K04-G01-N1",
+    "location": "Mô phỏng | Khu 04 | Giá 01 | Ngăn 1 | K04-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-041",
+    "accession": "UB-CAT-041-B02",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K04-G01-N1",
+    "location": "Mô phỏng | Khu 04 | Giá 01 | Ngăn 1 | K04-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-041",
+    "accession": "UB-CAT-041-B03",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K04-G01-N2",
+    "location": "Mô phỏng | Khu 04 | Giá 01 | Ngăn 2 | K04-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-041",
+    "accession": "UB-CAT-041-B04",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K04-G01-N2",
+    "location": "Mô phỏng | Khu 04 | Giá 01 | Ngăn 2 | K04-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-041",
+    "accession": "UB-CAT-041-B05",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 3",
+    "location_code": "K04-G01-N3",
+    "location": "Mô phỏng | Khu 04 | Giá 01 | Ngăn 3 | K04-G01-N3"
+  },
+  {
+    "document_code": "UB-CAT-042",
+    "accession": "UB-CAT-042-B01",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K04-G02-N1",
+    "location": "Mô phỏng | Khu 04 | Giá 02 | Ngăn 1 | K04-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-042",
+    "accession": "UB-CAT-042-B02",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K04-G02-N1",
+    "location": "Mô phỏng | Khu 04 | Giá 02 | Ngăn 1 | K04-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-042",
+    "accession": "UB-CAT-042-B03",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K04-G02-N2",
+    "location": "Mô phỏng | Khu 04 | Giá 02 | Ngăn 2 | K04-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-042",
+    "accession": "UB-CAT-042-B04",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K04-G02-N2",
+    "location": "Mô phỏng | Khu 04 | Giá 02 | Ngăn 2 | K04-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-042",
+    "accession": "UB-CAT-042-B05",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 3",
+    "location_code": "K04-G02-N3",
+    "location": "Mô phỏng | Khu 04 | Giá 02 | Ngăn 3 | K04-G02-N3"
+  },
+  {
+    "document_code": "UB-CAT-043",
+    "accession": "UB-CAT-043-B01",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K04-G03-N1",
+    "location": "Mô phỏng | Khu 04 | Giá 03 | Ngăn 1 | K04-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-043",
+    "accession": "UB-CAT-043-B02",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K04-G03-N1",
+    "location": "Mô phỏng | Khu 04 | Giá 03 | Ngăn 1 | K04-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-043",
+    "accession": "UB-CAT-043-B03",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K04-G03-N2",
+    "location": "Mô phỏng | Khu 04 | Giá 03 | Ngăn 2 | K04-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-043",
+    "accession": "UB-CAT-043-B04",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K04-G03-N2",
+    "location": "Mô phỏng | Khu 04 | Giá 03 | Ngăn 2 | K04-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-043",
+    "accession": "UB-CAT-043-B05",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 3",
+    "location_code": "K04-G03-N3",
+    "location": "Mô phỏng | Khu 04 | Giá 03 | Ngăn 3 | K04-G03-N3"
+  },
+  {
+    "document_code": "UB-CAT-044",
+    "accession": "UB-CAT-044-B01",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K04-G04-N1",
+    "location": "Mô phỏng | Khu 04 | Giá 04 | Ngăn 1 | K04-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-044",
+    "accession": "UB-CAT-044-B02",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K04-G04-N1",
+    "location": "Mô phỏng | Khu 04 | Giá 04 | Ngăn 1 | K04-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-044",
+    "accession": "UB-CAT-044-B03",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K04-G04-N2",
+    "location": "Mô phỏng | Khu 04 | Giá 04 | Ngăn 2 | K04-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-044",
+    "accession": "UB-CAT-044-B04",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K04-G04-N2",
+    "location": "Mô phỏng | Khu 04 | Giá 04 | Ngăn 2 | K04-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-044",
+    "accession": "UB-CAT-044-B05",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 3",
+    "location_code": "K04-G04-N3",
+    "location": "Mô phỏng | Khu 04 | Giá 04 | Ngăn 3 | K04-G04-N3"
+  },
+  {
+    "document_code": "UB-CAT-045",
+    "accession": "UB-CAT-045-B01",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K04-G05-N1",
+    "location": "Mô phỏng | Khu 04 | Giá 05 | Ngăn 1 | K04-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-045",
+    "accession": "UB-CAT-045-B02",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K04-G05-N1",
+    "location": "Mô phỏng | Khu 04 | Giá 05 | Ngăn 1 | K04-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-045",
+    "accession": "UB-CAT-045-B03",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K04-G05-N2",
+    "location": "Mô phỏng | Khu 04 | Giá 05 | Ngăn 2 | K04-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-045",
+    "accession": "UB-CAT-045-B04",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K04-G05-N2",
+    "location": "Mô phỏng | Khu 04 | Giá 05 | Ngăn 2 | K04-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-045",
+    "accession": "UB-CAT-045-B05",
+    "status": "available",
+    "area": "Khu 04",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 3",
+    "location_code": "K04-G05-N3",
+    "location": "Mô phỏng | Khu 04 | Giá 05 | Ngăn 3 | K04-G05-N3"
+  },
+  {
+    "document_code": "UB-CAT-046",
+    "accession": "UB-CAT-046-B01",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K05-G01-N1",
+    "location": "Mô phỏng | Khu 05 | Giá 01 | Ngăn 1 | K05-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-046",
+    "accession": "UB-CAT-046-B02",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K05-G01-N1",
+    "location": "Mô phỏng | Khu 05 | Giá 01 | Ngăn 1 | K05-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-046",
+    "accession": "UB-CAT-046-B03",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K05-G01-N2",
+    "location": "Mô phỏng | Khu 05 | Giá 01 | Ngăn 2 | K05-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-046",
+    "accession": "UB-CAT-046-B04",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K05-G01-N2",
+    "location": "Mô phỏng | Khu 05 | Giá 01 | Ngăn 2 | K05-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-046",
+    "accession": "UB-CAT-046-B05",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 3",
+    "location_code": "K05-G01-N3",
+    "location": "Mô phỏng | Khu 05 | Giá 01 | Ngăn 3 | K05-G01-N3"
+  },
+  {
+    "document_code": "UB-CAT-047",
+    "accession": "UB-CAT-047-B01",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K05-G02-N1",
+    "location": "Mô phỏng | Khu 05 | Giá 02 | Ngăn 1 | K05-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-047",
+    "accession": "UB-CAT-047-B02",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K05-G02-N1",
+    "location": "Mô phỏng | Khu 05 | Giá 02 | Ngăn 1 | K05-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-047",
+    "accession": "UB-CAT-047-B03",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K05-G02-N2",
+    "location": "Mô phỏng | Khu 05 | Giá 02 | Ngăn 2 | K05-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-047",
+    "accession": "UB-CAT-047-B04",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K05-G02-N2",
+    "location": "Mô phỏng | Khu 05 | Giá 02 | Ngăn 2 | K05-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-047",
+    "accession": "UB-CAT-047-B05",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 3",
+    "location_code": "K05-G02-N3",
+    "location": "Mô phỏng | Khu 05 | Giá 02 | Ngăn 3 | K05-G02-N3"
+  },
+  {
+    "document_code": "UB-CAT-048",
+    "accession": "UB-CAT-048-B01",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K05-G03-N1",
+    "location": "Mô phỏng | Khu 05 | Giá 03 | Ngăn 1 | K05-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-048",
+    "accession": "UB-CAT-048-B02",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K05-G03-N1",
+    "location": "Mô phỏng | Khu 05 | Giá 03 | Ngăn 1 | K05-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-048",
+    "accession": "UB-CAT-048-B03",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K05-G03-N2",
+    "location": "Mô phỏng | Khu 05 | Giá 03 | Ngăn 2 | K05-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-048",
+    "accession": "UB-CAT-048-B04",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K05-G03-N2",
+    "location": "Mô phỏng | Khu 05 | Giá 03 | Ngăn 2 | K05-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-048",
+    "accession": "UB-CAT-048-B05",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 3",
+    "location_code": "K05-G03-N3",
+    "location": "Mô phỏng | Khu 05 | Giá 03 | Ngăn 3 | K05-G03-N3"
+  },
+  {
+    "document_code": "UB-CAT-049",
+    "accession": "UB-CAT-049-B01",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K05-G04-N1",
+    "location": "Mô phỏng | Khu 05 | Giá 04 | Ngăn 1 | K05-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-049",
+    "accession": "UB-CAT-049-B02",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K05-G04-N1",
+    "location": "Mô phỏng | Khu 05 | Giá 04 | Ngăn 1 | K05-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-049",
+    "accession": "UB-CAT-049-B03",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K05-G04-N2",
+    "location": "Mô phỏng | Khu 05 | Giá 04 | Ngăn 2 | K05-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-049",
+    "accession": "UB-CAT-049-B04",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K05-G04-N2",
+    "location": "Mô phỏng | Khu 05 | Giá 04 | Ngăn 2 | K05-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-049",
+    "accession": "UB-CAT-049-B05",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 3",
+    "location_code": "K05-G04-N3",
+    "location": "Mô phỏng | Khu 05 | Giá 04 | Ngăn 3 | K05-G04-N3"
+  },
+  {
+    "document_code": "UB-CAT-050",
+    "accession": "UB-CAT-050-B01",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K05-G05-N1",
+    "location": "Mô phỏng | Khu 05 | Giá 05 | Ngăn 1 | K05-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-050",
+    "accession": "UB-CAT-050-B02",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K05-G05-N1",
+    "location": "Mô phỏng | Khu 05 | Giá 05 | Ngăn 1 | K05-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-050",
+    "accession": "UB-CAT-050-B03",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K05-G05-N2",
+    "location": "Mô phỏng | Khu 05 | Giá 05 | Ngăn 2 | K05-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-050",
+    "accession": "UB-CAT-050-B04",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K05-G05-N2",
+    "location": "Mô phỏng | Khu 05 | Giá 05 | Ngăn 2 | K05-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-050",
+    "accession": "UB-CAT-050-B05",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 3",
+    "location_code": "K05-G05-N3",
+    "location": "Mô phỏng | Khu 05 | Giá 05 | Ngăn 3 | K05-G05-N3"
+  },
+  {
+    "document_code": "UB-CAT-051",
+    "accession": "UB-CAT-051-B01",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K05-G01-N1",
+    "location": "Mô phỏng | Khu 05 | Giá 01 | Ngăn 1 | K05-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-051",
+    "accession": "UB-CAT-051-B02",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K05-G01-N1",
+    "location": "Mô phỏng | Khu 05 | Giá 01 | Ngăn 1 | K05-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-051",
+    "accession": "UB-CAT-051-B03",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K05-G01-N2",
+    "location": "Mô phỏng | Khu 05 | Giá 01 | Ngăn 2 | K05-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-051",
+    "accession": "UB-CAT-051-B04",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K05-G01-N2",
+    "location": "Mô phỏng | Khu 05 | Giá 01 | Ngăn 2 | K05-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-051",
+    "accession": "UB-CAT-051-B05",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 3",
+    "location_code": "K05-G01-N3",
+    "location": "Mô phỏng | Khu 05 | Giá 01 | Ngăn 3 | K05-G01-N3"
+  },
+  {
+    "document_code": "UB-CAT-052",
+    "accession": "UB-CAT-052-B01",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K05-G02-N1",
+    "location": "Mô phỏng | Khu 05 | Giá 02 | Ngăn 1 | K05-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-052",
+    "accession": "UB-CAT-052-B02",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K05-G02-N1",
+    "location": "Mô phỏng | Khu 05 | Giá 02 | Ngăn 1 | K05-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-052",
+    "accession": "UB-CAT-052-B03",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K05-G02-N2",
+    "location": "Mô phỏng | Khu 05 | Giá 02 | Ngăn 2 | K05-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-052",
+    "accession": "UB-CAT-052-B04",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K05-G02-N2",
+    "location": "Mô phỏng | Khu 05 | Giá 02 | Ngăn 2 | K05-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-052",
+    "accession": "UB-CAT-052-B05",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 3",
+    "location_code": "K05-G02-N3",
+    "location": "Mô phỏng | Khu 05 | Giá 02 | Ngăn 3 | K05-G02-N3"
+  },
+  {
+    "document_code": "UB-CAT-053",
+    "accession": "UB-CAT-053-B01",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K05-G03-N1",
+    "location": "Mô phỏng | Khu 05 | Giá 03 | Ngăn 1 | K05-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-053",
+    "accession": "UB-CAT-053-B02",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K05-G03-N1",
+    "location": "Mô phỏng | Khu 05 | Giá 03 | Ngăn 1 | K05-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-053",
+    "accession": "UB-CAT-053-B03",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K05-G03-N2",
+    "location": "Mô phỏng | Khu 05 | Giá 03 | Ngăn 2 | K05-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-053",
+    "accession": "UB-CAT-053-B04",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K05-G03-N2",
+    "location": "Mô phỏng | Khu 05 | Giá 03 | Ngăn 2 | K05-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-053",
+    "accession": "UB-CAT-053-B05",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 3",
+    "location_code": "K05-G03-N3",
+    "location": "Mô phỏng | Khu 05 | Giá 03 | Ngăn 3 | K05-G03-N3"
+  },
+  {
+    "document_code": "UB-CAT-054",
+    "accession": "UB-CAT-054-B01",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K05-G04-N1",
+    "location": "Mô phỏng | Khu 05 | Giá 04 | Ngăn 1 | K05-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-054",
+    "accession": "UB-CAT-054-B02",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K05-G04-N1",
+    "location": "Mô phỏng | Khu 05 | Giá 04 | Ngăn 1 | K05-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-054",
+    "accession": "UB-CAT-054-B03",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K05-G04-N2",
+    "location": "Mô phỏng | Khu 05 | Giá 04 | Ngăn 2 | K05-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-054",
+    "accession": "UB-CAT-054-B04",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K05-G04-N2",
+    "location": "Mô phỏng | Khu 05 | Giá 04 | Ngăn 2 | K05-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-054",
+    "accession": "UB-CAT-054-B05",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 3",
+    "location_code": "K05-G04-N3",
+    "location": "Mô phỏng | Khu 05 | Giá 04 | Ngăn 3 | K05-G04-N3"
+  },
+  {
+    "document_code": "UB-CAT-055",
+    "accession": "UB-CAT-055-B01",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K05-G05-N1",
+    "location": "Mô phỏng | Khu 05 | Giá 05 | Ngăn 1 | K05-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-055",
+    "accession": "UB-CAT-055-B02",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K05-G05-N1",
+    "location": "Mô phỏng | Khu 05 | Giá 05 | Ngăn 1 | K05-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-055",
+    "accession": "UB-CAT-055-B03",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K05-G05-N2",
+    "location": "Mô phỏng | Khu 05 | Giá 05 | Ngăn 2 | K05-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-055",
+    "accession": "UB-CAT-055-B04",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K05-G05-N2",
+    "location": "Mô phỏng | Khu 05 | Giá 05 | Ngăn 2 | K05-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-055",
+    "accession": "UB-CAT-055-B05",
+    "status": "available",
+    "area": "Khu 05",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 3",
+    "location_code": "K05-G05-N3",
+    "location": "Mô phỏng | Khu 05 | Giá 05 | Ngăn 3 | K05-G05-N3"
+  },
+  {
+    "document_code": "UB-CAT-056",
+    "accession": "UB-CAT-056-B01",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K06-G01-N1",
+    "location": "Mô phỏng | Khu 06 | Giá 01 | Ngăn 1 | K06-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-056",
+    "accession": "UB-CAT-056-B02",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K06-G01-N1",
+    "location": "Mô phỏng | Khu 06 | Giá 01 | Ngăn 1 | K06-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-056",
+    "accession": "UB-CAT-056-B03",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K06-G01-N2",
+    "location": "Mô phỏng | Khu 06 | Giá 01 | Ngăn 2 | K06-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-056",
+    "accession": "UB-CAT-056-B04",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K06-G01-N2",
+    "location": "Mô phỏng | Khu 06 | Giá 01 | Ngăn 2 | K06-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-057",
+    "accession": "UB-CAT-057-B01",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K06-G02-N1",
+    "location": "Mô phỏng | Khu 06 | Giá 02 | Ngăn 1 | K06-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-057",
+    "accession": "UB-CAT-057-B02",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K06-G02-N1",
+    "location": "Mô phỏng | Khu 06 | Giá 02 | Ngăn 1 | K06-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-057",
+    "accession": "UB-CAT-057-B03",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K06-G02-N2",
+    "location": "Mô phỏng | Khu 06 | Giá 02 | Ngăn 2 | K06-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-057",
+    "accession": "UB-CAT-057-B04",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K06-G02-N2",
+    "location": "Mô phỏng | Khu 06 | Giá 02 | Ngăn 2 | K06-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-058",
+    "accession": "UB-CAT-058-B01",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K06-G03-N1",
+    "location": "Mô phỏng | Khu 06 | Giá 03 | Ngăn 1 | K06-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-058",
+    "accession": "UB-CAT-058-B02",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K06-G03-N1",
+    "location": "Mô phỏng | Khu 06 | Giá 03 | Ngăn 1 | K06-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-058",
+    "accession": "UB-CAT-058-B03",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K06-G03-N2",
+    "location": "Mô phỏng | Khu 06 | Giá 03 | Ngăn 2 | K06-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-058",
+    "accession": "UB-CAT-058-B04",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K06-G03-N2",
+    "location": "Mô phỏng | Khu 06 | Giá 03 | Ngăn 2 | K06-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-059",
+    "accession": "UB-CAT-059-B01",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K06-G04-N1",
+    "location": "Mô phỏng | Khu 06 | Giá 04 | Ngăn 1 | K06-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-059",
+    "accession": "UB-CAT-059-B02",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K06-G04-N1",
+    "location": "Mô phỏng | Khu 06 | Giá 04 | Ngăn 1 | K06-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-059",
+    "accession": "UB-CAT-059-B03",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K06-G04-N2",
+    "location": "Mô phỏng | Khu 06 | Giá 04 | Ngăn 2 | K06-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-059",
+    "accession": "UB-CAT-059-B04",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K06-G04-N2",
+    "location": "Mô phỏng | Khu 06 | Giá 04 | Ngăn 2 | K06-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-060",
+    "accession": "UB-CAT-060-B01",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K06-G05-N1",
+    "location": "Mô phỏng | Khu 06 | Giá 05 | Ngăn 1 | K06-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-060",
+    "accession": "UB-CAT-060-B02",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K06-G05-N1",
+    "location": "Mô phỏng | Khu 06 | Giá 05 | Ngăn 1 | K06-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-060",
+    "accession": "UB-CAT-060-B03",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K06-G05-N2",
+    "location": "Mô phỏng | Khu 06 | Giá 05 | Ngăn 2 | K06-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-060",
+    "accession": "UB-CAT-060-B04",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K06-G05-N2",
+    "location": "Mô phỏng | Khu 06 | Giá 05 | Ngăn 2 | K06-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-061",
+    "accession": "UB-CAT-061-B01",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K06-G01-N1",
+    "location": "Mô phỏng | Khu 06 | Giá 01 | Ngăn 1 | K06-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-061",
+    "accession": "UB-CAT-061-B02",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K06-G01-N1",
+    "location": "Mô phỏng | Khu 06 | Giá 01 | Ngăn 1 | K06-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-061",
+    "accession": "UB-CAT-061-B03",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K06-G01-N2",
+    "location": "Mô phỏng | Khu 06 | Giá 01 | Ngăn 2 | K06-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-061",
+    "accession": "UB-CAT-061-B04",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K06-G01-N2",
+    "location": "Mô phỏng | Khu 06 | Giá 01 | Ngăn 2 | K06-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-062",
+    "accession": "UB-CAT-062-B01",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K06-G02-N1",
+    "location": "Mô phỏng | Khu 06 | Giá 02 | Ngăn 1 | K06-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-062",
+    "accession": "UB-CAT-062-B02",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K06-G02-N1",
+    "location": "Mô phỏng | Khu 06 | Giá 02 | Ngăn 1 | K06-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-062",
+    "accession": "UB-CAT-062-B03",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K06-G02-N2",
+    "location": "Mô phỏng | Khu 06 | Giá 02 | Ngăn 2 | K06-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-062",
+    "accession": "UB-CAT-062-B04",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K06-G02-N2",
+    "location": "Mô phỏng | Khu 06 | Giá 02 | Ngăn 2 | K06-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-062",
+    "accession": "UB-CAT-062-B05",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 3",
+    "location_code": "K06-G02-N3",
+    "location": "Mô phỏng | Khu 06 | Giá 02 | Ngăn 3 | K06-G02-N3"
+  },
+  {
+    "document_code": "UB-CAT-063",
+    "accession": "UB-CAT-063-B01",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K06-G03-N1",
+    "location": "Mô phỏng | Khu 06 | Giá 03 | Ngăn 1 | K06-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-063",
+    "accession": "UB-CAT-063-B02",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K06-G03-N1",
+    "location": "Mô phỏng | Khu 06 | Giá 03 | Ngăn 1 | K06-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-063",
+    "accession": "UB-CAT-063-B03",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K06-G03-N2",
+    "location": "Mô phỏng | Khu 06 | Giá 03 | Ngăn 2 | K06-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-063",
+    "accession": "UB-CAT-063-B04",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K06-G03-N2",
+    "location": "Mô phỏng | Khu 06 | Giá 03 | Ngăn 2 | K06-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-064",
+    "accession": "UB-CAT-064-B01",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K06-G04-N1",
+    "location": "Mô phỏng | Khu 06 | Giá 04 | Ngăn 1 | K06-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-064",
+    "accession": "UB-CAT-064-B02",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K06-G04-N1",
+    "location": "Mô phỏng | Khu 06 | Giá 04 | Ngăn 1 | K06-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-064",
+    "accession": "UB-CAT-064-B03",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K06-G04-N2",
+    "location": "Mô phỏng | Khu 06 | Giá 04 | Ngăn 2 | K06-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-064",
+    "accession": "UB-CAT-064-B04",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K06-G04-N2",
+    "location": "Mô phỏng | Khu 06 | Giá 04 | Ngăn 2 | K06-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-065",
+    "accession": "UB-CAT-065-B01",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K06-G05-N1",
+    "location": "Mô phỏng | Khu 06 | Giá 05 | Ngăn 1 | K06-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-065",
+    "accession": "UB-CAT-065-B02",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K06-G05-N1",
+    "location": "Mô phỏng | Khu 06 | Giá 05 | Ngăn 1 | K06-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-065",
+    "accession": "UB-CAT-065-B03",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K06-G05-N2",
+    "location": "Mô phỏng | Khu 06 | Giá 05 | Ngăn 2 | K06-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-065",
+    "accession": "UB-CAT-065-B04",
+    "status": "available",
+    "area": "Khu 06",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K06-G05-N2",
+    "location": "Mô phỏng | Khu 06 | Giá 05 | Ngăn 2 | K06-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-066",
+    "accession": "UB-CAT-066-B01",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K07-G01-N1",
+    "location": "Mô phỏng | Khu 07 | Giá 01 | Ngăn 1 | K07-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-066",
+    "accession": "UB-CAT-066-B02",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K07-G01-N1",
+    "location": "Mô phỏng | Khu 07 | Giá 01 | Ngăn 1 | K07-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-066",
+    "accession": "UB-CAT-066-B03",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K07-G01-N2",
+    "location": "Mô phỏng | Khu 07 | Giá 01 | Ngăn 2 | K07-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-066",
+    "accession": "UB-CAT-066-B04",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K07-G01-N2",
+    "location": "Mô phỏng | Khu 07 | Giá 01 | Ngăn 2 | K07-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-066",
+    "accession": "UB-CAT-066-B05",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 3",
+    "location_code": "K07-G01-N3",
+    "location": "Mô phỏng | Khu 07 | Giá 01 | Ngăn 3 | K07-G01-N3"
+  },
+  {
+    "document_code": "UB-CAT-067",
+    "accession": "UB-CAT-067-B01",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K07-G02-N1",
+    "location": "Mô phỏng | Khu 07 | Giá 02 | Ngăn 1 | K07-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-067",
+    "accession": "UB-CAT-067-B02",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K07-G02-N1",
+    "location": "Mô phỏng | Khu 07 | Giá 02 | Ngăn 1 | K07-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-067",
+    "accession": "UB-CAT-067-B03",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K07-G02-N2",
+    "location": "Mô phỏng | Khu 07 | Giá 02 | Ngăn 2 | K07-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-067",
+    "accession": "UB-CAT-067-B04",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K07-G02-N2",
+    "location": "Mô phỏng | Khu 07 | Giá 02 | Ngăn 2 | K07-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-067",
+    "accession": "UB-CAT-067-B05",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 3",
+    "location_code": "K07-G02-N3",
+    "location": "Mô phỏng | Khu 07 | Giá 02 | Ngăn 3 | K07-G02-N3"
+  },
+  {
+    "document_code": "UB-CAT-068",
+    "accession": "UB-CAT-068-B01",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K07-G03-N1",
+    "location": "Mô phỏng | Khu 07 | Giá 03 | Ngăn 1 | K07-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-068",
+    "accession": "UB-CAT-068-B02",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K07-G03-N1",
+    "location": "Mô phỏng | Khu 07 | Giá 03 | Ngăn 1 | K07-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-068",
+    "accession": "UB-CAT-068-B03",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K07-G03-N2",
+    "location": "Mô phỏng | Khu 07 | Giá 03 | Ngăn 2 | K07-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-068",
+    "accession": "UB-CAT-068-B04",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K07-G03-N2",
+    "location": "Mô phỏng | Khu 07 | Giá 03 | Ngăn 2 | K07-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-068",
+    "accession": "UB-CAT-068-B05",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 3",
+    "location_code": "K07-G03-N3",
+    "location": "Mô phỏng | Khu 07 | Giá 03 | Ngăn 3 | K07-G03-N3"
+  },
+  {
+    "document_code": "UB-CAT-069",
+    "accession": "UB-CAT-069-B01",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K07-G04-N1",
+    "location": "Mô phỏng | Khu 07 | Giá 04 | Ngăn 1 | K07-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-069",
+    "accession": "UB-CAT-069-B02",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K07-G04-N1",
+    "location": "Mô phỏng | Khu 07 | Giá 04 | Ngăn 1 | K07-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-069",
+    "accession": "UB-CAT-069-B03",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K07-G04-N2",
+    "location": "Mô phỏng | Khu 07 | Giá 04 | Ngăn 2 | K07-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-069",
+    "accession": "UB-CAT-069-B04",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K07-G04-N2",
+    "location": "Mô phỏng | Khu 07 | Giá 04 | Ngăn 2 | K07-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-069",
+    "accession": "UB-CAT-069-B05",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 3",
+    "location_code": "K07-G04-N3",
+    "location": "Mô phỏng | Khu 07 | Giá 04 | Ngăn 3 | K07-G04-N3"
+  },
+  {
+    "document_code": "UB-CAT-070",
+    "accession": "UB-CAT-070-B01",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K07-G05-N1",
+    "location": "Mô phỏng | Khu 07 | Giá 05 | Ngăn 1 | K07-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-070",
+    "accession": "UB-CAT-070-B02",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K07-G05-N1",
+    "location": "Mô phỏng | Khu 07 | Giá 05 | Ngăn 1 | K07-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-070",
+    "accession": "UB-CAT-070-B03",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K07-G05-N2",
+    "location": "Mô phỏng | Khu 07 | Giá 05 | Ngăn 2 | K07-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-070",
+    "accession": "UB-CAT-070-B04",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K07-G05-N2",
+    "location": "Mô phỏng | Khu 07 | Giá 05 | Ngăn 2 | K07-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-070",
+    "accession": "UB-CAT-070-B05",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 3",
+    "location_code": "K07-G05-N3",
+    "location": "Mô phỏng | Khu 07 | Giá 05 | Ngăn 3 | K07-G05-N3"
+  },
+  {
+    "document_code": "UB-CAT-071",
+    "accession": "UB-CAT-071-B01",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K07-G01-N1",
+    "location": "Mô phỏng | Khu 07 | Giá 01 | Ngăn 1 | K07-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-071",
+    "accession": "UB-CAT-071-B02",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K07-G01-N1",
+    "location": "Mô phỏng | Khu 07 | Giá 01 | Ngăn 1 | K07-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-071",
+    "accession": "UB-CAT-071-B03",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K07-G01-N2",
+    "location": "Mô phỏng | Khu 07 | Giá 01 | Ngăn 2 | K07-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-071",
+    "accession": "UB-CAT-071-B04",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K07-G01-N2",
+    "location": "Mô phỏng | Khu 07 | Giá 01 | Ngăn 2 | K07-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-071",
+    "accession": "UB-CAT-071-B05",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 3",
+    "location_code": "K07-G01-N3",
+    "location": "Mô phỏng | Khu 07 | Giá 01 | Ngăn 3 | K07-G01-N3"
+  },
+  {
+    "document_code": "UB-CAT-072",
+    "accession": "UB-CAT-072-B01",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K07-G02-N1",
+    "location": "Mô phỏng | Khu 07 | Giá 02 | Ngăn 1 | K07-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-072",
+    "accession": "UB-CAT-072-B02",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K07-G02-N1",
+    "location": "Mô phỏng | Khu 07 | Giá 02 | Ngăn 1 | K07-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-072",
+    "accession": "UB-CAT-072-B03",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K07-G02-N2",
+    "location": "Mô phỏng | Khu 07 | Giá 02 | Ngăn 2 | K07-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-072",
+    "accession": "UB-CAT-072-B04",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K07-G02-N2",
+    "location": "Mô phỏng | Khu 07 | Giá 02 | Ngăn 2 | K07-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-072",
+    "accession": "UB-CAT-072-B05",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 3",
+    "location_code": "K07-G02-N3",
+    "location": "Mô phỏng | Khu 07 | Giá 02 | Ngăn 3 | K07-G02-N3"
+  },
+  {
+    "document_code": "UB-CAT-073",
+    "accession": "UB-CAT-073-B01",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K07-G03-N1",
+    "location": "Mô phỏng | Khu 07 | Giá 03 | Ngăn 1 | K07-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-073",
+    "accession": "UB-CAT-073-B02",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K07-G03-N1",
+    "location": "Mô phỏng | Khu 07 | Giá 03 | Ngăn 1 | K07-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-073",
+    "accession": "UB-CAT-073-B03",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K07-G03-N2",
+    "location": "Mô phỏng | Khu 07 | Giá 03 | Ngăn 2 | K07-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-073",
+    "accession": "UB-CAT-073-B04",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K07-G03-N2",
+    "location": "Mô phỏng | Khu 07 | Giá 03 | Ngăn 2 | K07-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-073",
+    "accession": "UB-CAT-073-B05",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 3",
+    "location_code": "K07-G03-N3",
+    "location": "Mô phỏng | Khu 07 | Giá 03 | Ngăn 3 | K07-G03-N3"
+  },
+  {
+    "document_code": "UB-CAT-074",
+    "accession": "UB-CAT-074-B01",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K07-G04-N1",
+    "location": "Mô phỏng | Khu 07 | Giá 04 | Ngăn 1 | K07-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-074",
+    "accession": "UB-CAT-074-B02",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K07-G04-N1",
+    "location": "Mô phỏng | Khu 07 | Giá 04 | Ngăn 1 | K07-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-074",
+    "accession": "UB-CAT-074-B03",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K07-G04-N2",
+    "location": "Mô phỏng | Khu 07 | Giá 04 | Ngăn 2 | K07-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-074",
+    "accession": "UB-CAT-074-B04",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K07-G04-N2",
+    "location": "Mô phỏng | Khu 07 | Giá 04 | Ngăn 2 | K07-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-074",
+    "accession": "UB-CAT-074-B05",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 3",
+    "location_code": "K07-G04-N3",
+    "location": "Mô phỏng | Khu 07 | Giá 04 | Ngăn 3 | K07-G04-N3"
+  },
+  {
+    "document_code": "UB-CAT-075",
+    "accession": "UB-CAT-075-B01",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K07-G05-N1",
+    "location": "Mô phỏng | Khu 07 | Giá 05 | Ngăn 1 | K07-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-075",
+    "accession": "UB-CAT-075-B02",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K07-G05-N1",
+    "location": "Mô phỏng | Khu 07 | Giá 05 | Ngăn 1 | K07-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-075",
+    "accession": "UB-CAT-075-B03",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K07-G05-N2",
+    "location": "Mô phỏng | Khu 07 | Giá 05 | Ngăn 2 | K07-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-075",
+    "accession": "UB-CAT-075-B04",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K07-G05-N2",
+    "location": "Mô phỏng | Khu 07 | Giá 05 | Ngăn 2 | K07-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-075",
+    "accession": "UB-CAT-075-B05",
+    "status": "available",
+    "area": "Khu 07",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 3",
+    "location_code": "K07-G05-N3",
+    "location": "Mô phỏng | Khu 07 | Giá 05 | Ngăn 3 | K07-G05-N3"
+  },
+  {
+    "document_code": "UB-CAT-076",
+    "accession": "UB-CAT-076-B01",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K08-G01-N1",
+    "location": "Mô phỏng | Khu 08 | Giá 01 | Ngăn 1 | K08-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-076",
+    "accession": "UB-CAT-076-B02",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K08-G01-N1",
+    "location": "Mô phỏng | Khu 08 | Giá 01 | Ngăn 1 | K08-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-076",
+    "accession": "UB-CAT-076-B03",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K08-G01-N2",
+    "location": "Mô phỏng | Khu 08 | Giá 01 | Ngăn 2 | K08-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-076",
+    "accession": "UB-CAT-076-B04",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K08-G01-N2",
+    "location": "Mô phỏng | Khu 08 | Giá 01 | Ngăn 2 | K08-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-076",
+    "accession": "UB-CAT-076-B05",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 3",
+    "location_code": "K08-G01-N3",
+    "location": "Mô phỏng | Khu 08 | Giá 01 | Ngăn 3 | K08-G01-N3"
+  },
+  {
+    "document_code": "UB-CAT-077",
+    "accession": "UB-CAT-077-B01",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K08-G02-N1",
+    "location": "Mô phỏng | Khu 08 | Giá 02 | Ngăn 1 | K08-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-077",
+    "accession": "UB-CAT-077-B02",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K08-G02-N1",
+    "location": "Mô phỏng | Khu 08 | Giá 02 | Ngăn 1 | K08-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-077",
+    "accession": "UB-CAT-077-B03",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K08-G02-N2",
+    "location": "Mô phỏng | Khu 08 | Giá 02 | Ngăn 2 | K08-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-077",
+    "accession": "UB-CAT-077-B04",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K08-G02-N2",
+    "location": "Mô phỏng | Khu 08 | Giá 02 | Ngăn 2 | K08-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-077",
+    "accession": "UB-CAT-077-B05",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 3",
+    "location_code": "K08-G02-N3",
+    "location": "Mô phỏng | Khu 08 | Giá 02 | Ngăn 3 | K08-G02-N3"
+  },
+  {
+    "document_code": "UB-CAT-078",
+    "accession": "UB-CAT-078-B01",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K08-G03-N1",
+    "location": "Mô phỏng | Khu 08 | Giá 03 | Ngăn 1 | K08-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-078",
+    "accession": "UB-CAT-078-B02",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K08-G03-N1",
+    "location": "Mô phỏng | Khu 08 | Giá 03 | Ngăn 1 | K08-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-078",
+    "accession": "UB-CAT-078-B03",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K08-G03-N2",
+    "location": "Mô phỏng | Khu 08 | Giá 03 | Ngăn 2 | K08-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-078",
+    "accession": "UB-CAT-078-B04",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K08-G03-N2",
+    "location": "Mô phỏng | Khu 08 | Giá 03 | Ngăn 2 | K08-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-078",
+    "accession": "UB-CAT-078-B05",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 3",
+    "location_code": "K08-G03-N3",
+    "location": "Mô phỏng | Khu 08 | Giá 03 | Ngăn 3 | K08-G03-N3"
+  },
+  {
+    "document_code": "UB-CAT-079",
+    "accession": "UB-CAT-079-B01",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K08-G04-N1",
+    "location": "Mô phỏng | Khu 08 | Giá 04 | Ngăn 1 | K08-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-079",
+    "accession": "UB-CAT-079-B02",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K08-G04-N1",
+    "location": "Mô phỏng | Khu 08 | Giá 04 | Ngăn 1 | K08-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-079",
+    "accession": "UB-CAT-079-B03",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K08-G04-N2",
+    "location": "Mô phỏng | Khu 08 | Giá 04 | Ngăn 2 | K08-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-079",
+    "accession": "UB-CAT-079-B04",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K08-G04-N2",
+    "location": "Mô phỏng | Khu 08 | Giá 04 | Ngăn 2 | K08-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-079",
+    "accession": "UB-CAT-079-B05",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 3",
+    "location_code": "K08-G04-N3",
+    "location": "Mô phỏng | Khu 08 | Giá 04 | Ngăn 3 | K08-G04-N3"
+  },
+  {
+    "document_code": "UB-CAT-080",
+    "accession": "UB-CAT-080-B01",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K08-G05-N1",
+    "location": "Mô phỏng | Khu 08 | Giá 05 | Ngăn 1 | K08-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-080",
+    "accession": "UB-CAT-080-B02",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K08-G05-N1",
+    "location": "Mô phỏng | Khu 08 | Giá 05 | Ngăn 1 | K08-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-080",
+    "accession": "UB-CAT-080-B03",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K08-G05-N2",
+    "location": "Mô phỏng | Khu 08 | Giá 05 | Ngăn 2 | K08-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-080",
+    "accession": "UB-CAT-080-B04",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K08-G05-N2",
+    "location": "Mô phỏng | Khu 08 | Giá 05 | Ngăn 2 | K08-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-080",
+    "accession": "UB-CAT-080-B05",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 3",
+    "location_code": "K08-G05-N3",
+    "location": "Mô phỏng | Khu 08 | Giá 05 | Ngăn 3 | K08-G05-N3"
+  },
+  {
+    "document_code": "UB-CAT-081",
+    "accession": "UB-CAT-081-B01",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K08-G01-N1",
+    "location": "Mô phỏng | Khu 08 | Giá 01 | Ngăn 1 | K08-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-081",
+    "accession": "UB-CAT-081-B02",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K08-G01-N1",
+    "location": "Mô phỏng | Khu 08 | Giá 01 | Ngăn 1 | K08-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-081",
+    "accession": "UB-CAT-081-B03",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K08-G01-N2",
+    "location": "Mô phỏng | Khu 08 | Giá 01 | Ngăn 2 | K08-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-081",
+    "accession": "UB-CAT-081-B04",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K08-G01-N2",
+    "location": "Mô phỏng | Khu 08 | Giá 01 | Ngăn 2 | K08-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-081",
+    "accession": "UB-CAT-081-B05",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 3",
+    "location_code": "K08-G01-N3",
+    "location": "Mô phỏng | Khu 08 | Giá 01 | Ngăn 3 | K08-G01-N3"
+  },
+  {
+    "document_code": "UB-CAT-082",
+    "accession": "UB-CAT-082-B01",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K08-G02-N1",
+    "location": "Mô phỏng | Khu 08 | Giá 02 | Ngăn 1 | K08-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-082",
+    "accession": "UB-CAT-082-B02",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K08-G02-N1",
+    "location": "Mô phỏng | Khu 08 | Giá 02 | Ngăn 1 | K08-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-082",
+    "accession": "UB-CAT-082-B03",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K08-G02-N2",
+    "location": "Mô phỏng | Khu 08 | Giá 02 | Ngăn 2 | K08-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-082",
+    "accession": "UB-CAT-082-B04",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K08-G02-N2",
+    "location": "Mô phỏng | Khu 08 | Giá 02 | Ngăn 2 | K08-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-082",
+    "accession": "UB-CAT-082-B05",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 3",
+    "location_code": "K08-G02-N3",
+    "location": "Mô phỏng | Khu 08 | Giá 02 | Ngăn 3 | K08-G02-N3"
+  },
+  {
+    "document_code": "UB-CAT-083",
+    "accession": "UB-CAT-083-B01",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K08-G03-N1",
+    "location": "Mô phỏng | Khu 08 | Giá 03 | Ngăn 1 | K08-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-083",
+    "accession": "UB-CAT-083-B02",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K08-G03-N1",
+    "location": "Mô phỏng | Khu 08 | Giá 03 | Ngăn 1 | K08-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-083",
+    "accession": "UB-CAT-083-B03",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K08-G03-N2",
+    "location": "Mô phỏng | Khu 08 | Giá 03 | Ngăn 2 | K08-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-083",
+    "accession": "UB-CAT-083-B04",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K08-G03-N2",
+    "location": "Mô phỏng | Khu 08 | Giá 03 | Ngăn 2 | K08-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-083",
+    "accession": "UB-CAT-083-B05",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 3",
+    "location_code": "K08-G03-N3",
+    "location": "Mô phỏng | Khu 08 | Giá 03 | Ngăn 3 | K08-G03-N3"
+  },
+  {
+    "document_code": "UB-CAT-084",
+    "accession": "UB-CAT-084-B01",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K08-G04-N1",
+    "location": "Mô phỏng | Khu 08 | Giá 04 | Ngăn 1 | K08-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-084",
+    "accession": "UB-CAT-084-B02",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K08-G04-N1",
+    "location": "Mô phỏng | Khu 08 | Giá 04 | Ngăn 1 | K08-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-084",
+    "accession": "UB-CAT-084-B03",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K08-G04-N2",
+    "location": "Mô phỏng | Khu 08 | Giá 04 | Ngăn 2 | K08-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-084",
+    "accession": "UB-CAT-084-B04",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K08-G04-N2",
+    "location": "Mô phỏng | Khu 08 | Giá 04 | Ngăn 2 | K08-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-084",
+    "accession": "UB-CAT-084-B05",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 3",
+    "location_code": "K08-G04-N3",
+    "location": "Mô phỏng | Khu 08 | Giá 04 | Ngăn 3 | K08-G04-N3"
+  },
+  {
+    "document_code": "UB-CAT-085",
+    "accession": "UB-CAT-085-B01",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K08-G05-N1",
+    "location": "Mô phỏng | Khu 08 | Giá 05 | Ngăn 1 | K08-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-085",
+    "accession": "UB-CAT-085-B02",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K08-G05-N1",
+    "location": "Mô phỏng | Khu 08 | Giá 05 | Ngăn 1 | K08-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-085",
+    "accession": "UB-CAT-085-B03",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K08-G05-N2",
+    "location": "Mô phỏng | Khu 08 | Giá 05 | Ngăn 2 | K08-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-085",
+    "accession": "UB-CAT-085-B04",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K08-G05-N2",
+    "location": "Mô phỏng | Khu 08 | Giá 05 | Ngăn 2 | K08-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-085",
+    "accession": "UB-CAT-085-B05",
+    "status": "available",
+    "area": "Khu 08",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 3",
+    "location_code": "K08-G05-N3",
+    "location": "Mô phỏng | Khu 08 | Giá 05 | Ngăn 3 | K08-G05-N3"
+  },
+  {
+    "document_code": "UB-CAT-086",
+    "accession": "UB-CAT-086-B01",
+    "status": "available",
+    "area": "Khu 09",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K09-G01-N1",
+    "location": "Mô phỏng | Khu 09 | Giá 01 | Ngăn 1 | K09-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-086",
+    "accession": "UB-CAT-086-B02",
+    "status": "available",
+    "area": "Khu 09",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K09-G01-N1",
+    "location": "Mô phỏng | Khu 09 | Giá 01 | Ngăn 1 | K09-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-086",
+    "accession": "UB-CAT-086-B03",
+    "status": "available",
+    "area": "Khu 09",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K09-G01-N2",
+    "location": "Mô phỏng | Khu 09 | Giá 01 | Ngăn 2 | K09-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-087",
+    "accession": "UB-CAT-087-B01",
+    "status": "available",
+    "area": "Khu 09",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K09-G02-N1",
+    "location": "Mô phỏng | Khu 09 | Giá 02 | Ngăn 1 | K09-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-087",
+    "accession": "UB-CAT-087-B02",
+    "status": "available",
+    "area": "Khu 09",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K09-G02-N1",
+    "location": "Mô phỏng | Khu 09 | Giá 02 | Ngăn 1 | K09-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-087",
+    "accession": "UB-CAT-087-B03",
+    "status": "available",
+    "area": "Khu 09",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K09-G02-N2",
+    "location": "Mô phỏng | Khu 09 | Giá 02 | Ngăn 2 | K09-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-088",
+    "accession": "UB-CAT-088-B01",
+    "status": "available",
+    "area": "Khu 09",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K09-G03-N1",
+    "location": "Mô phỏng | Khu 09 | Giá 03 | Ngăn 1 | K09-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-088",
+    "accession": "UB-CAT-088-B02",
+    "status": "available",
+    "area": "Khu 09",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K09-G03-N1",
+    "location": "Mô phỏng | Khu 09 | Giá 03 | Ngăn 1 | K09-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-088",
+    "accession": "UB-CAT-088-B03",
+    "status": "available",
+    "area": "Khu 09",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K09-G03-N2",
+    "location": "Mô phỏng | Khu 09 | Giá 03 | Ngăn 2 | K09-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-089",
+    "accession": "UB-CAT-089-B01",
+    "status": "available",
+    "area": "Khu 09",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K09-G04-N1",
+    "location": "Mô phỏng | Khu 09 | Giá 04 | Ngăn 1 | K09-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-089",
+    "accession": "UB-CAT-089-B02",
+    "status": "available",
+    "area": "Khu 09",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K09-G04-N1",
+    "location": "Mô phỏng | Khu 09 | Giá 04 | Ngăn 1 | K09-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-089",
+    "accession": "UB-CAT-089-B03",
+    "status": "available",
+    "area": "Khu 09",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K09-G04-N2",
+    "location": "Mô phỏng | Khu 09 | Giá 04 | Ngăn 2 | K09-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-090",
+    "accession": "UB-CAT-090-B01",
+    "status": "available",
+    "area": "Khu 09",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K09-G05-N1",
+    "location": "Mô phỏng | Khu 09 | Giá 05 | Ngăn 1 | K09-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-090",
+    "accession": "UB-CAT-090-B02",
+    "status": "available",
+    "area": "Khu 09",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K09-G05-N1",
+    "location": "Mô phỏng | Khu 09 | Giá 05 | Ngăn 1 | K09-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-090",
+    "accession": "UB-CAT-090-B03",
+    "status": "available",
+    "area": "Khu 09",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K09-G05-N2",
+    "location": "Mô phỏng | Khu 09 | Giá 05 | Ngăn 2 | K09-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-091",
+    "accession": "UB-CAT-091-B01",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K10-G01-N1",
+    "location": "Mô phỏng | Khu 10 | Giá 01 | Ngăn 1 | K10-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-091",
+    "accession": "UB-CAT-091-B02",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K10-G01-N1",
+    "location": "Mô phỏng | Khu 10 | Giá 01 | Ngăn 1 | K10-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-091",
+    "accession": "UB-CAT-091-B03",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K10-G01-N2",
+    "location": "Mô phỏng | Khu 10 | Giá 01 | Ngăn 2 | K10-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-092",
+    "accession": "UB-CAT-092-B01",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K10-G02-N1",
+    "location": "Mô phỏng | Khu 10 | Giá 02 | Ngăn 1 | K10-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-092",
+    "accession": "UB-CAT-092-B02",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K10-G02-N1",
+    "location": "Mô phỏng | Khu 10 | Giá 02 | Ngăn 1 | K10-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-092",
+    "accession": "UB-CAT-092-B03",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K10-G02-N2",
+    "location": "Mô phỏng | Khu 10 | Giá 02 | Ngăn 2 | K10-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-093",
+    "accession": "UB-CAT-093-B01",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K10-G03-N1",
+    "location": "Mô phỏng | Khu 10 | Giá 03 | Ngăn 1 | K10-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-093",
+    "accession": "UB-CAT-093-B02",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K10-G03-N1",
+    "location": "Mô phỏng | Khu 10 | Giá 03 | Ngăn 1 | K10-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-093",
+    "accession": "UB-CAT-093-B03",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K10-G03-N2",
+    "location": "Mô phỏng | Khu 10 | Giá 03 | Ngăn 2 | K10-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-094",
+    "accession": "UB-CAT-094-B01",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K10-G04-N1",
+    "location": "Mô phỏng | Khu 10 | Giá 04 | Ngăn 1 | K10-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-094",
+    "accession": "UB-CAT-094-B02",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K10-G04-N1",
+    "location": "Mô phỏng | Khu 10 | Giá 04 | Ngăn 1 | K10-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-095",
+    "accession": "UB-CAT-095-B01",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K10-G05-N1",
+    "location": "Mô phỏng | Khu 10 | Giá 05 | Ngăn 1 | K10-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-095",
+    "accession": "UB-CAT-095-B02",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K10-G05-N1",
+    "location": "Mô phỏng | Khu 10 | Giá 05 | Ngăn 1 | K10-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-095",
+    "accession": "UB-CAT-095-B03",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K10-G05-N2",
+    "location": "Mô phỏng | Khu 10 | Giá 05 | Ngăn 2 | K10-G05-N2"
+  },
+  {
+    "document_code": "UB-CAT-096",
+    "accession": "UB-CAT-096-B01",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K10-G01-N1",
+    "location": "Mô phỏng | Khu 10 | Giá 01 | Ngăn 1 | K10-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-096",
+    "accession": "UB-CAT-096-B02",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 1",
+    "location_code": "K10-G01-N1",
+    "location": "Mô phỏng | Khu 10 | Giá 01 | Ngăn 1 | K10-G01-N1"
+  },
+  {
+    "document_code": "UB-CAT-096",
+    "accession": "UB-CAT-096-B03",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 01",
+    "compartment": "Ngăn 2",
+    "location_code": "K10-G01-N2",
+    "location": "Mô phỏng | Khu 10 | Giá 01 | Ngăn 2 | K10-G01-N2"
+  },
+  {
+    "document_code": "UB-CAT-097",
+    "accession": "UB-CAT-097-B01",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K10-G02-N1",
+    "location": "Mô phỏng | Khu 10 | Giá 02 | Ngăn 1 | K10-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-097",
+    "accession": "UB-CAT-097-B02",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 1",
+    "location_code": "K10-G02-N1",
+    "location": "Mô phỏng | Khu 10 | Giá 02 | Ngăn 1 | K10-G02-N1"
+  },
+  {
+    "document_code": "UB-CAT-097",
+    "accession": "UB-CAT-097-B03",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 02",
+    "compartment": "Ngăn 2",
+    "location_code": "K10-G02-N2",
+    "location": "Mô phỏng | Khu 10 | Giá 02 | Ngăn 2 | K10-G02-N2"
+  },
+  {
+    "document_code": "UB-CAT-098",
+    "accession": "UB-CAT-098-B01",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K10-G03-N1",
+    "location": "Mô phỏng | Khu 10 | Giá 03 | Ngăn 1 | K10-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-098",
+    "accession": "UB-CAT-098-B02",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 1",
+    "location_code": "K10-G03-N1",
+    "location": "Mô phỏng | Khu 10 | Giá 03 | Ngăn 1 | K10-G03-N1"
+  },
+  {
+    "document_code": "UB-CAT-098",
+    "accession": "UB-CAT-098-B03",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 03",
+    "compartment": "Ngăn 2",
+    "location_code": "K10-G03-N2",
+    "location": "Mô phỏng | Khu 10 | Giá 03 | Ngăn 2 | K10-G03-N2"
+  },
+  {
+    "document_code": "UB-CAT-099",
+    "accession": "UB-CAT-099-B01",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K10-G04-N1",
+    "location": "Mô phỏng | Khu 10 | Giá 04 | Ngăn 1 | K10-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-099",
+    "accession": "UB-CAT-099-B02",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 1",
+    "location_code": "K10-G04-N1",
+    "location": "Mô phỏng | Khu 10 | Giá 04 | Ngăn 1 | K10-G04-N1"
+  },
+  {
+    "document_code": "UB-CAT-099",
+    "accession": "UB-CAT-099-B03",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 04",
+    "compartment": "Ngăn 2",
+    "location_code": "K10-G04-N2",
+    "location": "Mô phỏng | Khu 10 | Giá 04 | Ngăn 2 | K10-G04-N2"
+  },
+  {
+    "document_code": "UB-CAT-100",
+    "accession": "UB-CAT-100-B01",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K10-G05-N1",
+    "location": "Mô phỏng | Khu 10 | Giá 05 | Ngăn 1 | K10-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-100",
+    "accession": "UB-CAT-100-B02",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 1",
+    "location_code": "K10-G05-N1",
+    "location": "Mô phỏng | Khu 10 | Giá 05 | Ngăn 1 | K10-G05-N1"
+  },
+  {
+    "document_code": "UB-CAT-100",
+    "accession": "UB-CAT-100-B03",
+    "status": "available",
+    "area": "Khu 10",
+    "shelf": "Giá 05",
+    "compartment": "Ngăn 2",
+    "location_code": "K10-G05-N2",
+    "location": "Mô phỏng | Khu 10 | Giá 05 | Ngăn 2 | K10-G05-N2"
+  }
+]

@@ -5,6 +5,8 @@ function renderBasket() {
   UI.list("basket", [...basket.entries()], ([id, quantity]) => {
     const d = UI.documents.find((d) => d.id === id),
       card = UI.card(d.title, [`Số bản: ${quantity}`]);
+    card.classList.add("has-thumbnail");
+    card.prepend(UI.cover(d, "thumbnail"));
     card.append(
       UB.button(
         "Bớt một bản",
@@ -28,13 +30,15 @@ function catalog() {
         d.active &&
         d.category !== "reference_only"
       ) {
-        card.append(
-          UB.button("Thêm vào phiếu", () => {
-            basket.set(d.id, (basket.get(d.id) || 0) + 1);
-            renderBasket();
-            UB.message("Đã thêm vào phiếu.");
-          }),
-        );
+        const add = UB.button("Thêm vào phiếu", () => {
+          basket.set(d.id, (basket.get(d.id) || 0) + 1);
+          renderBasket();
+          UB.message("Đã thêm vào phiếu.");
+        });
+        add.disabled = !UI.readerProfile?.profile?.verified;
+        if (add.disabled)
+          add.title = "Cần cán bộ xác minh nhóm bạn đọc trước khi gửi phiếu.";
+        card.append(add);
         card.append(
           UB.button(
             "Đặt trước",
@@ -55,8 +59,12 @@ function catalog() {
 async function load() {
   UI.documents = await UB.api("/api/documents");
   catalog();
+  UI.home();
   if (user?.role !== "reader") return;
   const p = await UB.api("/api/profile");
+  UI.readerProfile = p;
+  catalog();
+  UI.home();
   const profile = document.getElementById("profile");
   profile.replaceChildren();
   profile.append(
@@ -85,7 +93,51 @@ async function load() {
       );
     return card;
   });
-  UI.list("loans", await UB.api("/api/loans"), (l) => {
+  const loans = await UB.api("/api/loans");
+  window.readerLoans = loans;
+  const stats = document.getElementById("readerStats");
+  stats.replaceChildren();
+  const remaining = (l) =>
+    l.due_date
+      ? Math.round(
+          (Date.parse(l.due_date) - Date.parse(UB.session.today)) / 86400000,
+        )
+      : null;
+  for (const [label, count] of [
+    ["Chưa thu hồi", loans.filter((l) => !l.closed_at).length],
+    [
+      "Sắp đến hạn",
+      loans.filter(
+        (l) =>
+          !l.closed_at &&
+          remaining(l) !== null &&
+          remaining(l) >= 0 &&
+          remaining(l) <= 3,
+      ).length,
+    ],
+    ["Quá hạn", loans.filter((l) => l.overdue).length],
+    ["Đã hoàn tất", loans.filter((l) => l.closed_at).length],
+  ]) {
+    const card = UB.el("div", undefined, "stat-item"),
+      body = UB.el("div");
+    body.append(UB.el("h3", label), UB.el("p", String(count), "stat-value"));
+    card.append(body);
+    stats.append(card);
+  }
+  const choice = document.getElementById("loanFilter").value;
+  const filtered = loans.filter(
+    (l) =>
+      choice === "all" ||
+      (choice === "active" && !l.closed_at) ||
+      (choice === "history" && l.closed_at) ||
+      (choice === "overdue" && l.overdue) ||
+      (choice === "soon" &&
+        !l.closed_at &&
+        remaining(l) !== null &&
+        remaining(l) >= 0 &&
+        remaining(l) <= 3),
+  );
+  UI.list("loans", filtered, (l) => {
     const card = UI.loanCard(l);
     if (
       l.state === "borrowed" &&
@@ -106,7 +158,11 @@ async function load() {
     UI.card(r.title, [
       UI.labels[r.status],
       r.reason || "",
+      r.old_due ? "Hạn cũ: " + UB.date(r.old_due) : "",
       r.new_due ? "Hạn mới: " + UB.date(r.new_due) : "",
+      r.processed_at
+        ? "Đã xử lý: " + String(r.processed_at)
+        : "Đang chờ cán bộ xác nhận",
     ]),
   );
   UI.list("reservations", await UB.api("/api/reservations"), (r) => {
@@ -135,6 +191,16 @@ let registering = false;
 function setupUser() {
   document.getElementById("tai-khoan").hidden = !!user;
   document.getElementById("adminLink").hidden = !user || user.role === "reader";
+  document
+    .querySelectorAll("[data-reader-only]")
+    .forEach((n) => (n.hidden = user?.role !== "reader"));
+  document
+    .querySelectorAll("[data-guest-only]")
+    .forEach((n) => (n.hidden = !!user));
+  if (user && location.pathname === "/login") {
+    location.replace(user.role === "reader" ? "/#my-library" : "/admin");
+    return true;
+  }
   for (const id of [
     "profile",
     "basket",
@@ -171,14 +237,29 @@ document.getElementById("authForm").onsubmit = (e) => {
     });
     document.getElementById("authForm").reset();
     user = await UB.init();
-    setupUser();
+    if (setupUser()) return;
     await load();
-    UB.message("Đã đăng nhập. Bạn đọc mới cần CBTV xác minh nhóm và cấp thẻ.");
+    UB.message(
+      user.role === "reader"
+        ? "Đã đăng nhập. Bạn đọc mới cần CBTV xác minh nhóm và cấp thẻ."
+        : "Đăng nhập thành công. Bạn có thể mở không gian cán bộ thư viện.",
+    );
   });
 };
 document.getElementById("filters").onsubmit = (e) => {
   e.preventDefault();
+  UI.page = 1;
   catalog();
+};
+document.getElementById("loanFilter").onchange = async (e) => {
+  e.target.disabled = true;
+  try {
+    await load();
+  } catch (error) {
+    UB.message(error.message, true);
+  } finally {
+    e.target.disabled = false;
+  }
 };
 document.getElementById("sendRequest").onclick = (e) =>
   UB.busy(e.target, async () => {
@@ -198,11 +279,18 @@ document.getElementById("sendRequest").onclick = (e) =>
 (async () => {
   try {
     user = await UB.init();
-    setupUser();
+    if (setupUser()) return;
     renderBasket();
     await load();
     document.getElementById("authSubmit").disabled = false;
+    Shell.restoreAnchor();
   } catch (e) {
+    const root = document.getElementById("catalog");
+    root.setAttribute("aria-busy", "false");
+    root.replaceChildren(
+      Shell.empty("Chưa tải được danh mục", e.message, "circle-alert"),
+      UB.button("Thử lại", () => location.reload(), "secondary"),
+    );
     UB.message(e.message, true);
   }
 })();

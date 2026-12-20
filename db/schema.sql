@@ -29,6 +29,8 @@ CREATE TABLE IF NOT EXISTS documents (
  publisher VARCHAR(200) NOT NULL DEFAULT '',publication_place VARCHAR(200) NOT NULL DEFAULT '',publication_year INT NULL,
  language VARCHAR(100) NOT NULL DEFAULT 'Tiếng Việt',format VARCHAR(100) NOT NULL DEFAULT 'Sách',ddc VARCHAR(100) NOT NULL DEFAULT '',cutter VARCHAR(100) NOT NULL DEFAULT '',course_code VARCHAR(100) NOT NULL DEFAULT '',
  description TEXT NULL,active BOOLEAN NOT NULL DEFAULT TRUE,added_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ cover_image_path VARCHAR(255) NOT NULL DEFAULT '',cover_image_source VARCHAR(500) NOT NULL DEFAULT '',
+ cover_image_alt VARCHAR(500) NOT NULL DEFAULT '',cover_image_kind ENUM('official','illustration') NOT NULL DEFAULT 'illustration',
  INDEX documents_isbn(isbn),INDEX documents_title(title),CHECK(publication_year IS NULL OR publication_year BETWEEN 1000 AND 9999)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 CREATE TABLE IF NOT EXISTS document_copies (

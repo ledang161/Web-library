@@ -62,15 +62,32 @@ const UB = {
   },
   message(text, error = false) {
     const box = document.getElementById("message");
-    box.textContent = text;
+    const content = document.getElementById("messageText");
+    if (content) content.textContent = text;
+    else box.textContent = text;
     box.hidden = false;
     box.classList.toggle("error", error);
-    box.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    box.setAttribute("role", error ? "alert" : "status");
+    const symbol = box.querySelector(".toast-icon");
+    if (symbol && window.Shell)
+      symbol.replaceChildren(
+        Shell.icon(error ? "circle-alert" : "circle-check"),
+      );
+    clearTimeout(UB.messageTimer);
+    if (!error)
+      UB.messageTimer = setTimeout(() => {
+        box.hidden = true;
+      }, 7000);
   },
   async busy(button, action) {
-    const text = button.textContent;
+    const children = [...button.childNodes];
     button.disabled = true;
     button.textContent = "Đang xử lý...";
+    if (window.Shell) {
+      const spinner = Shell.icon("refresh-cw");
+      spinner.classList.add("spinning");
+      button.prepend(spinner);
+    }
     try {
       return await action();
     } catch (e) {
@@ -78,7 +95,7 @@ const UB = {
       return null;
     } finally {
       button.disabled = false;
-      button.textContent = text;
+      button.replaceChildren(...children);
     }
   },
   confirm(text) {
@@ -121,6 +138,12 @@ const UB = {
   async init() {
     UB.session = await UB.api("/api/auth/me");
     const user = UB.session.user;
+    document
+      .querySelectorAll("[data-reader-only]")
+      .forEach((n) => (n.hidden = user?.role !== "reader"));
+    document
+      .querySelectorAll("[data-guest-only]")
+      .forEach((n) => (n.hidden = !!user));
     document.getElementById("currentUser").textContent = user
       ? `${user.name} · ${user.role === "admin" ? "Admin" : user.role === "librarian" ? "CBTV" : "Bạn đọc"}`
       : "";

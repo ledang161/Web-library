@@ -1,5 +1,34 @@
 # Kết quả kiểm chứng thư viện — 12/12/2026
 
+## Đợt kho khởi tạo — kết quả mới nhất
+
+**Kiểm live trên database chính:** duyệt đủ 100 đầu bằng Chromium, 62 bìa nguồn/38 minh họa, 0 ảnh hỏng, 0 request thất bại, 0 pageerror hoặc CSP error; đã sửa host redirect archive.org/*.archive.org cho ảnh. Admin cũ đăng nhập, dashboard 100/442, đăng xuất và API xác nhận user=null. Chỉ đọc kho, không tạo giao dịch. Ảnh tại test-results/catalog-live/{home,grid,list,detail,admin,mobile}.png; CBTV với bộ seed ở test-results/dataset/librarian-dashboard.png (tài khoản test/DB riêng).
+
+- npm test đạt **24/24**, 0 fail/skip, khoảng 59 giây; MySQL thật và Chromium. Sau chỉnh vị trí thông báo dữ liệu mẫu, chạy lại test:layout đạt **84/84**, 0 lỗi bố cục. npm audit: **0 vulnerabilities**. Không có build/bundler.
+- Seed database sạch: 100 đầu/442 bản; chạy lại thêm 0, không ghi đè mô tả chỉnh tay. Hai seed đồng thời chỉ thêm một bộ. Trùng mã bản ở cuối lần nhập rollback toàn bộ và giữ sách người dùng thêm. Kiểm checksum/nguồn/URL, tìm tiếng Việt không dấu/ISBN, grid/list, phân trang/chi tiết, dashboard đúng 100/442.
+- Bài browser dataset chủ động trả 404 cho nguồn ảnh ngoài để kiểm toàn bộ fallback cục bộ; không dùng kết quả này để tuyên bố đã kiểm chứng nguồn ảnh thật. Giao dịch/API MySQL vẫn chạy thật. Ảnh test tại test-results/dataset; kiểm live tại test-results/catalog-live.
+- Backup trước seed đã phục hồi và đối chiếu thành công: %USERPROFILE%\.uniborrow-backups\library-1797752853981.backup.json. Sau seed cũng kiểm chứng: library-1797753057932.backup.json trong cùng thư mục riêng. Không nằm trong Git.
+- Database phát triển: 100 đầu, 442 bản, 4 tài khoản, 0 loans và 0 phiếu. Đối chiếu mọi hàng có trước seed (trừ vòng đời sessions) giữ nguyên, không thêm lịch sử giả hoặc sửa schema sau migration 003. Seed chạy lần hai thêm 0.
+- Máy chủ mã mới kiểm tra qua http://localhost:3001, giữ nguyên .env/domain/hosts. Automatic approval review chặn lệnh dừng/khởi động lại tiến trình cổng 80 với lý do blocked by policy; không thay tiến trình đó. Cổng 80 vẫn truy cập được bằng localhost nhưng cần người dùng khởi động lại để nhận backend mới.
+
+
+
+## Lần kiểm chứng mới nhất — Modern University Library
+
+Nhánh `codex/modern-library-ui`, nền `ed26c86`; chưa commit/push giao diện mới. `npm test` cuối đạt **23/23**, 0 fail/0 skip, khoảng 46 giây. Chạy với MySQL thật và Chromium, dữ liệu giả chỉ trong database `uniborrow_test_*`. Không có bước build vì HTML/CSS/JS được phục vụ trực tiếp. `npm audit`: **0 vulnerabilities**.
+
+- Hồi quy đầy đủ API và luồng lưu thông hiện có: auth/CSRF/quyền/ownership, quota/khóa/rollback, gia hạn/đặt trước/thu hồi/xếp giá và biểu mẫu.
+- Test mới cho bìa: quyền/CSRF, nguồn và xác nhận quyền, MIME/magic bytes/file giả/SVG/ảnh quá lớn/pixel, chuẩn hóa WebP, rollback file, sửa/xóa metadata, backup/restore ảnh và hash, migration lặp giữ dữ liệu.
+- Test giao diện mới: grid/list, lọc/sắp xếp/phân trang, tạo/sửa tài liệu kèm ảnh, preview, ảnh hỏng/fallback, đăng nhập/đăng xuất/điều hướng theo vai trò, bàn phím, khoản vô hạn và bộ lọc lịch sử. Thống kê chỉ tính dữ liệu thật, tách trả vật lý khỏi đóng khoản mất chưa thu hồi được bản.
+- Layout **84 trường hợp**, 0 lỗi theo bộ kiểm tra: 1920×1080, 1536×864, 1366×768, 1280×720, 768×1024, 390×844, 360×800 × zoom Chromium thật 100/125/150% × khách/bạn đọc/CBTV/Admin. Có kiểm chữ dài, nhóm nút, khoảng cách và tràn trang; bảng rộng chủ động cuộn trong vùng riêng.
+- Smoke test database vận hành: Admin cũ đăng nhập, mở form thêm tài liệu rồi đóng không lưu, đăng xuất. Đối chiếu toàn bộ cột dữ liệu gốc với backup trước UI giữ nguyên (ngoại trừ vòng đời session và bản ghi migration). Danh mục thực tế 0 tài liệu nên số bìa chính xác/đang dùng minh họa/chưa xác định đều 0.
+
+Backup trước DDL đã phục hồi thử: `%USERPROFILE%\.uniborrow-backups\library-1797747661087.backup.json`; backup sau thay đổi cũng phục hồi thử: `%USERPROFILE%\.uniborrow-backups\library-1797750777584.backup.json`. Bốn cột ảnh là thay đổi schema duy nhất, không thêm bảng nghiệp vụ hoặc xóa dữ liệu. File backup không nằm trong Git.
+
+Đo trang chủ cục bộ một lần: response 10 ms, DOM khoảng 40 ms, load khoảng 155 ms, 335.750 byte tải tài nguyên/24 request, không có request ngoài origin. Đây là số đo trên máy hiện tại với danh mục trống, không phải cam kết tốc độ Internet hoặc benchmark tải lớn. Kết quả nằm ở `test-results/modern/performance.json`.
+
+Ảnh trước: `test-results/layout-before-modern/`; ảnh sau: `test-results/modern/`, `test-results/layout-after/`; kết quả ma trận ở `test-results/layout-after/results.json`. Ảnh có sách/dữ liệu dashboard là fixture kiểm thử, không phải dữ liệu vận hành. Tất cả kết quả này bị Git ignore. Trang chủ thật xem tại http://localhost; Windows hosts cho uniborrow.com chưa được đổi. Nguồn ảnh và giới hạn xem [GIAO_DIEN_HIEN_DAI.md](GIAO_DIEN_HIEN_DAI.md), [ASSETS.md](ASSETS.md). Các mục sau giữ làm lịch sử.
+
 **Kiểm tra trước phát hành GitHub ngày 13/12/2026:** chạy mới npm test, 21/21 đạt, không bỏ qua; npm audit 0 vulnerabilities; kiểm tra cú pháp 24 file JavaScript đạt. Dự án phục vụ HTML/CSS/JavaScript trực tiếp nên không có script build. Đã rà soát cả file tracked và file mới để loại thông tin đăng nhập/dữ liệu cá nhân; các email/mật khẩu cố định trong kiểm thử là dữ liệu giả, không phải tài khoản vận hành. Chi tiết commit/push được xác nhận bằng lịch sử Git, không suy ra từ kết quả kiểm thử.
 
 **Lần kiểm chứng mới 13/12/2026:** `npm test` 21/21 đạt, gồm MySQL và Chromium; `npm audit` 0 vulnerabilities. Ma trận 72 trường hợp layout ở 6 kích thước × 3 zoom thật × 4 trạng thái truy cập đạt; localhost alias và tên miền mới đăng nhập/logout/CSRF hoạt động. Máy chủ thật hiện ở 127.0.0.1:80, cấu hình http://uniborrow.com; đã thử Admin hiện có và vô hiệu phiên sau logout. Windows hosts chưa đổi do thiếu quyền Administrator; truy cập ngay bằng http://localhost. Chi tiết và ảnh xem [TEN_MIEN_VA_GIAO_DIEN.md](TEN_MIEN_VA_GIAO_DIEN.md). Các kết quả dưới đây giữ làm lịch sử đợt nâng cấp trước.

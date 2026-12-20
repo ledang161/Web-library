@@ -43,6 +43,21 @@ async function migrate(pool, options = {}) {
         await pool.query("DROP TABLE ??", [table]);
   }
   await runSql(pool, "schema.sql");
+  // Additive, resumable upgrade for an existing library. No circulation data is changed.
+  const [coverColumns] = await pool.query(
+    "SELECT COLUMN_NAME name FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='documents'",
+  );
+  for (const [name, definition] of Object.entries({
+    cover_image_path: "VARCHAR(255) NOT NULL DEFAULT ''",
+    cover_image_source: "VARCHAR(500) NOT NULL DEFAULT ''",
+    cover_image_alt: "VARCHAR(500) NOT NULL DEFAULT ''",
+    cover_image_kind:
+      "ENUM('official','illustration') NOT NULL DEFAULT 'illustration'",
+  }))
+    if (!coverColumns.some((c) => c.name === name))
+      await pool.query(
+        `ALTER TABLE documents ADD COLUMN ${name} ${definition}`,
+      );
   const [roles] = await pool.query(
     "SELECT COLUMN_TYPE t FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='users' AND COLUMN_NAME='role'",
   );
@@ -60,6 +75,9 @@ async function migrate(pool, options = {}) {
   );
   await pool.query(
     "INSERT IGNORE INTO schema_migrations(version) VALUES('002_library_physical')",
+  );
+  await pool.query(
+    "INSERT IGNORE INTO schema_migrations(version) VALUES('003_document_covers')",
   );
 }
 async function main() {

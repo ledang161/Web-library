@@ -1,5 +1,24 @@
 # Nhật ký triển khai — 12/12/2026
 
+## Kho khởi tạo và phát hành GitHub — cập nhật mới nhất
+
+Theo yêu cầu mới của chủ dự án, được phép nhập kho mẫu, commit/push và hợp nhất nhánh mặc định nếu kiểm thử/bảo mật đạt. Đã thêm 100 đầu thư mục có nguồn Open Library và 442 bản/vị trí mô phỏng; 34 tiếng Việt/66 tiếng Anh, 62 bìa liên kết theo ấn bản/38 minh họa. Không tạo giao dịch hoặc tài khoản giả. Database vẫn 16 bảng/4 tài khoản; 0 khoản mượn/phiếu, dữ liệu gốc đối chiếu giữ nguyên. Seed lặp thêm 0/bỏ qua 100.
+
+Bộ npm test mới đạt 24/24, ma trận 84 trường hợp đạt; npm audit 0 lỗ hổng. Có test MySQL seed mới/đồng thời/rollback/chỉnh tay, tìm không dấu và UI 100 đầu. README và DATASET.md hướng dẫn clone/migrate/seed, nguồn từng ấn bản và giới hạn ảnh. Các dòng danh mục trống hoặc chưa được phép push bên dưới là lịch sử trước yêu cầu này. Kết quả phát hành phải đối chiếu Git remote, không suy ra từ tài liệu.
+
+Preview mã mới tại http://localhost:3001 vì công cụ từ chối dừng tiến trình cổng 80. .env, hosts và tên miền không đổi; localhost cổng 80 vẫn là tiến trình cũ. Không coi cập nhật GitHub là deploy Internet.
+
+
+## Bản giao diện Modern University Library — trạng thái mới nhất
+
+Nhánh `codex/modern-library-ui`, nền `ed26c86`. Một agent chính thực hiện tuần tự. Đã nâng cấp trang chủ, đăng nhập, tra cứu grid/list, chi tiết, tài liệu cá nhân và không gian Admin/CBTV bằng CSS tokens, Be Vietnam Pro và Lucide cục bộ. Có quản lý bìa upload/xem trước/thay/xóa, fallback minh họa, dashboard từ dữ liệu thật và responsive. Không đổi chính sách lưu thông hoặc tên miền, không khôi phục nghiệp vụ thiết bị.
+
+Migration `003_document_covers` chỉ bổ sung bốn cột ảnh vào documents, đã thử lặp trên database phục hồi riêng rồi mới áp dụng. Đã sao lưu/phục hồi kiểm chứng trước và sau thay đổi; dữ liệu gốc giữ nguyên. Database vận hành vẫn có 16 bảng, 4 tài khoản và 0 tài liệu; không thêm sách giả và không tuyên bố đã tìm bìa cho danh mục trống.
+
+Kiểm thử cuối: `npm test` **23/23 đạt**, không bỏ qua; MySQL thật, Chromium, 84 trường hợp layout ở 7 kích thước × 3 zoom thật × 4 trạng thái truy cập. `npm audit`: 0 vulnerabilities. Admin hiện có đăng nhập/mở form/đăng xuất thành công, không lưu dữ liệu thử vào vận hành. Xem [GIAO_DIEN_HIEN_DAI.md](GIAO_DIEN_HIEN_DAI.md) và [verification.md](verification.md).
+
+Bản xem trước chạy tại **http://localhost** (127.0.0.1:80). Tên miền uniborrow.com vẫn cần thiết lập Windows hosts bằng Administrator; chưa triển khai Internet. Chưa commit/push bản giao diện mới, chờ chủ dự án xem xét. Các mục bên dưới là nhật ký các đợt trước, không thay thế trạng thái này.
+
 ## Chuẩn bị phát hành GitHub ngày 13/12/2026
 
 Chủ dự án đã yêu cầu commit và cập nhật repository GitHub hiện tại lên nhánh chính main. Nhánh triển khai là codex/phenikaa-library, baseline bf75677; tích hợp lịch sử mới của origin/main bằng merge thông thường, không force push hoặc reset lịch sử. Các câu “chưa commit/push” trong phần nhật ký bên dưới mô tả thời điểm kiểm chứng trước khi phát hành, không phải lệnh cấm cập nhật theo yêu cầu này. Kết quả push phải được xác minh riêng bằng mã commit trên remote.
@@ -40,3 +59,5 @@ Server chạy http://localhost:3000. Bước dùng tiếp: đăng nhập Admin c
 - Không email tự động, tài liệu số, mức phạt/thu phí, liên thư viện, sách tặng hoặc Koha.
 - Không tự đặt thời gian hết giữ chỗ; bạn đọc/CBTV có thể hủy lượt còn hoạt động.
 - Chỉ tự review do yêu cầu một agent. Không coi test đạt là chứng minh mọi trường hợp ngoài phạm vi.
+
+Kiểm live sau rà soát trực quan: 62 bìa/38 minh họa, 100 ảnh hiển thị, không lỗi JS/CSP/request. Loại 4 ảnh ứng viên sai/chưa đủ căn cứ; không thay sách hoặc số bản.

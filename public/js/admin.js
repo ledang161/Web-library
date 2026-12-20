@@ -21,15 +21,52 @@ const fields = [
   ["active", "Cho phép lưu thông", "checkbox"],
 ];
 function editDocument(d) {
+  let savedId = d?.id;
   UI.form(
     d ? "Sửa tài liệu" : "Thêm tài liệu",
-    fields,
+    [
+      ...fields,
+      ["cover_upload", "Ảnh bìa (không bắt buộc, tối đa 5 MB)", "file"],
+      ["cover_source", "Nguồn / quyền sử dụng ảnh"],
+      ["cover_alt", "Nội dung thay thế ảnh"],
+      [
+        "cover_kind",
+        "Loại ảnh",
+        "select",
+        { official: "Ảnh bìa chính xác", illustration: "Ảnh minh họa" },
+      ],
+      [
+        "cover_rights",
+        "Tôi có quyền sử dụng ảnh và đã chọn đúng loại ảnh",
+        "checkbox",
+      ],
+    ],
     async (b) => {
-      await UB.api(
-        "/api/documents" + (d ? "/" + d.id : ""),
-        d ? "PATCH" : "POST",
+      if (b.cover_upload && (!b.cover_rights || !b.cover_source?.trim()))
+        throw Error("Cần ghi nguồn và xác nhận quyền sử dụng ảnh.");
+      if (b.cover_upload?.size > 5 * 1024 * 1024)
+        throw Error("Ảnh bìa tối đa 5 MB.");
+      const result = await UB.api(
+        "/api/documents" + (savedId ? "/" + savedId : ""),
+        savedId ? "PATCH" : "POST",
         b,
       );
+      savedId ||= result.id;
+      if (b.cover_upload) {
+        try {
+          await UI.uploadCover(
+            savedId,
+            b.cover_upload,
+            b.cover_source,
+            b.cover_alt,
+            b.cover_kind,
+          );
+        } catch (e) {
+          throw Error(
+            "Thông tin tài liệu đã lưu; ảnh bìa chưa lưu. " + e.message,
+          );
+        }
+      }
       await load();
     },
     d || {
@@ -63,78 +100,89 @@ function catalog() {
   });
 }
 function readers() {
-  UI.list("readers", state.readers, (r) => {
-    const card = UI.card(r.name, [
-      r.email,
-      r.role === "reader"
-        ? `${UI.groups[r.reader_type]} · ${r.verified ? "Đã xác minh" : "Chưa xác minh"} · ${r.reader_code || "Chưa có mã"}`
-        : r.role,
-      r.card_code
-        ? `Thẻ ${r.card_code} · ${r.card_status === "active" ? "Hoạt động" : "Khóa"}`
-        : "Chưa có thẻ",
-    ]);
-    if (r.role === "reader")
-      card.append(
-        UB.button("Xác minh bạn đọc", () =>
-          UI.form(
-            "Hồ sơ và thẻ",
-            [
-              ["reader_code", "Mã bạn đọc", "text", null, true],
-              ["reader_type", "Nhóm bạn đọc", "select", UI.groups],
-              ["verified", "Đã xác minh nhóm", "checkbox"],
-              ["unit", "Đơn vị"],
-              ["class_name", "Lớp"],
-              ["phone", "Điện thoại"],
-              ["subject", "Bộ môn giảng dạy"],
-              ["card_code", "Mã thẻ", "text", null, true],
-              ["valid_from", "Ngày hiệu lực", "date", null, true],
-              ["valid_until", "Ngày hết hạn", "date", null, true],
+  const search =
+    document.getElementById("readerSearch")?.value.toLowerCase() || "";
+  UI.list(
+    "readers",
+    state.readers.filter((r) =>
+      [r.name, r.email, r.reader_code, r.card_code]
+        .join(" ")
+        .toLowerCase()
+        .includes(search),
+    ),
+    (r) => {
+      const card = UI.card(r.name, [
+        r.email,
+        r.role === "reader"
+          ? `${UI.groups[r.reader_type]} · ${r.verified ? "Đã xác minh" : "Chưa xác minh"} · ${r.reader_code || "Chưa có mã"}`
+          : r.role,
+        r.card_code
+          ? `Thẻ ${r.card_code} · ${r.card_status === "active" ? "Hoạt động" : "Khóa"}`
+          : "Chưa có thẻ",
+      ]);
+      if (r.role === "reader")
+        card.append(
+          UB.button("Xác minh bạn đọc", () =>
+            UI.form(
+              "Hồ sơ và thẻ",
               [
-                "card_status",
-                "Trạng thái thẻ",
-                "select",
-                { active: "Hoạt động", blocked: "Khóa" },
+                ["reader_code", "Mã bạn đọc", "text", null, true],
+                ["reader_type", "Nhóm bạn đọc", "select", UI.groups],
+                ["verified", "Đã xác minh nhóm", "checkbox"],
+                ["unit", "Đơn vị"],
+                ["class_name", "Lớp"],
+                ["phone", "Điện thoại"],
+                ["subject", "Bộ môn giảng dạy"],
+                ["card_code", "Mã thẻ", "text", null, true],
+                ["valid_from", "Ngày hiệu lực", "date", null, true],
+                ["valid_until", "Ngày hết hạn", "date", null, true],
+                [
+                  "card_status",
+                  "Trạng thái thẻ",
+                  "select",
+                  { active: "Hoạt động", blocked: "Khóa" },
+                ],
               ],
-            ],
-            async (b) => {
-              const card = {
-                code: b.card_code,
-                valid_from: b.valid_from,
-                valid_until: b.valid_until,
-                status: b.card_status,
-              };
-              await UB.api("/api/readers/" + r.id, "PATCH", { ...b, card });
-              await load();
-            },
-            {
-              ...r,
-              reader_type: r.reader_type || "student",
-              valid_from: r.valid_from || UB.session.today,
-              valid_until: r.valid_until || "",
-              card_status: r.card_status || "active",
-            },
-          ),
-        ),
-      );
-    if (user.role === "admin" && r.role !== "admin")
-      card.append(
-        UB.button(
-          r.role === "reader" ? "Cấp quyền CBTV" : "Thu quyền CBTV",
-          () =>
-            UI.confirm(
-              "Thay đổi quyền? Phiên của tài khoản này sẽ kết thúc.",
-              async () => {
-                await UB.api("/api/users/" + r.id + "/role", "PATCH", {
-                  role: r.role === "reader" ? "librarian" : "reader",
-                });
+              async (b) => {
+                const card = {
+                  code: b.card_code,
+                  valid_from: b.valid_from,
+                  valid_until: b.valid_until,
+                  status: b.card_status,
+                };
+                await UB.api("/api/readers/" + r.id, "PATCH", { ...b, card });
                 await load();
               },
+              {
+                ...r,
+                reader_type: r.reader_type || "student",
+                valid_from: r.valid_from || UB.session.today,
+                valid_until: r.valid_until || "",
+                card_status: r.card_status || "active",
+              },
             ),
-          "secondary",
-        ),
-      );
-    return card;
-  });
+          ),
+        );
+      if (user.role === "admin" && r.role !== "admin")
+        card.append(
+          UB.button(
+            r.role === "reader" ? "Cấp quyền CBTV" : "Thu quyền CBTV",
+            () =>
+              UI.confirm(
+                "Thay đổi quyền? Phiên của tài khoản này sẽ kết thúc.",
+                async () => {
+                  await UB.api("/api/users/" + r.id + "/role", "PATCH", {
+                    role: r.role === "reader" ? "librarian" : "reader",
+                  });
+                  await load();
+                },
+              ),
+            "secondary",
+          ),
+        );
+      return card;
+    },
+  );
 }
 function requests() {
   UI.list(
@@ -413,16 +461,7 @@ async function load() {
   UI.documents = await UB.api("/api/documents");
   for (const key of ids) state[key] = await UB.api("/api/" + key);
   state.stats = await UB.api("/api/stats");
-  const stats = document.getElementById("stats");
-  stats.replaceChildren();
-  for (const [key, label] of [
-    ["documents", "Đầu tài liệu"],
-    ["copies", "Bản tài liệu"],
-    ["requests", "Phiếu mượn"],
-    ["active_loans", "Chưa thu hồi"],
-    ["overdue", "Quá hạn"],
-  ])
-    stats.append(UI.card(label, [String(state.stats[key])]));
+  Dashboard.render(state.stats);
   catalog();
   readers();
   requests();
@@ -491,6 +530,8 @@ async function load() {
       copy_updated: "Sửa bản tài liệu",
       document_created: "Thêm đầu tài liệu",
       document_updated: "Sửa đầu tài liệu",
+      cover_updated: "Cập nhật ảnh bìa",
+      cover_removed: "Xóa ảnh bìa",
       document_deactivated: "Ngừng lưu thông",
       reader_verified: "Xác minh hồ sơ/thẻ",
       role_changed: "Thay đổi quyền",
@@ -559,7 +600,14 @@ document.getElementById("counter").onclick = () => {
     }
     document.getElementById("adminLink").hidden = false;
     await load();
+    Shell.restoreAnchor();
   } catch (e) {
+    const root = document.getElementById("catalog");
+    root.setAttribute("aria-busy", "false");
+    root.replaceChildren(
+      Shell.empty("Chưa tải được dữ liệu", e.message, "circle-alert"),
+      UB.button("Thử lại", () => location.reload(), "secondary"),
+    );
     UB.message(e.message, true);
   }
 })();
@@ -569,3 +617,4 @@ document.getElementById("requestFilters").onsubmit = (e) => {
   requests();
 };
 document.getElementById("overdueOnly").onchange = loans;
+document.getElementById("readerSearch").oninput = readers;

@@ -2,6 +2,8 @@
 
 Node.js/Express CommonJS, MySQL8 và HTML/CSS/JavaScript thuần. Nghiệp vụ dựa trên QT.03.TV.DV của Thư viện Phenikaa và các quyết định bổ sung của chủ dự án trong docs/BUSINESS_RULES.md.
 
+Giao diện Modern University Library dùng font/icon cục bộ, catalogue grid/list, dashboard và quản lý ảnh bìa. Hướng dẫn chi tiết: [Giao diện và ảnh bìa](docs/GIAO_DIEN_HIEN_DAI.md), [nguồn tài nguyên](docs/ASSETS.md). Kho khởi tạo có 100 đầu tài liệu thật theo nguồn thư mục công khai và 442 bản/vị trí mô phỏng đồ án; giữ nguyên quy trình thư viện. Xem [bộ dữ liệu và nguồn từng ấn bản](docs/DATASET.md).
+
 ## Cài đặt mới
 
 Node.js24 (đã kiểm chứng24.21.0), MySQL8.0.46, npm11.19.0; Git và Workbench tùy môi trường. Tạo database UTF8 bằng Workbench:
@@ -30,7 +32,7 @@ Truy cập http://localhost:3000. `npm run dev` tự tải lại backend. PORT v
 
 **Tên miền nội bộ mới:** máy phát triển hiện đặt `PORT=80`, `HOST=127.0.0.1`, `APP_ORIGIN=http://uniborrow.com`, alias `http://localhost,http://127.0.0.1` trong `.env` riêng. Cần chạy `scripts/configure-local-domain.ps1` bằng PowerShell Administrator một lần để Windows nhận tên miền; script sao lưu hosts trước khi thêm ánh xạ. Trong lúc chưa chạy, mở **http://localhost** (không kèm :3000). Không có DNS/hosting/HTTPS công khai. Cách cài lại, truy cập LAN và kết quả kiểm thử xem [Tên miền và giao diện](docs/TEN_MIEN_VA_GIAO_DIEN.md).
 
-Không có tài khoản hoặc mật khẩu mặc định. CLI tạoAdmin mới, không ghi đè tài khoản đã có. `.env` không đưa lênGit. `npm run seed` không thêm bản ghi giả; nhập danh mục/bản/thẻ thật bằng giao diện. Không tự cấp mã thẻ/ĐKCB hoặc giả thông tin biên mục.
+Không có tài khoản hoặc mật khẩu mặc định. CLI tạoAdmin mới, không ghi đè tài khoản đã có. `.env` không đưa lênGit. `npm run seed:library` nhập bộ 100 đầu/442 bản đã đóng gói, không cần gọi API thư mục; có thể bỏ qua nếu chỉ nhập kho thật. Mã bản/số bản/vị trí của bộ seed là mô phỏng, không phải tồn kho Phenikaa. Chạy lại không tạo trùng, không sửa dữ liệu đã biên tập hoặc tài khoản/lịch sử. Với database đang dùng, chạy `npm run backup` trước. Lệnh `npm run seed` cũ chỉ chuẩn bị schema; dùng `seed:library` để nhập danh mục.
 
 Ứng dụng HTML/CSS/JavaScript thuần không có bước build hoặc bundler; Express phục vụ trực tiếp tài nguyên trong public/. Các kiểm tra trước phát hành là cú pháp JavaScript, kiểm thử MySQL/Chromium và npm audit.
 
@@ -61,12 +63,16 @@ npm test
 npm run test:api
 npm run test:browser
 npm run test:layout
+npm run test:covers
+npm run test:modern
 npm audit
 ```
 
-Test MySQL thật trong database mới `uniborrow_test_*`; cần quyền CREATE/DROP DATABASE cho tài khoản chạy test. Dữ liệu giả chỉ tồn tại trong test, không đưa vào database vận hành. Các script tự dọn đúngDB do chúng tạo. Không dùng database phát triển làm fixture. Chromium thật kiểm tra desktop/375px, form/luồng/nút/in; screenshot tại test-results/ (Git ignore).
+Test MySQL thật trong database mới `uniborrow_test_*`; cần quyền CREATE/DROP DATABASE cho tài khoản chạy test. Tài khoản và giao dịch giả chỉ tồn tại trong test; kho mẫu được chủ dự án cho phép nhập phát triển không tạo giao dịch hoặc thông tin cá nhân giả. Các script tự dọn đúngDB do chúng tạo. Không dùng database phát triển làm fixture. Chromium thật kiểm tra desktop/375px, form/luồng/nút/in; screenshot tại test-results/ (Git ignore).
 
-Kiểm thử layout bổ sung đủ 6 kích thước màn hình và zoom thật 100/125/150%, 4 trạng thái truy cập; kiểm tra tên dài, modal, bảng báo cáo, phiên/CSRF trên tên miền mới. Ảnh trước/sau ở `test-results/layout-before/` và `test-results/layout-after/`. Extension Chromium tạm chỉ dùng thiết lập zoom cho test, không cài vào trình duyệt cá nhân.
+Kiểm thử layout bổ sung đủ 7 kích thước màn hình (kể cả 360px) và zoom thật 100/125/150%, 4 trạng thái truy cập; kiểm tra tên dài, modal, bảng báo cáo, phiên/CSRF trên tên miền mới. Ảnh trước giao diện mới ở `test-results/layout-before-modern/`, ảnh sau ở `test-results/modern/` và `test-results/layout-after/`. Extension Chromium tạm chỉ dùng thiết lập zoom cho test, không cài vào trình duyệt cá nhân.
+
+Migration `003_document_covers` thêm bốn cột ảnh vào documents, giữ dữ liệu hiện có. Chạy `npm run backup` và kiểm chứng phục hồi trước khi migrate database đang dùng. Ảnh upload JPEG/PNG/WebP tối đa 5 MB được kiểm tra/nén thành WebP, lưu mặc định ở `.uniborrow-data/covers` (Git ignore); tùy chọn `COVER_STORAGE_DIR` để đặt thư mục riêng. Backup JSON mới bao gồm cả ảnh được tham chiếu. Admin/CBTV thêm ảnh trong form tài liệu hoặc **Chi tiết → Quản lý ảnh bìa**, ghi nguồn/quyền sử dụng; **Xóa ảnh bìa** dùng lại minh họa có nhãn. Bộ seed dùng thông tin sách có thật, không giả bìa chính thức. 62 bìa được liên kết trực tiếp theo ấn bản Open Library; 38 dùng minh họa. Không phân phối lại file bìa bên ngoài trong Git. Khi nguồn không khả dụng, tự dùng minh họa cục bộ. Xem [nguồn và điều kiện sử dụng](docs/DATASET.md).
 
 Chính sách xử lý đồng thời: mọi giao dịch lưu thông khóa checkpoint thư viện và hàng liên quan trong transaction, bao gồm khóa bạn đọc khi kiểm hạn mức; UNIQUE generated column chặn hai khoản đang mở cho một bản. Cách tuần tự hóa này phù hợp quy mô hiện tại, chưa kiểm thử tải lớn. Lỗi hoàn tác toàn bộ giao dịch; DDLmigration cóautocommit và cầnbackup riêng.
 
@@ -81,6 +87,6 @@ Backup đủ bảng schema thư viện, bỏ generated column khi chèn phục h
 
 Thiết lập mới dùngschema thư viện trực tiếp. Database bản trước cần quy trình chuyển đổi đã phê duyệt riêng: xem docs/LOAI_BO_THIET_BI.md và scripts/migrate.js. Lệnh migration thông thường từ chối tự xóa bảng cũ nếu không có inventory cụ thể đã được duyệt vàbackup phục hồi kiểm chứng. Không tự áp lệnh chuyển đổi lên database khác.
 
-API: docs/api.md. Trạng thái thực hiện: docs/TIEN_DO.md. Chỉ một agent, không sub-agent; không tựpush/merge/deploy.
+API: docs/api.md. Trạng thái thực hiện: docs/TIEN_DO.md. Chỉ một agent, không sub-agent; commit/push/merge chỉ khi chủ dự án yêu cầu. Cập nhật GitHub không đồng nghĩa triển khai Internet.
 
 Bản đã xử lý mất/hỏng nhưng sau đó tìm lại/sửa chữa: trong Chi tiết, chọn Xác nhận phục hồi bản, nhập căn cứ và xác nhận đã kiểm tra thực tế. Chỉ bản không còn khoản mượn mở mới được chuyển chờ xếp giá; vẫn cần xác nhận Xếp giá riêng để sẵn sàng.

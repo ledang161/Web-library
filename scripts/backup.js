@@ -21,6 +21,15 @@ async function backupAndVerify() {
     created = true;
     await c.changeUser({ database: name });
     await insertSnapshot(c, JSON.parse(await fs.readFile(file, "utf8")));
+    // Assets are verified byte-for-byte by their hashes without writing into production storage.
+    const { createHash } = require("node:crypto");
+    for (const asset of snapshot.assets || [])
+      if (
+        createHash("sha256")
+          .update(Buffer.from(asset.data, "base64"))
+          .digest("hex") !== asset.sha256
+      )
+        throw Error("Hash ảnh backup không khớp.");
     console.log("Backup và phục hồi kiểm chứng thành công:", file);
     return file;
   } finally {

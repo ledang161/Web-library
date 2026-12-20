@@ -23,8 +23,115 @@ module.exports = function ({ authenticated, csrf }) {
         .status(created ? 201 : 200)
         .json({ message: "Đã thực hiện thành công.", ...result });
     });
+  const covers = require("../lib/cover-images");
+  r.post(
+    "/documents/:id/cover",
+    staff,
+    csrf,
+    express.raw({ type: () => true, limit: "5mb" }),
+    async (req, res) => {
+      const id = S.id(req.params.id);
+      if (req.query.rights_confirmed !== "true")
+        throw S.fail(400, "Cần xác nhận quyền sử dụng ảnh.");
+      const source = S.text(req.query.source, 500, true),
+        alt = S.text(req.query.alt, 500);
+      const kind = req.query.kind || "official";
+      if (!["official", "illustration"].includes(kind))
+        throw S.fail(400, "Loại ảnh không hợp lệ.");
+      const uploaded = await covers.save(
+        req.body,
+        (req.get("Content-Type") || "").split(";")[0].toLowerCase(),
+      );
+      let old;
+      try {
+        old = await S.tx(async (c) => {
+          const [[d]] = await c.query(
+            "SELECT cover_image_path,title FROM documents WHERE id=? FOR UPDATE",
+            [id],
+          );
+          if (!d) throw S.fail(404, "Không tìm thấy tài liệu.");
+          await c.query(
+            "UPDATE documents SET cover_image_path=?,cover_image_source=?,cover_image_alt=?,cover_image_kind=? WHERE id=?",
+            [
+              uploaded,
+              source,
+              alt ||
+                (kind === "official"
+                  ? "Bìa tài liệu: "
+                  : "Ảnh minh họa cho: ") + d.title,
+              kind,
+              id,
+            ],
+          );
+          await S.event(c, req.user.id, "cover_updated", {
+            document_id: id,
+            kind,
+          });
+          return d.cover_image_path;
+        });
+      } catch (e) {
+        await covers.remove(uploaded);
+        throw e;
+      }
+      await covers
+        .remove(old)
+        .catch(() => console.error("Không thể dọn ảnh bìa cũ."));
+      res.json({ message: "Đã cập nhật ảnh bìa.", cover_image_path: uploaded });
+    },
+  );
+  mutation("delete", "/documents/:id/cover", staff, async (req) => {
+    const id = S.id(req.params.id);
+    const old = await S.tx(async (c) => {
+      const [[d]] = await c.query(
+        "SELECT cover_image_path FROM documents WHERE id=? FOR UPDATE",
+        [id],
+      );
+      if (!d) throw S.fail(404, "Không tìm thấy tài liệu.");
+      await c.query(
+        "UPDATE documents SET cover_image_path='',cover_image_source='',cover_image_alt='',cover_image_kind='illustration' WHERE id=?",
+        [id],
+      );
+      await S.event(c, req.user.id, "cover_removed", { document_id: id });
+      return d.cover_image_path;
+    });
+    await covers
+      .remove(old)
+      .catch(() => console.error("Không thể dọn ảnh bìa cũ."));
+  });
+  mutation("patch", "/documents/:id/cover", staff, (req) =>
+    S.tx(async (c) => {
+      const b = req.body || {};
+      if (
+        b.rights_confirmed !== true ||
+        !["official", "illustration"].includes(b.kind)
+      )
+        throw S.fail(400, "Cần xác nhận loại ảnh và quyền sử dụng.");
+      const id = S.id(req.params.id);
+      const [[d]] = await c.query(
+        "SELECT cover_image_path FROM documents WHERE id=? FOR UPDATE",
+        [id],
+      );
+      if (!d) throw S.fail(404, "Không tìm thấy tài liệu.");
+      if (!d.cover_image_path)
+        throw S.fail(400, "Chưa có ảnh để cập nhật thông tin.");
+      await c.query(
+        "UPDATE documents SET cover_image_source=?,cover_image_alt=?,cover_image_kind=? WHERE id=?",
+        [S.text(b.source, 500, true), S.text(b.alt, 500), b.kind, id],
+      );
+      await S.event(c, req.user.id, "cover_updated", {
+        document_id: id,
+        kind: b.kind,
+      });
+    }),
+  );
   r.get("/documents", async (req, res) => {
-    const q = S.text(req.query.q, 300).toLowerCase();
+    const searchText = (value) =>
+      String(value)
+        .normalize("NFD")
+        .replace(/\p{M}/gu, "")
+        .replace(/[đĐ]/g, "d")
+        .toLowerCase();
+    const q = searchText(S.text(req.query.q, 300));
     const [rows] = await S.db.query(
       `SELECT d.*,SUM(cp.status='available') available,COUNT(cp.id) total_copies,GROUP_CONCAT(cp.accession SEPARATOR ' ') copy_codes,(SELECT COUNT(*) FROM loans l JOIN document_copies lc ON lc.id=l.copy_id WHERE lc.document_id=d.id) use_count FROM documents d LEFT JOIN document_copies cp ON cp.document_id=d.id GROUP BY d.id ORDER BY d.id DESC`,
     );
@@ -33,21 +140,20 @@ module.exports = function ({ authenticated, csrf }) {
       .filter(
         (d) =>
           (!q ||
-            [
-              d.title,
-              d.author,
-              d.isbn,
-              d.issn,
-              d.code,
-              d.copy_codes,
-              d.keywords,
-              d.ddc,
-              d.cutter,
-              d.course_code,
-            ]
-              .join(" ")
-              .toLowerCase()
-              .includes(q)) &&
+            searchText(
+              [
+                d.title,
+                d.author,
+                d.isbn,
+                d.issn,
+                d.code,
+                d.copy_codes,
+                d.keywords,
+                d.ddc,
+                d.cutter,
+                d.course_code,
+              ].join(" "),
+            ).includes(q)) &&
           (!req.query.category || d.category === req.query.category),
       );
     res.json(list);
@@ -61,7 +167,31 @@ module.exports = function ({ authenticated, csrf }) {
       "SELECT id,accession,location,status FROM document_copies WHERE document_id=? ORDER BY id",
       [d.id],
     );
-    res.json({ ...d, copies });
+    let borrowing_policy = null;
+    if (req.user?.role === "reader") {
+      const [[profile]] = await S.db.query(
+        "SELECT reader_type,verified FROM reader_profiles WHERE user_id=?",
+        [req.user.id],
+      );
+      if (profile && d.category !== "reference_only") {
+        const p = require("../lib/library-policy").policy(
+          profile.reader_type,
+          d.category,
+        );
+        borrowing_policy = {
+          ...p,
+          group: profile.reader_type,
+          verified: Boolean(profile.verified),
+          subject_confirmation_required:
+            profile.reader_type === "faculty" && d.category !== "general",
+        };
+      }
+    }
+    const [related] = await S.db.query(
+      "SELECT id,title,author,category,cover_image_path,cover_image_kind,cover_image_alt FROM documents WHERE category=? AND id<>? AND active=TRUE ORDER BY added_at DESC LIMIT 4",
+      [d.category, d.id],
+    );
+    res.json({ ...d, copies, borrowing_policy, related });
   });
   function documentData(b) {
     const result = {};
@@ -405,7 +535,7 @@ module.exports = function ({ authenticated, csrf }) {
   );
   r.get("/renewals", authenticated, async (req, res) => {
     const [rows] = await S.db.query(
-      "SELECT rr.*,d.title,u.name reader_name FROM renewal_requests rr JOIN loans l ON l.id=rr.loan_id JOIN document_copies cp ON cp.id=l.copy_id JOIN documents d ON d.id=cp.document_id JOIN users u ON u.id=l.user_id " +
+      "SELECT rr.*,d.id document_id,d.title,d.category,d.cover_image_path,d.cover_image_kind,d.cover_image_alt,u.name reader_name FROM renewal_requests rr JOIN loans l ON l.id=rr.loan_id JOIN document_copies cp ON cp.id=l.copy_id JOIN documents d ON d.id=cp.document_id JOIN users u ON u.id=l.user_id " +
         (own(req) ? "WHERE l.user_id=?" : "") +
         " ORDER BY rr.id DESC",
       own(req) ? [req.user.id] : [],
@@ -417,7 +547,7 @@ module.exports = function ({ authenticated, csrf }) {
   );
   r.get("/reservations", authenticated, async (req, res) => {
     const [rows] = await S.db.query(
-      "SELECT r.*,d.title,u.name reader_name,cp.accession FROM reservations r JOIN documents d ON d.id=r.document_id JOIN users u ON u.id=r.user_id LEFT JOIN document_copies cp ON cp.id=r.copy_id " +
+      "SELECT r.*,d.title,d.category,d.cover_image_path,d.cover_image_kind,d.cover_image_alt,u.name reader_name,cp.accession FROM reservations r JOIN documents d ON d.id=r.document_id JOIN users u ON u.id=r.user_id LEFT JOIN document_copies cp ON cp.id=r.copy_id " +
         (own(req) ? "WHERE r.user_id=?" : "") +
         " ORDER BY r.id",
       own(req) ? [req.user.id] : [],
@@ -436,7 +566,7 @@ module.exports = function ({ authenticated, csrf }) {
   );
   r.get("/incidents", staff, async (req, res) => {
     const [rows] = await S.db.query(
-      "SELECT i.*,d.title,cp.accession FROM incidents i JOIN loans l ON l.id=i.loan_id JOIN document_copies cp ON cp.id=l.copy_id JOIN documents d ON d.id=cp.document_id ORDER BY i.id DESC",
+      "SELECT i.*,d.id document_id,d.title,d.category,d.cover_image_path,d.cover_image_kind,d.cover_image_alt,cp.accession FROM incidents i JOIN loans l ON l.id=i.loan_id JOIN document_copies cp ON cp.id=l.copy_id JOIN documents d ON d.id=cp.document_id ORDER BY i.id DESC",
     );
     res.json(rows);
   });
@@ -502,6 +632,7 @@ module.exports = function ({ authenticated, csrf }) {
       requests: rq.n,
       active_loans: l.n,
       overdue: (await S.loans(null, true)).length,
+      ...(await require("../lib/library-presentation").dashboard()),
       ...Object.fromEntries(states.map((s) => [s.status, s.n])),
     });
   });

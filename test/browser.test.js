@@ -249,6 +249,7 @@ test(
       await expect(admin.locator("#editorDialog")).not.toBeVisible();
       await expect(admin.locator("#renewals")).toContainText("Đã duyệt");
       await student
+        .locator("#catalog")
         .getByRole("button", { name: "Đặt trước", exact: true })
         .click();
       await student.locator("#confirmYes").click();

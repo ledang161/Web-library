@@ -37,7 +37,11 @@ async function snapshotDatabase() {
     const names = tables.map((t) => Object.values(t)[0]);
     if (names.some((n) => !allowed.includes(n)))
       throw Error("Schema ngoài danh sách thư viện; cần fullSQL backup riêng.");
-    await c.query("START TRANSACTION WITH CONSISTENT SNAPSHOT");
+    await c.beginTransaction();
+    // Lock the same checkpoint as circulation/cover writes before the first snapshot read.
+    await c.query(
+      "SELECT version FROM schema_migrations WHERE version='002_library_physical' FOR UPDATE",
+    );
     const snapshot = {
       database: process.env.DB_NAME,
       createdAt: new Date().toISOString(),
@@ -57,6 +61,11 @@ async function snapshotDatabase() {
         generated: generated.map((x) => x.name),
       });
     }
+    snapshot.assets = await require("../lib/cover-images").exportAssets(
+      snapshot.tables
+        .find((t) => t.name === "documents")
+        ?.rows.map((d) => d.cover_image_path) || [],
+    );
     await c.commit();
     return snapshot;
   } finally {
