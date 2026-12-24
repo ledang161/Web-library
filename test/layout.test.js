@@ -145,6 +145,7 @@ test(
       await connection.query(
         "INSERT INTO library_cards(user_id,code,valid_from,valid_until) VALUES(3,'CARD03','2026-01-01','2099-12-31')",
       );
+      await require("./helpers/accounts").enrollTestStudents(connection);
       const title =
         "Tài liệu nghiên cứu tiếng Việt có dấu và tên dài: " +
         "NhanĐềKhôngCóKhoảngTrắng".repeat(9);

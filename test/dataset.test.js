@@ -121,6 +121,7 @@ test(
             role,
           ],
         );
+      await require("./helpers/accounts").enrollTestStudents(c);
       browser = await chromium.launch({ headless: true });
       const context = await browser.newContext();
       // External cover transport is tested separately live. Force unavailable provider here to verify the complete local fallback.

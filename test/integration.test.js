@@ -55,20 +55,17 @@ test(
         other = client(),
         anonymous = client();
       let uid, oid, today, doc, copy, req, loan;
-      async function register(cl, email) {
-        await cl.call("/api/auth/me");
-        const r = await cl.call("/api/auth/register", "POST", {
-          name: "Test",
-          email,
-          password: "Testing2026!",
-        });
-        assert.equal(r.status, 201);
-        return r.data.user.id;
+      async function fixtureLogin(cl, email) {
+        const id = await require('./helpers/accounts').provisionAccount(c, {email});
+        await cl.call('/api/auth/me');
+        const r = await cl.call('/api/auth/login', 'POST', {email,password:'Testing2026!'});
+        assert.equal(r.status, 200);
+        return id;
       }
-      const aid = await register(admin, "admin@test.local");
+      const aid = await fixtureLogin(admin, "admin@test.local");
       await c.query("UPDATE users SET role='admin' WHERE id=?", [aid]);
-      uid = await register(reader, "r@test.local");
-      oid = await register(other, "o@test.local");
+      uid = await fixtureLogin(reader, "r@test.local");
+      oid = await fixtureLogin(other, "o@test.local");
       today = (await reader.call("/api/auth/me")).data.today;
       const post = (url, data) => admin.call(url, "POST", data);
       const patch = (url, data) => admin.call(url, "PATCH", data);
@@ -130,7 +127,7 @@ test(
           received_confirmed: true,
         });
       await t.test(
-        "public signup cannot elevate, protected APIs, CSRF, removed APIs",
+        "public signup removed, protected APIs, CSRF, removed APIs",
         async () => {
           assert.equal((await anonymous.call("/api/requests")).status, 401);
           assert.equal((await reader.call("/api/readers")).status, 403);
@@ -160,7 +157,7 @@ test(
                 role: "admin",
               })
             ).status,
-            403,
+            404,
           );
         },
       );

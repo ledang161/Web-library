@@ -187,7 +187,6 @@ async function load() {
     UI.card(n.title, [n.body, "Hạn phản hồi: " + UB.date(n.due_response)]),
   );
 }
-let registering = false;
 function setupUser() {
   document.getElementById("tai-khoan").hidden = !!user;
   document.getElementById("adminLink").hidden = !user || user.role === "reader";
@@ -212,26 +211,10 @@ function setupUser() {
   ])
     document.getElementById(id + "Section").hidden = user?.role !== "reader";
 }
-document.getElementById("authSwitch").onclick = () => {
-  registering = !registering;
-  document.getElementById("nameLabel").hidden = !registering;
-  document.getElementById("authName").required = registering;
-  document.getElementById("authPassword").minLength = registering ? 8 : 1;
-  document.getElementById("authSubmit").textContent = registering
-    ? "Đăng ký"
-    : "Đăng nhập";
-  document.getElementById("authSwitch").textContent = registering
-    ? "Đã có tài khoản"
-    : "Tạo tài khoản";
-  document.getElementById("authTitle").textContent = registering
-    ? "Đăng ký bạn đọc"
-    : "Đăng nhập";
-};
 document.getElementById("authForm").onsubmit = (e) => {
   e.preventDefault();
   UB.busy(document.getElementById("authSubmit"), async () => {
-    await UB.api("/api/auth/" + (registering ? "register" : "login"), "POST", {
-      name: document.getElementById("authName").value,
+    await UB.api("/api/auth/login", "POST", {
       email: document.getElementById("authEmail").value,
       password: document.getElementById("authPassword").value,
     });
@@ -241,7 +224,7 @@ document.getElementById("authForm").onsubmit = (e) => {
     await load();
     UB.message(
       user.role === "reader"
-        ? "Đã đăng nhập. Bạn đọc mới cần CBTV xác minh nhóm và cấp thẻ."
+        ? "Đã đăng nhập. Vui lòng sử dụng thẻ thư viện hợp lệ khi mượn tài liệu."
         : "Đăng nhập thành công. Bạn có thể mở không gian cán bộ thư viện.",
     );
   });

@@ -91,12 +91,13 @@ test(
         [student, "reader@test.local"],
       ]) {
         await cl.call("/api/auth/me");
-        const r = await cl.call("/api/auth/register", "POST", {
+        await require('./helpers/accounts').provisionAccount(c,{email, role:cl===admin?'admin':'reader'});
+        const r = await cl.call("/api/auth/login", "POST", {
           name: "Test",
           email,
           password: "Testing2026!",
         });
-        assert.equal(r.status, 201);
+        assert.equal(r.status, 200);
         if (cl === admin)
           await c.query("UPDATE users SET role='admin' WHERE id=?", [
             r.body.user.id,

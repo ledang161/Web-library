@@ -1,0 +1,15 @@
+const { assertDemoDatabase } = require('./seed-students');
+const args=process.argv.slice(2),value=flag=>args.includes(flag)?args[args.indexOf(flag)+1]:undefined;
+const database=value('--database');
+assertDemoDatabase(database);
+const port=Number(value('--port')||3002);
+if(!Number.isInteger(port)||port<1024||port>65535) throw Error('Cổng demo không hợp lệ.');
+process.env.DB_NAME=database;
+process.env.HOST='127.0.0.1';
+process.env.PORT=String(port);
+process.env.APP_ORIGIN=`http://localhost:${port}`;
+process.env.APP_ORIGIN_ALIASES=`http://127.0.0.1:${port}`;
+process.env.NODE_ENV='development';
+const {app,db}=require('../app');
+const server=app.listen(port,'127.0.0.1',()=>console.log(`UniBorrow demo: http://localhost:${port} — ${database}`));
+server.on('error',async e=>{console.error(e.code||e.name);await db.end();process.exitCode=1;});

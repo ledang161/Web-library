@@ -1,5 +1,13 @@
 # AGENTS — UniBorrow thư viện
 
+## Trạng thái hiện tại —24/12/2026
+
+- UniBorrow có danh sách sinh viên được quản lý, không đăng ký công khai; Admin tìm tên/MSSV/email, phân trang và khóa/mở tài khoản. Sinh viên reader/student phải có liên kết students/student_accounts hoạt động; kiểm login, mỗi API và transaction tạo phiếu. Khóa thu hồi phiên, mở lại không phục hồi phiên cũ.
+- Theo yêu cầu cuối cùng đã giữ100 sinh viên mô phỏng @phenika.edu.vn và hai Admin mới, chỉ gỡ tài khoản demo riêng được chỉ định. Không đánh đồng bộ100 sinh viên với tài khoản mang tên demo. Database chính hiện18 bảng/105 users/100 sinh viên/100 liên kết;100 đầu/442 bản, hồ sơ/thẻ mới mang nhãn mô phỏng. Không tự nhập/gỡ/reset hoặc suy diễn MSSV cho tài khoản khác.
+- Các thao tác dữ liệu trước đây đều có backup/restore và thử lặp trên bản phục hồi. Backup, danh sách, CSV/TXT/Excel và mật khẩu bàn giao chỉ nằm ngoài Git; không đưa thông tin truy cập thật vào tài liệu phát hành.
+- Chủ dự án hiện yêu cầu cập nhật GitHub. Cho phép commit/push mã nguồn đã kiểm thử lên repository hiện tại; không deploy Internet, không đưa database/credentials/artifacts cá nhân lên Git. Những ghi nhận cấm phát hành bên dưới là lịch sử trước yêu cầu hiện tại.
+- Chỉ một agent chính thực hiện và tự review. Hướng dẫn: docs/STUDENT_ADMIN.md, STUDENT_DEMO.md, ADMIN_ACCOUNTS.md; kết quả: docs/verification.md.
+
 ## Ràng buộc
 
 - Chỉ một agent chính trong chat hiện tại; tự thực hiện tuần tự. Không sub-agent, worker, background agent hoặc chat mới.

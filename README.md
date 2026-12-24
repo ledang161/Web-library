@@ -38,7 +38,7 @@ Không có tài khoản hoặc mật khẩu mặc định. CLI tạoAdmin mới,
 
 ## Sử dụng
 
-- Bạn đọc tự đăng ký và đăng nhập. Đến quầy để CBTV xác minh nhóm, nhập hồ sơ và cấp thẻ có hiệu lực. Tài khoản mới chưa đủ điều kiện mượn ngay.
+- Không đăng ký công khai. Sinh viên đăng nhập bằng tài khoản được cấp và liên kết danh sách students/student_accounts đang hoạt động; CBTV vẫn xác minh hồ sơ/thẻ và áp dụng đầy đủ chính sách mượn. Admin/CBTV và các nhóm bạn đọc khác giữ quyền hiện có.
 - Admin vào `/admin`, xác minh bạn đọc/thẻ; có thể cấp quyền CBTV cho tài khoản khác. CBTV được nghiệp vụ thư viện, không tự cấp quyền.
 - Thêm đầu tài liệu, đầy đủ nhóm chính sách; mở **Chi tiết → Thêm bản tài liệu**, nhập ĐKCB/vị trí duy nhất. Một đầu có nhiều bản với tình trạng riêng.
 - Bạn đọc tra cứu, thêm nhiều bản vào phiếu, đồng ý nội quy và gửi. Hoặc CBTV chọn bạn đọc và ghi phiếu tại quầy.
@@ -90,3 +90,15 @@ Thiết lập mới dùngschema thư viện trực tiếp. Database bản trư�
 API: docs/api.md. Trạng thái thực hiện: docs/TIEN_DO.md. Chỉ một agent, không sub-agent; commit/push/merge chỉ khi chủ dự án yêu cầu. Cập nhật GitHub không đồng nghĩa triển khai Internet.
 
 Bản đã xử lý mất/hỏng nhưng sau đó tìm lại/sửa chữa: trong Chi tiết, chọn Xác nhận phục hồi bản, nhập căn cứ và xác nhận đã kiểm tra thực tế. Chỉ bản không còn khoản mượn mở mới được chuyển chờ xếp giá; vẫn cần xác nhận Xếp giá riêng để sẵn sàng.
+
+## Sinh viên và quyền Admin
+
+Migration004 bổ sung students/student_accounts, tổng18 bảng. Sinh viên dùng users.role=reader và reader_profiles.reader_type=student; mật khẩu scrypt chỉ ở users. Mỗi sinh viên/tài khoản liên kết UNIQUE hai phía, MSSV9 chữ số. Đăng nhập và mỗi API yêu cầu liên kết/trạng thái còn hoạt động; transaction tạo phiếu kiểm lại dưới khóa. Không đăng ký công khai: POST /api/auth/register trả404.
+
+Admin mở **Quản lý sinh viên** tại /admin để tìm tên/MSSV/email, lọc trạng thái, phân trang20 hàng và xác nhận khóa/mở. Chỉ Admin được gọi API này, thao tác thu hồi phiên và ghi nhật ký; không đổi mật khẩu/thẻ/nhóm/liên kết. CBTV và các nhóm bạn đọc khác giữ chính sách hiện có. Xem [quản lý sinh viên](docs/STUDENT_ADMIN.md).
+
+Có bộ100 sinh viên mô phỏng: tên tổ hợp tiếng Việt, MSSV2026+5 chữ số ngẫu nhiên; email theo tên/viết tắt+7 số cuối MSSV và đúng @phenika.edu.vn. Không tạo hộp thư thật hoặc gửi email. Seed mặc định chỉ cho database test/demo; nhập chính cần chỉ định riêng và backup/restore kiểm chứng, không tự seed khi start. Xem [hướng dẫn seed và công cụ dữ liệu](docs/STUDENT_DEMO.md).
+
+Mã nguồn không kèm tài khoản, mật khẩu, database, danh sách sinh viên hay file Excel/TXT bàn giao. Clone mới cần cấu hình .env riêng, migrate và tạo Admin qua CLI; push GitHub không đồng bộ dữ liệu MySQL. Hướng dẫn [tài khoản Admin và bảo toàn dữ liệu](docs/ADMIN_ACCOUNTS.md).
+
+“Dữ liệu mô phỏng phục vụ đồ án, không phải danh sách sinh viên hoặc tài khoản email chính thức của trường.”

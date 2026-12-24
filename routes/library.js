@@ -16,6 +16,11 @@ module.exports = function ({ authenticated, csrf }) {
       next();
     };
   const own = (req) => (req.user.role === "reader" ? req.user.id : null);
+  const admin = (req, res, next) => {
+    if (!req.user) throw S.fail(401, "Vui lòng đăng nhập.");
+    if (req.user.role !== 'admin') throw S.fail(403, 'Chỉ Admin quản lý danh sách sinh viên.');
+    next();
+  };
   const mutation = (method, url, guard, fn, created = false) =>
     r[method](url, guard, csrf, async (req, res) => {
       const result = await fn(req);
@@ -23,6 +28,10 @@ module.exports = function ({ authenticated, csrf }) {
         .status(created ? 201 : 200)
         .json({ message: "Đã thực hiện thành công.", ...result });
     });
+  const students = require('../lib/student-management');
+  r.get('/students', admin, async (req, res) => res.json(await students.list(req.query)));
+  mutation('patch', '/students/:id/status', admin,
+    req => students.setStatus(req.params.id, req.user.id, req.body));
   const covers = require("../lib/cover-images");
   r.post(
     "/documents/:id/cover",

@@ -20,6 +20,10 @@ async function runSql(pool, file) {
     .filter(Boolean))
     await pool.query(s);
 }
+async function applyManagedStudents(pool) {
+  await runSql(pool, "migrations/004_managed_students.sql");
+  await pool.query("INSERT IGNORE INTO schema_migrations(version) VALUES('004_managed_students')");
+}
 async function migrate(pool, options = {}) {
   const [old] = await pool.query(
     "SELECT TABLE_NAME name FROM information_schema.TABLES WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME IN ('equipment','borrow_requests','borrow_details')",
@@ -43,6 +47,7 @@ async function migrate(pool, options = {}) {
         await pool.query("DROP TABLE ??", [table]);
   }
   await runSql(pool, "schema.sql");
+  await applyManagedStudents(pool);
   // Additive, resumable upgrade for an existing library. No circulation data is changed.
   const [coverColumns] = await pool.query(
     "SELECT COLUMN_NAME name FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='documents'",
@@ -100,4 +105,4 @@ if (require.main === module)
     console.error(e.code || e.message);
     process.exitCode = 1;
   });
-module.exports = { config, migrate, runSql };
+module.exports = { config, migrate, runSql, applyManagedStudents };

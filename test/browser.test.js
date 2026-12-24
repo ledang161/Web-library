@@ -20,6 +20,7 @@ test(
         "INSERT INTO users(name,email,password,role) VALUES('Admin','admin@test.local',?,'admin')",
         [await hashPassword("Testing2026!")],
       );
+      await require('./helpers/accounts').provisionAccount(c,{email:'reader@test.local',name:'Bạn đọc thử'});
       process.env.DB_NAME = name;
       process.env.APP_ORIGIN = "";
       process.env.NODE_ENV = "test";
@@ -34,8 +35,6 @@ test(
       const student = await browser.newPage();
       student.on("pageerror", (e) => errors.push(e.message));
       await student.goto(base);
-      await student.locator("#authSwitch").click();
-      await student.locator("#authName").fill("Bạn đọc thử");
       await student.locator("#authEmail").fill("reader@test.local");
       await student.locator("#authPassword").fill("Testing2026!");
       await student.locator("#authSubmit").click();

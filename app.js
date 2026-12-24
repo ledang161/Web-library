@@ -11,6 +11,7 @@ const {
   todayVietnam,
   validDate,
 } = require("./lib/security");
+const { studentAllowed } = require("./lib/student-access");
 const app = express();
 if (process.env.TRUST_PROXY === "true") app.set("trust proxy", 1);
 app.disable("x-powered-by");
@@ -60,20 +61,19 @@ function text(value, name, max, required = true) {
     throw fail(400, `${name} không hợp lệ (tối đa ${max} ký tự).`);
   return value.trim();
 }
-function account(body, register) {
+function account(body) {
   const email = text(body.email, "Email", 100).toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))
     throw fail(400, "Email không hợp lệ.");
   if (
     typeof body.password !== "string" ||
     body.password.length > 128 ||
-    body.password.length < (register ? 8 : 1)
+    body.password.length < 1
   )
-    throw fail(400, "Mật khẩu phải có 8–128 ký tự khi đăng ký.");
+    throw fail(400, "Mật khẩu phải có 1–128 ký tự.");
   return {
     email,
     password: body.password,
-    ...(register ? { name: text(body.name, "Họ tên", 100) } : {}),
   };
 }
 async function transaction(work) {
@@ -132,6 +132,11 @@ app.use(["/api", "/admin"], async (req, res, next) => {
       req.user = rows[0].id ? userInfo(rows[0]) : null;
     }
   }
+  if (req.user && !(await studentAllowed(db, req.user))) {
+    await db.query("DELETE FROM sessions WHERE sid=?", [req.session.sid]);
+    cookie(res, "", true);
+    throw fail(403, "Tài khoản sinh viên chưa được liên kết hoặc đã bị vô hiệu hóa. Vui lòng liên hệ CBTV.");
+  }
   next();
 });
 const authenticated = (req, res, next) => {
@@ -168,7 +173,7 @@ function loginLimit(req, res, next) {
   if (++entry.count > (process.env.NODE_ENV === "test" ? 200 : 30))
     throw fail(
       429,
-      "Quá nhiều lần đăng nhập/đăng ký. Vui lòng thử lại sau 15 phút.",
+      "Quá nhiều lần đăng nhập. Vui lòng thử lại sau 15 phút.",
     );
   attempts.set(key, entry);
   next();
@@ -197,40 +202,8 @@ app.get("/api/auth/me", async (req, res) => {
     today: todayVietnam(),
   });
 });
-app.post("/api/auth/register", csrf, loginLimit, async (req, res) => {
-  const body = req.body || {};
-  if (body.role !== undefined && body.role !== "reader")
-    throw fail(403, "Đăng ký công khai chỉ dành cho bạn đọc.");
-  const data = account(body, true);
-  const password = await hashPassword(data.password);
-  let result;
-  try {
-    [result] = await db.query(
-      "INSERT INTO users(name,email,password,role) VALUES (?,?,?,'reader')",
-      [data.name, data.email, password],
-    );
-  } catch (error) {
-    if (error.code === "ER_DUP_ENTRY")
-      throw fail(409, "Email đã được đăng ký.");
-    throw error;
-  }
-  await db.query("INSERT INTO reader_profiles(user_id) VALUES(?)", [
-    result.insertId,
-  ]);
-  await newSession(req, res, result.insertId);
-  res.status(201).json({
-    message: "Đăng ký thành công.",
-    user: {
-      id: result.insertId,
-      name: data.name,
-      email: data.email,
-      role: "reader",
-    },
-    csrfToken: req.session.csrf,
-  });
-});
 app.post("/api/auth/login", csrf, loginLimit, async (req, res) => {
-  const data = account(req.body || {}, false);
+  const data = account(req.body || {});
   const [rows] = await db.query(
     "SELECT id,name,email,password,role FROM users WHERE email=?",
     [data.email],
@@ -238,6 +211,8 @@ app.post("/api/auth/login", csrf, loginLimit, async (req, res) => {
   const user = rows[0];
   if (!user || !(await verifyPassword(data.password, user.password)))
     throw fail(401, "Email hoặc mật khẩu không đúng.");
+  if (!(await studentAllowed(db, user)))
+    throw fail(403, "Tài khoản sinh viên chưa được liên kết hoặc đã bị vô hiệu hóa. Vui lòng liên hệ CBTV.");
   if (!user.password.startsWith("scrypt$"))
     await db.query("UPDATE users SET password=? WHERE id=? AND password=?", [
       await hashPassword(data.password),

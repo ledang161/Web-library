@@ -54,6 +54,10 @@
           >
             <use href="/assets/icons/sprite.svg#library"></use></svg
           ><span>Danh mục tài liệu</span></a
+        ><a href="#studentsSection" data-admin-only hidden>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <use href="/assets/icons/sprite.svg#users"></use>
+          </svg><span>Quản lý sinh viên</span></a
         ><a href="#readersSection"
           ><svg
             class="icon"
@@ -517,6 +521,33 @@
         </div>
         <div id="catalogPagination" class="pagination actions"></div>
       </section>
+      <section id="studentsSection" class="workspace-section" data-admin-only hidden>
+        <h2>Quản lý sinh viên</h2>
+        <p class="muted">Danh sách sinh viên được cấp quyền sử dụng UniBorrow. Khóa hoặc mở lại yêu cầu sinh viên đăng nhập lại; không thay đổi mật khẩu hoặc thẻ thư viện.</p>
+        <form id="studentSearchForm" class="student-search-form">
+          <label>Tìm sinh viên<input id="studentSearch" type="search" maxlength="100" placeholder="Họ tên, MSSV hoặc email" /></label>
+          <label>Trạng thái sinh viên<select id="studentStatus">
+            <option value="">Tất cả trạng thái</option>
+            <option value="active">Hoạt động</option>
+            <option value="inactive">Đã khóa / chưa có liên kết hợp lệ</option>
+          </select></label>
+          <button type="submit">Tìm kiếm</button>
+        </form>
+        <p id="studentFeedback" class="muted" role="status" aria-live="polite"></p>
+        <div class="student-table-scroll" tabindex="0" role="region" aria-label="Danh sách sinh viên">
+          <table id="studentTable" aria-busy="false">
+            <thead><tr>
+              <th scope="col">Họ và tên</th><th scope="col">MSSV</th><th scope="col">Email</th>
+              <th scope="col">Trạng thái</th><th scope="col">Thao tác</th>
+            </tr></thead>
+            <tbody id="studentRows"></tbody>
+          </table>
+        </div>
+        <div class="pagination actions">
+          <button id="studentPrev" type="button" class="secondary" disabled>Trang trước</button>
+          <button id="studentNext" type="button" class="secondary" disabled>Trang sau</button>
+        </div>
+      </section>
       <section id="readersSection" class="workspace-section">
         <h2>Bạn đọc và thẻ thư viện</h2>
         <label class="reader-search"
@@ -682,6 +713,7 @@
     <script src="/js/library-ui.js"></script>
     <script src="/js/catalog-ui.js"></script>
     <script src="/js/dashboard.js"></script>
+    <script src="/js/student-admin.js"></script>
     <script src="/js/admin.js"></script>
     <script src="/js/reports.js"></script>
   </body>

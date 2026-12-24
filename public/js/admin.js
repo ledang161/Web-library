@@ -448,6 +448,7 @@ function renewals() {
   });
 }
 async function load() {
+  await StudentAdmin.load();
   const ids = [
     "requests",
     "loans",
@@ -535,6 +536,8 @@ async function load() {
       document_deactivated: "Ngừng lưu thông",
       reader_verified: "Xác minh hồ sơ/thẻ",
       role_changed: "Thay đổi quyền",
+      student_account_locked: "Khóa tài khoản sinh viên",
+      student_account_unlocked: "Mở lại tài khoản sinh viên",
       renewed: "Gia hạn",
       renewal_rejected: "Từ chối gia hạn",
       lost: "Ghi nhận mất",
@@ -599,6 +602,7 @@ document.getElementById("counter").onclick = () => {
       return;
     }
     document.getElementById("adminLink").hidden = false;
+    StudentAdmin.init(user);
     await load();
     Shell.restoreAnchor();
   } catch (e) {
